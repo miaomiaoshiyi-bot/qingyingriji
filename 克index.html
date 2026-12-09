@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html data-page-node-id="O0QZc4mkHvQneekgJK56e7" lang="zh-CN">
+<head data-page-node-id="S8yuJt2oYM6v26xfFHoX5r">
+<meta data-page-node-id="QNXhePtVXksc6YuLLGN6Kl" charset="UTF-8">
+<script>
+(function(){try{localStorage.setItem('__t','1');localStorage.removeItem('__t')}catch(e){var m={};var st={getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}}};try{Object.defineProperty(window,'localStorage',{value:st,configurable:true})}catch(e2){}}})();
+window.askConfirm=function(msg){return new Promise(function(res){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:99999;padding:20px';var b=document.createElement('div');b.style.cssText='background:#fffdf9;color:#3a3530;border-radius:14px;padding:20px;max-width:340px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.25);font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';var p=document.createElement('div');p.textContent=msg;p.style.marginBottom='16px';var r=document.createElement('div');r.style.cssText='display:flex;gap:10px;justify-content:flex-end';function mk(t,pri){var x=document.createElement('button');x.type='button';x.textContent=t;x.style.cssText='border:0;border-radius:9px;padding:8px 16px;font-size:14px;cursor:pointer;'+(pri?'background:#c7a3d9;color:#fff':'background:#eee;color:#3a3530');x.onclick=function(){o.remove();res(pri)};return x}r.appendChild(mk('取消',false));r.appendChild(mk('确定',true));b.appendChild(p);b.appendChild(r);o.appendChild(b);document.body.appendChild(o)})};
+window.showToast=function(msg){var t=document.createElement('div');t.textContent=msg;t.style.cssText='position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#2f2a26;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;z-index:99999;max-width:90vw';document.body.appendChild(t);setTimeout(function(){t.remove()},3500)};
+window.saveFile=function(filename,text){try{var b=new Blob([text],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}catch(e){showToast('保存失败，请稍后再试')}};
+</script>
+
+<meta data-page-node-id="ATUPmPaIivQ3SQLgCutfkZ" content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
+<title data-page-node-id="juKF2QFLulUG8Gq3EI1tIm" data-pnid-children="0CPbDVZGX5D3LNcpZsHKND">总领域 · 精神 + 看板</title>
+<style data-page-node-id="4zK6JzMWczLJ6YVeqI6hDD" data-pnid-children="E9aESvwuMSCF4YNjQpw1NT">
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{
+  --bg1:#f6f1ea; --bg2:#eef2f3; --ink:#3a3530; --muted:#8a8178;
+  --drama:#e8a87c; --book:#8bb8a8; --idea:#c7a3d9; --card:#fffdf9;
+  --side:#2f2a26; --side2:#3a342f; --accent:#c7a3d9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));color:var(--ink);min-height:100vh}
+.layout{display:flex;min-height:100vh}
+
+/* 左侧场景导航 */
+.side{width:228px;flex-shrink:0;background:var(--side);color:#e9e3da;
+  padding:22px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.side .logo{font-size:19px;letter-spacing:3px;font-weight:600;color:#fff;margin-bottom:4px}
+.side .logo-sub{font-size:11px;color:#9a938b;margin-bottom:22px;letter-spacing:1px}
+.navtitle{font-size:11px;color:#8a837c;letter-spacing:2px;margin:6px 4px 8px}
+.navitem{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:11px;
+  font-size:14px;color:#cfc8bf;cursor:pointer;transition:.18s;margin-bottom:4px;user-select:none}
+.navitem:hover{background:var(--side2);color:#fff}
+.navitem.active{background:linear-gradient(90deg,#4a4150,#3a342f);color:#fff;box-shadow:inset 3px 0 0 var(--accent)}
+.navitem .badge{margin-left:auto;font-size:11px;background:#4a4150;color:#cfc8bf;border-radius:20px;padding:1px 9px}
+.side-foot{margin-top:auto;font-size:11px;color:#7d766f;line-height:1.7;padding-top:14px;border-top:1px solid #423b35}
+
+/* 主区 */
+.main{flex:1;min-width:0;padding:32px 28px 40px;overflow-x:hidden}
+.view{display:none;animation:fade .25s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+header{text-align:center;margin-bottom:6px}
+h1{font-size:28px;letter-spacing:4px;font-weight:600}
+.sub{color:var(--muted);font-size:14px;margin-top:8px;letter-spacing:1px}
+.intro{text-align:center;color:var(--muted);font-size:13px;margin:16px auto 26px;max-width:580px;font-style:italic;line-height:1.7}
+
+/* 总领域看板 */
+.dash{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.dash{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:0 6px 20px rgba(0,0,0,.05);
+  cursor:pointer;transition:.2s;border:1px solid transparent}
+.card:hover{transform:translateY(-2px);border-color:#e8e0d6}
+.card .chead{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;margin-bottom:8px}
+.card .stat{font-size:12px;color:var(--muted);margin-bottom:10px}
+.card .stat b{color:var(--ink);font-size:16px;margin:0 2px}
+.card .recent{font-size:12px;color:var(--muted);line-height:1.7}
+.card .recent div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .recent .none{font-style:italic;opacity:.7}
+
+.feed{background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:0 6px 20px rgba(0,0,0,.05);margin:18px 0 28px}
+.feed h3{font-size:14px;margin-bottom:10px;color:var(--ink);font-weight:600;letter-spacing:1px}
+.feed .item{display:flex;gap:10px;font-size:12px;align-items:baseline;padding:6px 0;border-bottom:1px dashed #f0ebe3}
+.feed .item:last-child{border-bottom:none}
+.feed .tagmini{font-size:10px;padding:2px 8px;border-radius:10px;color:#fff;white-space:nowrap;flex-shrink:0}
+.feed .tagmini.drama{background:var(--drama)} .feed .tagmini.book{background:var(--book)} .feed .tagmini.idea{background:var(--idea)}
+.feed .ftxt{color:var(--ink);flex:1;line-height:1.45;word-break:break-word}
+.feed .fdate{color:var(--muted);white-space:nowrap}
+.feed .empty{color:#c4bcb1;font-size:12px;text-align:center;padding:14px;font-style:italic}
+
+/* 独立板块 */
+.dot{width:11px;height:11px;border-radius:50%}
+.drama .dot{background:var(--drama)} .book .dot{background:var(--book)} .idea .dot{background:var(--idea)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.col{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.05);
+  display:flex;flex-direction:column;min-height:340px;scroll-margin-top:20px}
+.col h2{font-size:17px;margin-bottom:4px;display:flex;align-items:center;gap:9px}
+.col h2 .anchor{margin-left:auto;font-size:11px;color:var(--muted);font-weight:400}
+.col .tip{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.5}
+form{display:flex;gap:8px;margin-bottom:14px}
+form input{flex:1;border:1px solid #e6e0d8;background:#fbf9f5;border-radius:9px;padding:9px 11px;font-size:13px;outline:none;color:var(--ink)}
+form input:focus{border-color:var(--idea)}
+form button{border:none;background:var(--ink);color:#fff;border-radius:9px;padding:0 16px;cursor:pointer;font-size:14px;transition:.2s}
+form button:hover{opacity:.85}
+.list{list-style:none;flex:1;overflow:auto;max-height:460px;padding-right:2px}
+.list li{background:#fbf9f5;border:1px solid #efe9e1;border-radius:11px;padding:11px 13px;margin-bottom:9px;font-size:13px;display:flex;flex-direction:column;gap:6px}
+.list .txt{line-height:1.55;flex:1;word-break:break-word}
+.list .meta{font-size:11px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.list button{border:none;background:none;color:var(--muted);cursor:pointer;font-size:11px;text-decoration:underline;padding:0}
+.list .done .txt{text-decoration:line-through;opacity:.5}
+.tag{cursor:pointer;user-select:none;padding:3px 10px;border-radius:20px;border:1px solid #e0d8cd;font-size:11px;transition:.2s}
+.drama .tag.on{background:var(--drama);color:#fff;border-color:var(--drama)}
+.book .tag.on{background:var(--book);color:#fff;border-color:var(--book)}
+.idea .tag.on{background:var(--idea);color:#fff;border-color:var(--idea)}
+.empty{color:#c4bcb1;font-size:12px;text-align:center;padding:26px 0;font-style:italic;line-height:1.7}
+
+/* 条目进度条与分类 */
+.list .cattag{display:inline-block;font-size:11px;color:#7a6f9e;background:#f0eaf6;border-radius:10px;padding:2px 8px;margin-top:3px}
+.list .progwrap{margin-top:7px}
+.list .bar{height:7px;background:#ece5db;border-radius:6px;overflow:hidden}
+.list .fill{height:100%;background:linear-gradient(90deg,#e8a87c,#c7a3d9);border-radius:6px;transition:.3s}
+.list .progtxt{font-size:11px;color:var(--muted);margin-top:3px}
+.list .editbox{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.list .editbox span{font-size:11px;color:var(--muted)}
+.list .editbox input{border:1px solid #e0d8cd;background:#fff;border-radius:7px;padding:6px 8px;font-size:12px;width:64px;outline:none;color:var(--ink)}
+.list .editbox input.wide{width:110px}
+.list .editbox button{border:none;background:var(--ink);color:#fff;border-radius:7px;padding:6px 12px;font-size:12px;cursor:pointer}
+.list .editbox button.cancel{background:none;color:var(--muted);text-decoration:underline;padding:6px 4px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px;line-height:1.8}
+.count{font-weight:600;color:var(--ink)}
+
+/* 看板总索引 / 任务视图 */
+.boards{background:var(--card);border-radius:18px;padding:20px 22px;box-shadow:0 8px 24px rgba(0,0,0,.05)}
+.boards h2{font-size:18px;margin-bottom:6px;letter-spacing:1px}
+.boards-tip{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:16px}
+#boardForm{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+#boardForm input{border:1px solid #e6e0d8;background:#fbf9f5;border-radius:9px;padding:9px 11px;font-size:13px;outline:none;color:var(--ink)}
+#boardForm input#bName{flex:1;min-width:150px}
+#boardForm input#bUrl{flex:2;min-width:200px}
+#boardForm button{border:none;background:var(--ink);color:#fff;border-radius:9px;padding:0 18px;cursor:pointer;font-size:14px}
+#boardForm button:hover{opacity:.85}
+.board-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.board-list li{display:flex;align-items:center;gap:12px;background:#fbf9f5;border:1px solid #efe9e1;border-radius:11px;padding:12px 14px}
+.board-list .bk{flex:1;color:#7a6f9e;text-decoration:none;font-size:14px;border-bottom:1px solid #c7a3d9;padding-bottom:2px;word-break:break-all}
+.board-list .bk:hover{color:#5d4f80}
+.board-list button{border:none;background:none;color:var(--muted);cursor:pointer;font-size:11px;text-decoration:underline;flex-shrink:0}
+
+/* 任务视图（内嵌看板） */
+.taskwrap{background:var(--card);border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.05);overflow:hidden}
+.taskbar{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #f0ebe3;flex-wrap:wrap}
+.taskbar h2{font-size:16px;font-weight:600}
+.taskbar a{font-size:12px;color:#7a6f9e;border-bottom:1px solid #c7a3d9;text-decoration:none}
+.taskbar .hint{font-size:11px;color:var(--muted);margin-left:auto}
+iframe.boardframe{width:100%;height:74vh;border:none;display:block;background:#fff}
+
+@media(max-width:780px){
+  .layout{flex-direction:column}
+  .side{width:100%;height:auto;position:static;flex-direction:row;flex-wrap:wrap;gap:6px;align-items:center;padding:14px}
+  .side .logo{margin:0 10px 0 4px}
+  .side .logo-sub,.side-foot{display:none}
+  .navtitle{display:none}
+  .navitem{margin:0;padding:9px 12px;font-size:13px}
+  .navitem .badge{display:none}
+  .main{padding:22px 16px 36px}
+  iframe.boardframe{height:64vh}
+}
+
+/* ===== Health Body 板块 ===== */
+.hbtabs{display:flex;gap:8px;justify-content:center;margin:6px 0 18px}
+.hbtabs button{border:1px solid #e2ddd4;background:#fffdf9;border-radius:20px;padding:7px 18px;font-size:13px;
+  color:#7d766f;cursor:pointer;font-family:inherit;transition:.18s}
+.hbtabs button.on{background:#4f8f7e;color:#fff;border-color:#4f8f7e}
+.hbpane{display:none}.hbpane.active{display:block}
+.hbkpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+.hbkpi{background:#fffdf9;border-radius:14px;padding:14px 16px;box-shadow:0 5px 18px rgba(0,0,0,.05)}
+.hbkpi .k{font-size:11px;color:#8a8178;letter-spacing:1px;margin-bottom:6px}
+.hbkpi .v{font-size:21px;font-weight:600;line-height:1.1;color:#3a3530}
+.hbkpi .v small{font-size:11px;font-weight:400;color:#8a8178;margin-left:3px}
+.hbkpi .n{font-size:11px;color:#b5ada3;margin-top:5px}
+.hbkpi.warn .v{color:#d98e6a}
+.hbpanel{background:#fffdf9;border-radius:18px;padding:20px 22px;box-shadow:0 8px 24px rgba(0,0,0,.06);margin-bottom:18px}
+.hbpanel h3{font-size:15px;letter-spacing:1px;margin-bottom:14px;color:#3a3530}
+.hbscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.hbtable{width:100%;border-collapse:collapse;font-size:12.5px;min-width:620px}
+.hbtable th{background:#f3f7f5;color:#5c6b64;font-weight:600;font-size:11.5px;padding:9px 10px;text-align:left;
+  white-space:nowrap;border-bottom:1px solid #e6eeea}
+.hbtable td{padding:10px;border-bottom:1px solid #f3efe8;vertical-align:top;line-height:1.6}
+.hbtable tr:last-child td{border-bottom:none}
+.hbtable tr.wk td{background:#f7f4ee;font-size:11px;color:#8a8178;letter-spacing:1px;padding:6px 10px;font-weight:600}
+.hbtable .num{text-align:right;white-space:nowrap}
+.hbpill{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:9px;white-space:nowrap}
+.hbpill.force{background:#fae9df;color:#b5713f}
+.hbpill.rest{background:#eef0f2;color:#8894a0}
+.hbpill.cardio{background:#e2eff5;color:#4d7f9c}
+.hbpill.pil{background:#efe6f5;color:#8a6aa0}
+.hbpill.ball{background:#e9f2e3;color:#5e8447}
+.hbhint{font-size:11.5px;color:#b5ada3;margin:-8px 0 10px}
+.flag{color:#d98e6a;font-weight:600}
+.ok{color:#4f8f7e}
+.hbfoot{text-align:center;font-size:11px;color:#b5ada3;line-height:1.8;margin-top:4px}
+.hbweeknav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.hbweeknav button{border:1px solid #e2ddd4;background:#fff;border-radius:20px;padding:6px 14px;font-size:12px;
+  color:#7d766f;font-family:inherit;cursor:default}
+.hbweeknav button.on{background:#4f8f7e;color:#fff;border-color:#4f8f7e}
+.hbweeknav button:disabled{opacity:.5}
+.hbrep{font-size:13.5px;line-height:1.9;color:#3a3530}
+.hbrep h4{font-size:14px;margin:20px 0 8px;letter-spacing:1px;padding-left:10px;border-left:3px solid #7fb0a0}
+.hbrep h4:first-child{margin-top:0}
+.hbrep p{margin-bottom:10px}
+.hbrep ul{margin:0 0 12px 20px}
+.hbrep li{margin-bottom:6px}
+.hbrep .hbtable{min-width:auto;margin:8px 0 14px}
+.hbhl{background:#fff6e6;border-radius:4px;padding:0 3px}
+.hbmeta{font-size:12px;color:#8a8178;font-style:italic;border-top:1px dashed #e8e0d6;padding-top:12px;margin-top:18px;line-height:1.8}
+@media(max-width:900px){.hbkpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.hbkpis{grid-template-columns:1fr 1fr}.hbpanel{padding:15px 13px}.hbkpi .v{font-size:18px}}
+
+/* ===== 体能记录 ===== */
+.fitintro{font-size:12px;color:var(--muted);line-height:1.65;margin:0 2px 14px}
+.fitintro b{color:#3f8574}
+.fitgroup{background:var(--card);border:1px solid #ece5db;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.fg-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.fg-note{font-size:11px;color:#b08d5f;font-weight:400}
+.fitrow{display:grid;grid-template-columns:1.15fr .6fr 1.25fr .7fr;gap:8px;align-items:center;
+  padding:8px 4px;border-bottom:1px dashed #f0ebe3;font-size:12.5px}
+.fitrow:last-child{border-bottom:none}
+.fr-name{color:var(--ink);font-weight:500}
+.fr-kg{color:#c76a2e;font-weight:700;font-size:12.5px}
+.fr-kg b{font-size:14px}
+.fr-kg small{font-size:10px;color:#c98a5e;margin-left:1px}
+.fr-kg.na{color:#d8d2c7;font-weight:400}
+.fr-data{color:#3f8574;font-weight:600}
+.fr-data b{font-size:14px}
+.fr-data.na{color:#c2bbb0;font-weight:400}
+.fr-date{color:var(--muted);font-size:11.5px;text-align:right}
+.fr-date.na{color:#d8d2c7}
+.fr-name.on{color:#3f8574}
+.fr-name.lock{color:#b9b1a4}
+.fr-name.sub{padding-left:15px;position:relative}
+.fr-name.sub::before{content:'└';position:absolute;left:2px;color:#c2bbb0}
+.fr-data small,.fr-kg small{font-size:10px;color:#b9b1a4;margin:0 1px;letter-spacing:.5px}
+.fitrow>div{min-width:0;white-space:nowrap}
+.fitrow{gap:10px}
+@media(max-width:560px){
+  .fitrow{grid-template-columns:1.05fr .6fr 1.25fr .7fr;font-size:12px}
+  .fr-date{display:none}
+  .fitgroup{padding:12px 12px}
+}
+
+/* ===== 断食计时器 ===== */
+.fastbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);
+  border:1px solid #ece5db;border-radius:16px;padding:14px 18px;margin-bottom:16px;
+  box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.fastbar.on{border-color:#cfe4dc;box-shadow:0 6px 20px rgba(79,143,126,.12)}
+.fastbar.hit{border-color:#8ec6b6;background:linear-gradient(100deg,#f4fbf8,#eef8f4)}
+.fb-l{display:flex;align-items:center;gap:10px;min-width:150px}
+.fb-ico{font-size:20px;line-height:1}
+.fb-title{font-size:13px;font-weight:600;color:var(--ink)}
+.fb-sub{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.fb-mid{flex:1;min-width:180px}
+.fb-clock{font-variant-numeric:tabular-nums;font-size:28px;font-weight:700;letter-spacing:1px;
+  color:var(--ink);line-height:1.05}
+.fb-clock.on{color:#3f8574}
+.fb-clock small{font-size:12px;font-weight:500;color:var(--muted);margin-left:5px;letter-spacing:0}
+.fb-goal{margin-top:7px;height:5px;background:#f0ebe3;border-radius:4px;overflow:hidden}
+.fb-goal i{display:block;height:100%;width:0;border-radius:4px;
+  background:linear-gradient(90deg,#9ecfc0,#4f8f7e);transition:width .5s}
+.fb-btn{border:1px solid #4f8f7e;background:#4f8f7e;color:#fff;border-radius:10px;
+  padding:9px 17px;font-size:13px;cursor:pointer;font-family:inherit;transition:.15s;white-space:nowrap}
+.fb-btn:hover{filter:brightness(1.06)}
+.fb-btn.stop{background:#d98e6a;border-color:#d98e6a}
+.fb-btn.ghost{background:transparent;color:#8a837c;border-color:#ddd5c9;padding:8px 12px;font-size:12px}
+.fb-btn.ghost:hover{background:#f6f1ea}
+.fb-r{display:flex;align-items:center;gap:8px}
+@media(max-width:560px){
+  .fastbar{padding:13px 14px;gap:10px}
+  .fb-l{min-width:0}
+  .fb-mid{order:3;flex-basis:100%}
+  .fb-clock{font-size:26px}
+  .fb-r{margin-left:auto}
+}
+
+/* ===== 当日卡片 & 历史记录 ===== */
+.hbtoday{background:linear-gradient(160deg,#ffffff,#f7fbf9);border-radius:20px;padding:22px 24px;
+  box-shadow:0 10px 30px rgba(0,0,0,.07);border:1px solid #eaf2ee;margin-bottom:18px}
+.ht-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-bottom:14px;border-bottom:1px dashed #e6eeea;margin-bottom:14px}
+.ht-date{display:flex;align-items:baseline;gap:9px}
+.ht-d{font-size:26px;font-weight:700;letter-spacing:1px;color:#2f4a42}
+.ht-w{font-size:13px;color:#8a8178}
+.ht-train{display:flex;align-items:center;gap:10px}
+.ht-dur{font-size:12px;color:#8a8178}
+.ht-metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+.hm{background:#f4f9f6;border-radius:12px;padding:10px 13px}
+.hm-k{display:block;font-size:11px;color:#8a8178;letter-spacing:1px;margin-bottom:4px}
+.hm-v{font-size:17px;font-weight:600;color:#2f4a42}
+.hm-v small{font-size:11px;font-weight:400;color:#8a8178;margin-left:2px}
+.hm-v.na{color:#c4bcb1;font-weight:500;font-size:15px}
+.ht-meals{display:flex;flex-direction:column;gap:9px}
+.meal{display:flex;gap:12px;align-items:flex-start}
+.m-tag{flex-shrink:0;width:42px;font-size:11.5px;color:#6b8a7e;background:#e9f3ef;border-radius:8px;
+  padding:4px 0;text-align:center;letter-spacing:.5px;margin-top:1px}
+.m-body{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.chip{background:#fff;border:1px solid #e4ece8;border-radius:8px;padding:4px 10px;font-size:12.5px;
+  color:#3a4a44;line-height:1.5}
+.chip.sub{background:#f8f6f2;border-color:#eee8df;color:#8a7d6d;font-size:11.5px}
+.ht-note{margin-top:16px;padding-top:13px;border-top:1px dashed #e6eeea;font-size:12.5px;
+  color:#5c6b64;line-height:1.75}
+.nt-k{display:inline-block;font-size:11px;color:#4f8f7e;background:#e9f3ef;border-radius:6px;
+  padding:1px 8px;margin-right:7px;letter-spacing:.5px}
+
+/* 历史记录 */
+.hp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.hp-head h3{margin-bottom:0}
+.hp-switch{display:flex;background:#f2f5f3;border-radius:10px;padding:3px}
+.hs-btn{border:none;background:none;font-family:inherit;font-size:12px;color:#8a8178;
+  padding:5px 14px;border-radius:8px;cursor:pointer;transition:.18s}
+.hs-btn.on{background:#fff;color:#2f4a42;box-shadow:0 1px 4px rgba(0,0,0,.08);font-weight:600}
+.hs-pane{display:none}.hs-pane.active{display:block}
+.wkbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.wk-tab{border:1px solid #e6eeea;background:#fff;border-radius:11px;padding:8px 13px;font-family:inherit;
+  font-size:12px;color:#6b7b74;cursor:pointer;text-align:left;line-height:1.5;transition:.18s}
+.wk-tab span{display:block;font-size:10.5px;color:#b0b8b3;margin-top:1px}
+.wk-tab.active{background:#4f8f7e;border-color:#4f8f7e;color:#fff}
+.wk-tab.active span{color:#d5e8e1}
+.wk-tab:hover:not(.active){border-color:#a8c9bd}
+.wkpane{display:none}.wkpane.active{display:block}
+.dayrow{display:grid;grid-template-columns:96px 1fr auto;grid-template-areas:"l m r" "l x x";
+  gap:4px 14px;padding:11px 12px;border-radius:11px;align-items:center;transition:.15s}
+.dayrow:nth-child(odd){background:#fafcfb}
+.dayrow:hover{background:#f2f8f5}
+.dayrow.empty{opacity:.5}
+.dr-l{grid-area:l;display:flex;align-items:baseline;gap:6px}
+.dr-d{font-size:14px;font-weight:600;color:#2f4a42}
+.dr-w{font-size:11px;color:#9aa8a2}
+.dr-m{grid-area:m}
+.dr-r{grid-area:r;font-size:12px;color:#6b7b74;text-align:right;white-space:nowrap}
+.dr-r b{color:#2f4a42;font-weight:600}
+.dr-r b.flag{color:#d98e6a}.dr-r b.ok{color:#4f8f7e}
+.dr-x{grid-area:x;font-size:11.5px;color:#9aa8a2;line-height:1.55}
+.hbpill.na{background:#f7f4ef;color:#b0a89e}
+@media(max-width:560px){
+  .hbtoday{padding:16px 15px;border-radius:16px}
+  .ht-d{font-size:22px}
+  .ht-metrics{grid-template-columns:repeat(2,1fr)}
+  .m-tag{width:38px;font-size:11px}
+  .dayrow{grid-template-columns:1fr;grid-template-areas:"l" "m" "r" "x";gap:5px;padding:12px}
+  .dr-r{text-align:left}
+  .hp-head{flex-direction:column;align-items:flex-start;gap:10px}
+}
+
+/* ============ 配色主题（可切换） ============ */
+:root[]{
+  --bg1:#0d1b2a; --bg2:#1b263b; --ink:#eef4ff; --muted:#9fb3c8;
+  --card:rgba(28,44,66,.78); --side:#0a1421; --side2:#152436;
+  --body:#5ee7c4; --body2:#2fd3ac; --accent:#7c4dff;
+  --drama:#ff8a65; --book:#4dd0e1; --idea:#b388ff;
+}
+:root[]{
+  --bg1:#fbf7f0; --bg2:#f0e6d8; --ink:#2e2a26; --muted:#8c7d6b;
+  --card:#fffdf8; --side:#26221d; --side2:#332d26;
+  --body:#c9a227; --body2:#a8842a; --accent:#c9a227;
+}
+:root[]{
+  --bg1:#0a2e2a; --bg2:#0f3f39; --ink:#e6fff8; --muted:#8fc4b6;
+  --card:rgba(15,52,46,.8); --side:#061f1c; --side2:#0d2e29;
+  --body:#e8c87a; --body2:#d4af4f; --accent:#e8c87a;
+}
+
+/* 通用主题化：把硬编码底色交给变量 */
+html[data-theme] body{background:linear-gradient(135deg,var(--bg1),var(--bg2));color:var(--ink)}
+html[data-theme] .side{background:var(--side)}
+html[] .main,html[] .main{--card:#122334}
+html[] .hbpanel,html[] .hbpanel,
+html[] .col,html[] .col,
+html[] .card,html[] .card,
+html[] .feed,html[] .feed,
+html[] .hbkpi,html[] .hbkpi,
+html[] .panel,html[] .panel{
+  background:rgba(20,38,58,.72);border:1px solid rgba(255,255,255,.08);
+  backdrop-filter:blur(10px);box-shadow:0 10px 34px rgba(0,0,0,.35)}
+html[] .hbpanel,html[] .hbkpi,html[] .col,
+html[] .card,html[] .feed{background:rgba(12,48,42,.75);border-color:rgba(232,200,122,.14)}
+html[] .hbtoday{background:linear-gradient(160deg,rgba(35,60,90,.9),rgba(18,33,52,.95));
+  border:1px solid rgba(94,231,196,.25);box-shadow:0 0 0 1px rgba(124,77,255,.18),0 16px 44px rgba(0,0,0,.45)}
+html[] .hbtoday{background:linear-gradient(160deg,rgba(18,64,56,.92),rgba(9,38,33,.96));
+  border:1px solid rgba(232,200,122,.28);box-shadow:0 16px 44px rgba(0,0,0,.4)}
+html[] .hbtoday{background:linear-gradient(160deg,#ffffff,#fdf8ee);
+  border:1px solid rgba(201,162,39,.3);box-shadow:0 14px 38px rgba(160,130,60,.13)}
+
+/* 主题下的文字与元素 */
+html[] h1,html[] h1{color:#fff;text-shadow:0 2px 18px rgba(94,231,196,.3)}
+html[] .sub,html[] .sub{color:var(--muted)}
+html[] .ht-d,html[] .ht-d{color:var(--body)}
+html[] .ht-d{color:#a8842a}
+html[] .hm,html[] .hm{background:rgba(255,255,255,.06)}
+html[] .hm-v,html[] .hm-v{color:#fff}
+html[] .chip,html[] .chip{background:rgba(255,255,255,.08);
+  border-color:rgba(255,255,255,.14);color:#e8f4ff}
+html[] .chip.sub,html[] .chip.sub{background:rgba(255,255,255,.04);color:var(--muted)}
+html[] .m-tag,html[] .m-tag{background:rgba(94,231,196,.16);color:var(--body)}
+html[] .m-tag{background:#f6edd8;color:#a8842a}
+html[] .dayrow:nth-child(odd),html[] .dayrow:nth-child(odd){background:rgba(255,255,255,.035)}
+html[] .dayrow:hover,html[] .dayrow:hover{background:rgba(94,231,196,.1)}
+html[] .dr-d,html[] .dr-d,
+html[] .dr-r b,html[] .dr-r b{color:#fff}
+html[] .hbkpi .v,html[] .hbkpi .v{color:#fff}
+html[] .hbtable th,html[] .hbtable th{background:rgba(255,255,255,.06);color:var(--muted)}
+html[] .hbtable td,html[] .hbtable td{border-color:rgba(255,255,255,.07);color:#dfeaf5}
+html[] .hbtable tr.wk td,html[] .hbtable tr.wk td{background:rgba(255,255,255,.05);color:var(--muted)}
+html[] .hs-btn.on,html[] .hs-btn.on{background:rgba(255,255,255,.14);color:#fff}
+html[] .hp-switch,html[] .hp-switch{background:rgba(255,255,255,.07)}
+html[] .wk-tab,html[] .wk-tab{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:var(--muted)}
+html[] .wk-tab.active,html[] .wk-tab.active{background:var(--body2);color:#04120f;border-color:var(--body2)}
+html[] .wk-tab.active{background:var(--body);color:#0a2e2a}
+html[] .wk-tab.active span,html[] .wk-tab.active span{color:rgba(0,0,0,.55)}
+html[] .hbtabs button,html[] .hbtabs button{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:var(--muted)}
+html[] .hbtabs button.on,html[] .hbtabs button.on{background:var(--body2);color:#04120f;border-color:var(--body2)}
+html[] .navitem,html[] .navitem{color:rgba(255,255,255,.62)}
+html[] .hbrep,html[] .hbrep,html[] .hbrep li{color:#dce8f4}
+html[] .hbmeta,html[] .hbmeta{border-color:rgba(255,255,255,.12);color:var(--muted)}
+
+/* 华丽点缀 */
+html[] .hbtoday::before{
+  content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;
+  background:radial-gradient(600px 200px at 12% -20%,rgba(94,231,196,.22),transparent 60%),
+             radial-gradient(500px 220px at 100% 0%,rgba(124,77,255,.28),transparent 65%)}
+html[] .hbtoday::before{
+  content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;
+  background:radial-gradient(560px 200px at 10% -20%,rgba(232,200,122,.2),transparent 62%)}
+.hbtoday{position:relative;overflow:hidden}
+
+/* ============ 莫兰迪 Morandi ============ */
+:root[]{
+  --bg1:#e8e4dd; --bg2:#dcd8d0; --ink:#4a4540; --muted:#8e8880;
+  --card:#f4f1eb; --side:#6f6a63; --side2:#7b756d;
+  --body:#8fa39a; --body2:#7a8f85; --accent:#b0a3a0;
+}
+html[] body{background:linear-gradient(150deg,#eae6df,#d9d4cb 60%,#e3ddd4);color:var(--ink)}
+html[] .side{background:linear-gradient(180deg,#6f6a63,#5f5a54)}
+html[] .hbpanel,html[] .hbkpi,
+html[] .col,html[] .card,
+html[] .feed,html[] .panel{
+  background:#f4f1eb;border:1px solid #e2ddd4;box-shadow:0 4px 18px rgba(120,110,100,.09)}
+html[] .hbtoday{
+  background:linear-gradient(160deg,#f7f4ee,#ece7de);
+  border:1px solid #ded8ce;box-shadow:0 10px 30px rgba(120,110,100,.12)}
+html[] .ht-d{color:#7a8f85;font-weight:600}
+html[] h1{color:#5a544d;letter-spacing:4px;font-weight:500}
+html[] .hm{background:#eae5dc}
+html[] .hm-v{color:#5f5a54}
+html[] .chip{background:#faf8f4;border-color:#e4dfd6;color:#5a544d}
+html[] .chip.sub{background:#eee9e0;color:#8e8880}
+html[] .m-tag{background:#e0dbd2;color:#7a736a}
+html[] .dayrow:nth-child(odd){background:#f0ece4}
+html[] .dayrow:hover{background:#e8e2d8}
+html[] .dr-d{color:#5f5a54}
+html[] .wk-tab{background:#f7f4ee;border-color:#e2ddd4;color:#7a736a}
+html[] .wk-tab.active{background:#8fa39a;border-color:#8fa39a;color:#fff}
+html[] .wk-tab.active span{color:rgba(255,255,255,.75)}
+html[] .hbtabs button{background:#f7f4ee;border-color:#e2ddd4;color:#7a736a}
+html[] .hbtabs button.on{background:#8fa39a;border-color:#8fa39a;color:#fff}
+html[] .hbtable th{background:#ede8df;color:#7a736a}
+html[] .hbtable tr.wk td{background:#f0ebe2;color:#8e8880}
+html[] .hp-switch{background:#e9e4db}
+html[] .hs-btn.on{background:#faf8f4;color:#5f5a54}
+html[] .hbpill.force{background:#e6d5cc;color:#96705c}
+html[] .hbpill.rest{background:#e2e3e2;color:#8a8f8d}
+html[] .hbpill.pil{background:#e3dbe6;color:#84758c}
+html[] .hbpill.ball{background:#dde5d6;color:#6f8560}
+html[] .hbpill.cardio{background:#d7e0e4;color:#5e7a87}
+html[] .hp-head h3,html[] .hbpanel h3{color:#5f5a54}
+html[] .side-foot{border-color:rgba(255,255,255,.14)}
+
+/* ============ 包豪斯 Bauhaus ============ */
+:root[]{
+  --bg1:#f2ede1; --bg2:#efe8da; --ink:#141414; --muted:#5b5b5b;
+  --card:#ffffff; --side:#111111; --side2:#242424;
+  --body:#1e5bff; --body2:#1e5bff; --accent:#e02d1b;
+}
+html[] body{background:#f2ede1;color:#141414;
+  font-family:"Helvetica Neue","Arial","PingFang SC",sans-serif}
+html[] .layout{position:relative}
+html[] .side{background:#111;border-right:6px solid #e02d1b}
+html[] .logo{letter-spacing:6px;font-weight:800;text-transform:uppercase}
+html[] .navitem{border-radius:0;border:2px solid transparent;font-weight:600}
+html[] .navitem.active{background:#1e5bff;box-shadow:none;color:#fff;border-color:#111}
+html[] .navitem:hover{background:#242424;color:#f2c300}
+html[] .main{padding-top:26px}
+html[] header{text-align:left;border-bottom:6px solid #111;padding-bottom:14px;margin-bottom:20px}
+html[] h1{font-size:34px;letter-spacing:1px;font-weight:800;text-transform:uppercase;color:#111}
+html[] h1::after{content:"";display:inline-block;width:16px;height:16px;border-radius:50%;
+  background:#e02d1b;margin-left:12px;vertical-align:middle}
+html[] .sub{color:#5b5b5b;letter-spacing:0;font-weight:500}
+html[] .hbtabs{justify-content:flex-start;gap:0;margin-bottom:20px}
+html[] .hbtabs button{border-radius:0;border:3px solid #111;background:#fff;color:#111;
+  font-weight:700;letter-spacing:1px;margin-right:-3px;padding:9px 20px;text-transform:uppercase;font-size:12px}
+html[] .hbtabs button.on{background:#f2c300;color:#111}
+html[] .hbtoday{background:#fff;border:3px solid #111;border-radius:0;
+  box-shadow:8px 8px 0 #111;padding:22px 24px;margin-bottom:22px}
+html[] .hbtoday::before{content:"";position:absolute;left:0;top:0;width:100%;height:10px;
+  border-radius:0;background:linear-gradient(90deg,#e02d1b 0 33%,#f2c300 33% 66%,#1e5bff 66% 100%)}
+html[] .ht-head{border-bottom:3px solid #111;margin-bottom:16px;padding-top:4px}
+html[] .ht-d{color:#111;font-weight:800;letter-spacing:0}
+html[] .hm{background:#f2ede1;border:2px solid #111;border-radius:0;padding:9px 12px}
+html[] .hm-v{color:#111;font-weight:800}
+html[] .m-tag{background:#111;color:#fff;border-radius:0;font-weight:700;letter-spacing:0}
+html[] .chip{background:#fff;border:2px solid #111;border-radius:0;font-weight:600;font-size:12px}
+html[] .chip.sub{background:#f2ede1;border-color:#9a9a9a;color:#5b5b5b;font-weight:500}
+html[] .ht-note{border-top:3px solid #111;color:#141414;font-weight:500}
+html[] .nt-k{background:#1e5bff;color:#fff;border-radius:0;font-weight:700}
+html[] .hbkpis{gap:14px}
+html[] .hbkpi{background:#fff;border:3px solid #111;border-radius:0;box-shadow:5px 5px 0 #111}
+html[] .hbkpi:nth-child(2){background:#f2c300}
+html[] .hbkpi:nth-child(4){background:#1e5bff}
+html[] .hbkpi:nth-child(4) .k,html[] .hbkpi:nth-child(4) .n{color:rgba(255,255,255,.8)}
+html[] .hbkpi:nth-child(4) .v{color:#fff}
+html[] .hbkpi .v{color:#111;font-weight:800}
+html[] .hbkpi .k{color:#5b5b5b;letter-spacing:0;font-weight:700;text-transform:uppercase;font-size:10px}
+html[] .hbtoday,html[] .hbkpi,html[] .hbpanel,
+html[] .hbkpis .hbkpi{transition:.15s}
+html[] .hbpanel{background:#fff;border:3px solid #111;border-radius:0;box-shadow:8px 8px 0 #111}
+html[] .hp-head{border-bottom:3px solid #111;padding-bottom:12px}
+html[] .hp-head h3{text-transform:uppercase;letter-spacing:2px;font-weight:800;color:#111}
+html[] .hp-switch{background:#111;border-radius:0;padding:0}
+html[] .hs-btn{border-radius:0;color:#f2ede1;font-weight:700;padding:7px 16px}
+html[] .hs-btn.on{background:#f2c300;color:#111;box-shadow:none}
+html[] .wk-tab{border-radius:0;border:3px solid #111;background:#fff;font-weight:700;color:#111}
+html[] .wk-tab.active{background:#1e5bff;border-color:#111;color:#fff;box-shadow:4px 4px 0 #111}
+html[] .wk-tab.active span{color:rgba(255,255,255,.8)}
+html[] .dayrow{border-radius:0;border-bottom:2px solid #e6e0d2}
+html[] .dayrow:nth-child(odd){background:#fff}
+html[] .dayrow:hover{background:#faf7ee}
+html[] .dr-d{color:#111;font-weight:800}
+html[] .dr-r{color:#5b5b5b;font-weight:600}
+html[] .dr-r b{color:#111}
+html[] .hbpill{border-radius:0;font-weight:700;padding:3px 9px;border:2px solid #111}
+html[] .hbpill.force{background:#e02d1b;color:#fff}
+html[] .hbpill.rest{background:#d8d3c4;color:#111}
+html[] .hbpill.pil{background:#f2c300;color:#111}
+html[] .hbpill.ball{background:#1e5bff;color:#fff}
+html[] .hbpill.cardio{background:#fff;color:#111}
+html[] .hbtable th{background:#111;color:#fff;border-radius:0;font-weight:700}
+html[] .hbtable td{border-color:#e6e0d2}
+html[] .hbtable tr.wk td{background:#f2c300;color:#111;font-weight:800}
+html[] .hbfoot{letter-spacing:0;color:#5b5b5b}
+
+/* ===== 独立日常记录与个人 Agent 面板 ===== */
+.daily-entry-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.daily-entry-form label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}
+.daily-entry-form input,.daily-entry-form select,.daily-entry-form textarea{
+  width:100%;border:1px solid #e6e0d8;background:#fbf9f5;border-radius:9px;padding:10px;
+  font:inherit;font-size:13px;color:var(--ink);min-width:0
+}
+.daily-entry-form .wide{grid-column:1/-1}
+.entry-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.daily-record-list{display:grid;gap:8px}
+.daily-record{border:1px solid #ece5db;background:#fbf9f5;border-radius:10px;padding:11px 13px;font-size:12px;line-height:1.7}
+.daily-record strong{font-size:13px}
+.daily-record .muted{color:var(--muted)}
+.daily-record button{border:0;background:none;color:#a05b48;text-decoration:underline;cursor:pointer;margin-left:10px}
+@media(max-width:700px){.daily-entry-form{grid-template-columns:repeat(2,minmax(0,1fr))}.daily-entry-form .wide{grid-column:1/-1}}
+@media(max-width:420px){.daily-entry-form{grid-template-columns:1fr}.daily-entry-form .wide{grid-column:auto}}
+
+
+/* ===== Personal Body OS V1 ===== */
+#view-health .hbtabs{flex-wrap:wrap;padding:0 4px}
+.pbos-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:8px 0 20px;padding:22px 24px;border-radius:20px;background:linear-gradient(120deg,#e6eee8,#f5eee6)}
+.pbos-eyebrow{font-size:10px;letter-spacing:2px;color:#688276;font-weight:700;margin-bottom:7px}
+.pbos-hero h2,.pbos-pagehead h2{font-size:23px;letter-spacing:1px;color:#3a4c43}
+.pbos-hero p,.pbos-pagehead p{font-size:13px;color:#78847d;margin-top:7px}
+.pbos-date{font-size:12px;color:#68776f;white-space:nowrap}
+.pbos-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.pbos-kpi{background:#fffdf9;border:1px solid #eee8df;border-radius:14px;padding:14px 16px}
+.pbos-kpi .k{font-size:11px;color:#8a8178;margin-bottom:7px}.pbos-kpi .v{font-size:22px;font-weight:650;color:#3d5047}.pbos-kpi .u{font-size:11px;color:#8a8178;margin-left:4px}.pbos-kpi .s{font-size:11px;color:#9b958c;margin-top:5px}
+.pbos-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.pbos-trend{background:#fffdf9;border:1px solid #eee8df;border-radius:16px;padding:16px 18px;min-width:0}
+.pbos-trendhead{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600}.pbos-trendval{font-size:19px;color:#425e50;margin-top:8px}.pbos-trendnote{font-size:11px;color:#9a9288;margin-top:3px}.pbos-spark{width:100%;height:54px;margin-top:8px;overflow:visible}
+.pbos-pagehead{margin:8px 0 18px}.pbos-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.pbos-form label,.pbos-periodbar label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#756e66}
+.pbos-form input,.pbos-form select,.pbos-form textarea,.pbos-periodbar select{width:100%;border:1px solid #e5dfd6;background:#fcfaf6;border-radius:9px;padding:10px 11px;font:inherit;font-size:13px;color:#3a3530;min-width:0}
+.pbos-form textarea{resize:vertical}.pbos-wide{grid-column:1/-1}.pbos-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pbos-panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.pbos-panelhead h3{margin:0}.pbos-muted{font-size:11px;color:#9a9288;line-height:1.6}
+.pbos-empty{padding:16px;border-radius:11px;background:#f8f6f1;color:#9a9288;font-size:13px;line-height:1.7}
+.pbos-list{display:flex;flex-direction:column;gap:8px}.pbos-row{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #f0ebe4}.pbos-row:last-child{border-bottom:0}.pbos-row b{font-size:13px;font-weight:600}.pbos-row p{font-size:12px;color:#8a8178;line-height:1.6;margin-top:3px}.pbos-row time{font-size:11px;color:#a39b91;white-space:nowrap}
+.pbos-tablewrap{overflow-x:auto}.pbos-table{border-collapse:collapse;width:100%;font-size:12px;min-width:650px}.pbos-table th,.pbos-table td{padding:10px 9px;border-bottom:1px solid #eee9e1;text-align:left;white-space:nowrap}.pbos-table th{color:#8a8178;font-weight:500;background:#faf8f4}.pbos-delete{border:0;background:none;color:#b57c70;cursor:pointer;font-size:11px}
+.pbos-periodbar{display:flex;align-items:end;gap:12px;margin-bottom:14px}.pbos-periodbar label{min-width:160px}.pbos-report h3{margin:0 0 10px}.pbos-report ul{padding-left:20px;font-size:13px;line-height:1.9;color:#5d625c}.pbos-settingsrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid #f0ebe4}.pbos-settingsrow:last-child{border-bottom:0}.pbos-settingsrow b{font-size:13px}.pbos-settingsrow p{font-size:11px;color:#928a80;margin-top:4px}.pbos-filebtn{position:relative;overflow:hidden;display:inline-flex;align-items:center;cursor:pointer;white-space:nowrap}.pbos-filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}.pbos-localbadge{font-size:11px;background:#edf3ee;color:#587b67;padding:5px 10px;border-radius:20px;white-space:nowrap}.pbos-connection{display:flex;gap:10px;padding:12px;background:#f7f6f1;border-radius:12px;margin-bottom:12px}.pbos-dot{width:9px;height:9px;border-radius:50%;background:#73a487;margin-top:5px;flex-shrink:0}.pbos-connection b{font-size:13px}.pbos-connection p{font-size:12px;color:#827b72;line-height:1.7;margin-top:4px}
+@media(max-width:850px){.pbos-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pbos-form{grid-template-columns:repeat(2,minmax(0,1fr))}.pbos-grid{grid-template-columns:1fr}.pbos-hero{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.pbos-form{grid-template-columns:1fr}.pbos-wide{grid-column:1}.pbos-kpis{gap:8px}.pbos-kpi{padding:12px}.pbos-kpi .v{font-size:19px}.pbos-hero{padding:18px}.pbos-settingsrow{align-items:flex-start;flex-direction:column}}
+
+</style>
+</head>
+<body data-page-node-id="DJ2PDBnmszCtUUNXgK13oP">
+<div data-page-node-id="i5t2K4B1ZLLME26AtHmKKL" class="layout">
+  <!--pnid:4BYzEBbSoEMsmDp5OHY4ET--><!-- 左侧场景导航 -->
+  <aside data-page-node-id="Bue7JAnZ5MRpR7ZowEaLMW" class="side">
+    <div data-page-node-id="5xL62AYlps4VjsDQoWwMvH" class="logo"><!--pnid:KcffEFs00o6V68hmRuY6DL-->总领域</div>
+    <div data-page-node-id="ZY2zUHhtUjdx60RLRHGikJ" class="logo-sub"><!--pnid:CgzDYFbcazoysCGIyOjXDo-->精神 · 看板 一体框架</div>
+    <div data-page-node-id="vn8TWBjnLNEZvpBCrqNujp" class="navtitle"><!--pnid:4223sLmU318fz7KfB9C4wI-->场景导航</div>
+    <div data-page-node-id="HbHealThB0dyNav0001" class="navitem active" data-view="health">🌿 Health Body <span class="badge">置顶</span></div>
+    <div data-page-node-id="ADyJ1TdUB5FLz7ioReXe8T" class="navitem" data-view="spirit"><!--pnid:PBnNCAj4Pg1nk822t5JnVF-->🧠 精神领域 <span data-page-node-id="cQLZb3r0dC99JjheHp8dq2" class="badge" id="navSpirit"><!--pnid:p3ut6xRqCMHbEjVKlB3zex-->0</span></div>
+    <div data-page-node-id="Fgao13gwMAgCV1OqSwaaMU" class="navitem" data-view="tasks"><!--pnid:2gvimyZJtLh0735rvCDAGX-->⛅ 定时任务·场景梳理</div>
+    <div data-page-node-id="YNT2ZkfBPpMXq5kLRDVgBg" class="navitem" data-view="boards"><!--pnid:WsgwnAdizKuE3rDsOOlj5w-->🗂 我的看板</div>
+    <div data-page-node-id="lgLEl6JK5h9hqfSpAknBqL" class="side-foot"><!--pnid:J1yfjpAviDVerjjIbj0c4y-->各板块独立管理 · 数据存本机浏览器<br data-page-node-id="ALwDkftpeJOAGPQCKsoiSQ"><!--pnid:PbPpXpGgEbo7aDSyEcJZ77-->精神领域可交互编辑，看板各自更新</div>
+  </aside>
+
+  <main data-page-node-id="Md7HNNuAwpHNfD5lisWE5s" class="main">
+    <!--pnid:WK9gGlWSIwwgl1N2ZLmZZn--><!-- 视图：精神领域 -->
+    <section data-page-node-id="nTia1d7lIZBuTBpvZitBkV" class="view" id="view-spirit">
+      <header data-page-node-id="z3TLHHRNIsjyLNX1786ihd"><h1 data-page-node-id="1IgT15d4gut0dfJGqxnoqc"><!--pnid:9pzl1ddUBM9HxzgraHPblY-->精神领域</h1>
+      <div data-page-node-id="LGhuh9T0Gtnmo9v4rN1gWl" class="sub"><!--pnid:GM4qB9KPLXy2jGHgK7WNzu-->日常想看的剧 · 书，与随时捕获的灵感</div></header>
+      <div data-page-node-id="zQDPKBF8E2c6LGeteoe6zt" class="intro"><!--pnid:5EUl8FivEBLgu9LrAbKEt3-->“这里收藏那些让精神舒展的东西。你发过来的剧、书、闪念，都会被认真安放。”</div>
+
+      <div data-page-node-id="tQK3QXuVorpqDJqrTgxHv5" class="dash">
+        <div data-page-node-id="X2datAkCGd1sCOssF2afmZ" class="card drama" onclick="go('drama')">
+          <div data-page-node-id="6Stcp72DPfJjrADn651Bvh" class="chead"><span data-page-node-id="iY6NCjCLMdU28WWkHVnRra" class="dot"></span><!--pnid:ZXZJ5eccSkhwVTKoOIduBR-->剧 · 影像</div>
+          <div data-page-node-id="uXJyDC9nOeycavLcCWbtxT" class="stat"><!--pnid:ywkjXQXupcj8tRAmNaznhm-->共 <b data-page-node-id="sJMcv050nV2pLWBFw6dxJj" id="c-drama"><!--pnid:LIi8x0CelnG6bL99b5T7Zk-->0</b><!--pnid:dxAW2GAv45sPiKZ3862HgW--> 部 · 已看 <b data-page-node-id="fa38gPuspe1OP0093K2qtm" id="d-drama"><!--pnid:JKVDbCapjBq8ZibJw0xR4g-->0</b></div>
+          <div data-page-node-id="TP3BZifBTVXNTnbAYaY6fi" class="recent" id="r-drama"></div>
+        </div>
+        <div data-page-node-id="UAcotdAfsepbNVMVKNiWw0" class="card book" onclick="go('book')">
+          <div data-page-node-id="Wb5vgso0dPM3ACbckL7kuX" class="chead"><span data-page-node-id="kaC7axi3n2WOPG5pqlP6l2" class="dot"></span><!--pnid:HU3zPM1vrHrVrXqC3gah0H-->书 · 阅读</div>
+          <div data-page-node-id="XtM5zNM3riCVeRjmOS0UEB" class="stat"><!--pnid:2vYBxKn5k1OrZfB67SYngz-->共 <b data-page-node-id="lva6Fs11YbxkwbRFVJeXYA" id="c-book"><!--pnid:ilxpJaq4U5L17VcnUcBnSk-->0</b><!--pnid:Ib1MwGce65XNFOOvHrvUA3--> 本 · 已读 <b data-page-node-id="A6yAg5qOhyg5oeWiwisz56" id="d-book"><!--pnid:M5f09nkFKmFy0tRZZCReeA-->0</b></div>
+          <div data-page-node-id="1TeLEiXTbjCWHBbarNEbE5" class="recent" id="r-book"></div>
+        </div>
+        <div data-page-node-id="3pACbLBTNCPHG2CW7kybD0" class="card idea" onclick="go('idea')">
+          <div data-page-node-id="93FU2Hdazt3s6dyvnJVcxH" class="chead"><span data-page-node-id="INd0btM9pyAOqg2Xx0eWWV" class="dot"></span><!--pnid:4KsVaDamok9MA9181kNDWu-->灵感 · 闪念</div>
+          <div data-page-node-id="pquUQmpwMY9tKrMA1KwdEE" class="stat"><!--pnid:wGOmD3UFUoQilLiIglyq17-->共 <b data-page-node-id="rwPlUX8tBhHWbjwz4B0ntW" id="c-idea"><!--pnid:S67HECwZVUNuVoErBeMyzl-->0</b><!--pnid:vnLuaxjhaLuyMgv2ryPk7B--> 条 · 已用 <b data-page-node-id="GIr5YVSH7FKfFqWFeoHEyI" id="d-idea"><!--pnid:ovxPPZbsAgPCiljZxFrEGM-->0</b></div>
+          <div data-page-node-id="EP4ZxAoB1k55Z4rUMFIrmq" class="recent" id="r-idea"></div>
+        </div>
+      </div>
+
+      <div data-page-node-id="juTBfpMWUsuJwcAXHbyki6" class="feed"><h3 data-page-node-id="kKylP2Ae7p7ktOBjQoTanZ"><!--pnid:igeeSmwWqCG4PeUSvWZtNT-->最近动态</h3><div data-page-node-id="DaBA3XSH96mfjUIkU2OmJs" id="feed"></div></div>
+
+      <div data-page-node-id="LIeorbMeAvUOXgOxEM2Rt0" class="grid">
+        <section data-page-node-id="I7k0xcGWbAs7hilSFjpKhh" class="col drama" id="col-drama">
+          <h2 data-page-node-id="LabFIHrlT6Kp42led72rKJ"><span data-page-node-id="SDnvh59CwaSqaK3T8y8Gcu" class="dot"></span><!--pnid:XsnroZ2NBprGo4Eu4zRZLE-->剧 · 影像 <span data-page-node-id="Tvg1yooJRtZqQ92xVO6vqV" class="anchor"><!--pnid:3ManfFIvJX9LTzK0A70eS3-->独立空间 ↡</span></h2>
+          <div data-page-node-id="hs1cQlM7xpfAnE5wz8XlMo" class="tip"><!--pnid:C2NKndD49KkvbPAbj4owwC-->想看的剧集、电影、纪录片</div>
+          <form data-page-node-id="XkiSxVPELRZXrNVR4t83Vy" data-type="drama"><input data-page-node-id="AJYevdFfXAJq87oaB4ejFk" placeholder="添加一部想看的剧…"><button data-page-node-id="VAATRxiEF9BJCpXKcy7yEd"><!--pnid:Yt0YSCAczO7m0VIjPLqbzp-->＋</button></form>
+          <ul data-page-node-id="exhGjSjGAanoBj1mPv82jx" class="list" data-type="drama"></ul>
+        </section>
+        <section data-page-node-id="clkkL7Xiew8jraMQEf0vNK" class="col book" id="col-book">
+          <h2 data-page-node-id="GUuu4net6vR9JYMF0iGRtq"><span data-page-node-id="6teeHGObE2xI3kYcWxEtBM" class="dot"></span><!--pnid:bhHhqTolKZXWggSQT6bJLe-->书 · 阅读 <span data-page-node-id="pgMhdpopjy7dIc9C7SlH6L" class="anchor"><!--pnid:P05NRoIkCvYKjNHYxLHuAW-->独立空间 ↡</span></h2>
+          <div data-page-node-id="lkUreSAwBgIwGqJ4tMomgO" class="tip"><!--pnid:yB5qkrVjeNIBrPB9exnegO-->想读的书、在读的书、值得重读的书</div>
+          <form data-page-node-id="alYefdcsvsy1XypwxMFd3E" data-type="book"><input data-page-node-id="R7QydfwoSCs7Xf99ImsFEO" placeholder="添加一本书…"><button data-page-node-id="JEuduFhX36Hq9cMQCucu8F"><!--pnid:JVVgeWbXy4D2pBdIQ1umIN-->＋</button></form>
+          <ul data-page-node-id="aL9IILozdnkMslN8LsxcPU" class="list" data-type="book"></ul>
+        </section>
+        <section data-page-node-id="EC9wyajR15jqx6Z7ZyHEjh" class="col idea" id="col-idea">
+          <h2 data-page-node-id="5MwRMai7254wvxbMWNoq1q"><span data-page-node-id="dju3u92T5Voa8E1FoegsMe" class="dot"></span><!--pnid:TZmzpLGEzevz2I9JhSmU0P-->灵感 · 闪念 <span data-page-node-id="PpDdsYqe38hmd2vQn5Mbla" class="anchor"><!--pnid:Rped9xPhLBKi7tPHw69LNQ-->独立空间 ↡</span></h2>
+          <div data-page-node-id="iNaHhivjyjjytjEpz31Uus" class="tip"><!--pnid:6GmnDytDk5ZDkbLcLIWgwn-->一句话的触动、突然想到的点子</div>
+          <form data-page-node-id="0GBduyOzhWdhozePKSeSvX" data-type="idea"><input data-page-node-id="7GIBHxJhOy0F6ZTy0izvaU" placeholder="记录一个灵感…"><button data-page-node-id="UczKmeoXRfb5D7IB5JIZzH"><!--pnid:eTCeHXPyV6b2BLJL4XLCX5-->＋</button></form>
+          <ul data-page-node-id="8taLcQYFCJGg4L0W0gflRy" class="list" data-type="idea"></ul>
+        </section>
+      </div>
+
+      <footer data-page-node-id="Jhh2AROX50Upf46QwecWgn"><!--pnid:Thz9DGsgxLYZLgNEtcoL9L-->
+        当前共收藏 <span data-page-node-id="P1Oxpf8JHD1yzoku5yqCK2" class="count" id="cnt"><!--pnid:Qgfd2G1ysaiZdz4E6Q3Y95-->0</span><!--pnid:hrsNBVL58sbslnW8uzEHGP--> 条 · 也可直接把内容发给我，我帮你整理进这个空间<br data-page-node-id="4DcU0ipiCvCkkvd7sb3o0O"><!--pnid:aTw2qd6stpeNZaiRI8J3k5-->
+        总领域聚合展示，各板块仍独立管理 · 数据保存在本机浏览器
+      </footer>
+    </section>
+
+    <!--pnid:N9EYDZatn4QYFQvOCqHGtf--><!-- 视图：定时任务·场景梳理看板 -->
+    <section data-page-node-id="0NsF89bkrRgVtmJvdi05Ij" class="view" id="view-tasks">
+      <div data-page-node-id="i4HJiqbOfe75rf3BrQJaeY" class="taskwrap">
+        <div data-page-node-id="r8Gxk6jkRz66VjD4SQHtSO" class="taskbar">
+          <h2 data-page-node-id="dMqEr1POASQc0ebBwa9PdV"><!--pnid:JrRIT8p2B6SnPBC8Be69tB-->⛅ 定时任务 · 场景梳理看板</h2>
+          <a data-page-node-id="wQUvkxs1Bz2GfeyQ1Q341z" href="https://aac9bdfb44b172d45.app.workbuddy.host/?sharecode=YYACHHPRSW" rel="noopener" target="_blank"><!--pnid:0N4lFsIKI6L9eiylkwgLKS-->↗ 新标签打开</a>
+          <span data-page-node-id="XYTjtTPu2d76cgi5ZLBFHA" class="hint"><!--pnid:qaBoNnOT5ZEVxrCLkpqCC3-->与精神领域同处一个框架，点左侧导航切换</span>
+        </div>
+        <div style="padding:40px 20px;text-align:center;color:#8a8178;font-size:14px;line-height:1.8">该看板是外部页面，无法嵌入这里。<br>请点上方「↗ 新标签打开」查看。</div>
+      </div>
+    </section>
+
+    <!--pnid:W9iIMhtwdSGsCndE5i4PY6--><!-- 视图：我的看板总览 -->
+    <section data-page-node-id="sbfhUt84aoBuk2DX7yNoxi" class="view" id="view-boards">
+      <div data-page-node-id="MfKHi7DTx2u6SKcpanDzqS" class="boards">
+        <h2 data-page-node-id="q5tbIbtNu959DzzN5C62uY"><!--pnid:yE4azASYxlB4ZACDbBsDml-->🗂 我的看板</h2>
+        <p data-page-node-id="VIVdavu6dYFlrbp3Iolk9X" class="boards-tip"><!--pnid:jEC1EFRfl2OmrrmbIyy2Lb-->这里集中收纳您在 WorkBuddy 内的所有看板入口，点击即自动跳转打开；各看板仍独立更新、各施其职，但从此一处可查，不再散落难找。</p>
+        <form data-page-node-id="aI5oOSkDtVCSy82Sz2ITZZ" id="boardForm">
+          <input data-page-node-id="ylcZuMzioNunt3DFWU2Dt9" id="bName" placeholder="看板名称，如：定时任务场景梳理">
+          <input data-page-node-id="dy8oM8lyJV8DUuoy5wU8jD" id="bUrl" placeholder="看板链接 / 分享链接">
+          <button data-page-node-id="8HHFPRarDzLMco2aUkxxym" type="submit"><!--pnid:b4mq5PiKrSs7c9kR76fDtn-->＋ 添加</button>
+        </form>
+        <ul data-page-node-id="bhvxgAoO5nbyQLwnQgaJGm" class="board-list" id="boardList"></ul>
+      </div>
+    </section>
+    <!-- 视图：Health Body（日常记录 + 每周回顾） -->
+    <section data-page-node-id="HbHealThB0dyView01" class="view active" id="view-health">
+      <header data-page-node-id="HbHealThB0dyHd0001"><h1 data-page-node-id="HbHealThB0dyH10001">🌿 Health Body</h1>
+      <div data-page-node-id="HbHealThB0dySb0001" class="sub">训练 · 饮食 · 恢复，逐日归档；每周日一份回顾</div></header>
+      <div data-page-node-id="HbHealThB0dyTab001" class="hbtabs">
+        <button data-hb="overview" class="on">身体总览</button>
+        <button data-hb="daily">日常记录</button>
+        <button data-hb="body">身体档案</button>
+        <button data-hb="training">训练中心</button>
+        <button data-hb="nutrition">饮食营养</button>
+        <button data-hb="recovery">睡眠恢复</button>
+        <button data-hb="reports">趋势复盘</button>
+        <button data-hb="weekly">旧版周回顾</button>
+        <button data-hb="fit">体能记录</button>
+        <button data-hb="settings">数据与设置</button>
+      </div>
+
+
+      <!-- Personal Body OS V1: 本地结构化数据层 -->
+      <section class="hbpane active" id="hb-overview">
+        <div class="pbos-hero">
+          <div><div class="pbos-eyebrow">PERSONAL BODY OS · V1</div><h2>身体总览</h2><p>把身体变化、训练表现与恢复状态放在同一张长期地图里。</p></div>
+          <div class="pbos-date" id="pbosToday"></div>
+        </div>
+        <div class="pbos-kpis" id="pbosKpis"></div>
+        <div class="pbos-grid" id="pbosTrendGrid"></div>
+        <div class="hbpanel">
+          <div class="pbos-panelhead"><h3>今天的状态</h3><span class="pbos-muted">由你录入的数据汇总</span></div>
+          <div id="pbosTodayState" class="pbos-empty">还没有今天的记录。先从每日记录或训练中心开始。</div>
+        </div>
+        <div class="hbpanel">
+          <div class="pbos-panelhead"><h3>最近活动</h3><span class="pbos-muted">最新 8 条</span></div>
+          <div id="pbosRecent" class="pbos-list"></div>
+        </div>
+      </section>
+
+      <section class="hbpane" id="hb-body">
+        <div class="pbos-pagehead"><h2>身体档案</h2><p>记录测量数据，不用每天测量；尽量在相近条件下比较趋势。</p></div>
+        <div class="hbpanel">
+          <form id="pbosBodyForm" class="pbos-form">
+            <label>测量日期<input type="date" name="date" required></label>
+            <label>体重 kg<input type="number" name="weight" min="0" step=".1" placeholder="例如 65.0"></label>
+            <label>体脂率 %<input type="number" name="bodyFat" min="0" max="75" step=".1" placeholder="例如 32.5"></label>
+            <label>肌肉量 kg<input type="number" name="muscle" min="0" step=".1" placeholder="选填"></label>
+            <label>腰围 cm<input type="number" name="waist" min="0" step=".1" placeholder="选填"></label>
+            <label>臀围 cm<input type="number" name="hip" min="0" step=".1" placeholder="选填"></label>
+            <label>大腿围 cm<input type="number" name="thigh" min="0" step=".1" placeholder="选填"></label>
+            <label>内脏脂肪等级<input type="number" name="visceral" min="0" step="1" placeholder="选填"></label>
+            <label class="pbos-wide">测量来源<input name="source" placeholder="例如：健身房体测 / 家用体脂秤"></label>
+            <label class="pbos-wide">备注<textarea name="notes" rows="2" placeholder="测量条件、经期、运动后等"></textarea></label>
+            <div class="pbos-wide pbos-actions"><button class="fb-btn" type="submit">保存测量</button><span class="pbos-muted" id="pbosBodyStatus"></span></div>
+          </form>
+        </div>
+        <div class="hbpanel"><div class="pbos-panelhead"><h3>测量历史</h3><span class="pbos-muted">按日期倒序</span></div><div id="pbosBodyHistory" class="pbos-tablewrap"></div></div>
+      </section>
+
+      <section class="hbpane" id="hb-training">
+        <div class="pbos-pagehead"><h2>训练中心</h2><p>力量训练、网球、普拉提和有氧统一归档。计划与实际训练分开记录。</p></div>
+        <div class="hbpanel">
+          <form id="pbosWorkoutForm" class="pbos-form">
+            <label>训练日期<input type="date" name="date" required></label>
+            <label>训练类型<select name="type"><option>力量训练</option><option>网球</option><option>普拉提</option><option>有氧</option><option>拉伸/恢复</option><option>其他</option></select></label>
+            <label>专项 / 部位<input name="focus" placeholder="臀腿、背肩、发球、底线等"></label>
+            <label>时长 min<input type="number" name="duration" min="0" step="5" placeholder="例如 60"></label>
+            <label>主观强度 RPE<input type="number" name="rpe" min="1" max="10" step="1" placeholder="1–10"></label>
+            <label>训练前精力<select name="energy"><option value="">未记录</option><option>低</option><option>一般</option><option>充足</option></select></label>
+            <label class="pbos-wide">训练内容 / 动作组数<textarea name="details" rows="3" placeholder="例如：臀推 3×10 40kg；高位下拉 3×12 20kg；或网球正反手多球 30min"></textarea></label>
+            <label class="pbos-wide">训练感受 / 教练反馈<textarea name="notes" rows="2" placeholder="技术要点、动作质量、疼痛或不适等"></textarea></label>
+            <div class="pbos-wide pbos-actions"><button class="fb-btn" type="submit">保存训练</button><span class="pbos-muted" id="pbosWorkoutStatus"></span></div>
+          </form>
+        </div>
+        <div class="hbpanel"><div class="pbos-panelhead"><h3>训练历史</h3><span class="pbos-muted">力量 / 网球 / 普拉提 / 有氧</span></div><div id="pbosWorkoutHistory" class="pbos-list"></div></div>
+      </section>
+
+      <section class="hbpane" id="hb-nutrition">
+        <div class="pbos-pagehead"><h2>饮食营养</h2><p>先记录真实食物与重量，再逐步完善营养估算；不把估算值当成检测结果。</p></div>
+        <div class="hbpanel">
+          <form id="pbosMealForm" class="pbos-form">
+            <label>日期<input type="date" name="date" required></label>
+            <label>餐次<select name="meal"><option>早餐</option><option>午餐</option><option>下午加餐</option><option>晚餐</option><option>训练后</option><option>其他</option></select></label>
+            <label>食物名称<input name="food" required placeholder="例如：鸡胸肉、米饭"></label>
+            <label>重量 g<input type="number" name="grams" min="0" step="1" placeholder="例如 120"></label>
+            <label>蛋白质 g<input type="number" name="protein" min="0" step=".1" placeholder="选填"></label>
+            <label>碳水 g<input type="number" name="carbs" min="0" step=".1" placeholder="选填"></label>
+            <label>脂肪 g<input type="number" name="fat" min="0" step=".1" placeholder="选填"></label>
+            <label>热量 kcal<input type="number" name="calories" min="0" step="1" placeholder="选填"></label>
+            <label>重量口径<select name="weightBasis"><option>熟重</option><option>生重</option><option>包装标示</option><option>估算</option></select></label>
+            <label>数据来源<select name="source"><option>手动估算</option><option>包装营养标签</option><option>食物数据库</option><option>餐厅标示</option></select></label>
+            <label class="pbos-wide">备注<input name="notes" placeholder="品牌、烹饪方式、饱腹感等"></label>
+            <div class="pbos-wide pbos-actions"><button class="fb-btn" type="submit">添加食物记录</button><span class="pbos-muted" id="pbosMealStatus"></span></div>
+          </form>
+        </div>
+        <div class="hbpanel"><div class="pbos-panelhead"><h3>近期饮食记录</h3><span class="pbos-muted">可持续补录</span></div><div id="pbosMealHistory" class="pbos-list"></div></div>
+      </section>
+
+      <section class="hbpane" id="hb-recovery">
+        <div class="pbos-pagehead"><h2>睡眠恢复</h2><p>用睡眠、精力、疲劳和酸痛决定训练负荷；主观感受也值得记录。</p></div>
+        <div class="hbpanel">
+          <form id="pbosRecoveryForm" class="pbos-form">
+            <label>日期<input type="date" name="date" required></label>
+            <label>睡眠时长 h<input type="number" name="sleep" min="0" max="24" step=".1" placeholder="例如 7.5"></label>
+            <label>睡眠质量<select name="sleepQuality"><option value="">未记录</option><option>差</option><option>一般</option><option>良好</option><option>很好</option></select></label>
+            <label>精力水平<select name="energy"><option value="">未记录</option><option>低</option><option>一般</option><option>充足</option></select></label>
+            <label>疲劳程度<select name="fatigue"><option value="">未记录</option><option>低</option><option>中</option><option>高</option></select></label>
+            <label>酸痛程度<select name="soreness"><option value="">未记录</option><option>无</option><option>轻微</option><option>明显</option><option>严重</option></select></label>
+            <label>饮水 ml<input type="number" name="water" min="0" step="50" placeholder="例如 1800"></label>
+            <label>静息心率 bpm<input type="number" name="rhr" min="0" step="1" placeholder="选填"></label>
+            <label>HRV ms<input type="number" name="hrv" min="0" step="1" placeholder="选填"></label>
+            <label class="pbos-wide">身体状态 / 疼痛 / 备注<textarea name="notes" rows="3" placeholder="记录身体感受；如有持续或加重的疼痛，避免强行训练"></textarea></label>
+            <div class="pbos-wide pbos-actions"><button class="fb-btn" type="submit">保存恢复记录</button><span class="pbos-muted" id="pbosRecoveryStatus"></span></div>
+          </form>
+        </div>
+        <div class="hbpanel"><div class="pbos-panelhead"><h3>恢复历史</h3><span class="pbos-muted">按日期倒序</span></div><div id="pbosRecoveryHistory" class="pbos-list"></div></div>
+      </section>
+
+      <section class="hbpane" id="hb-reports">
+        <div class="pbos-pagehead"><h2>趋势与复盘</h2><p>根据你在 V1 中录入的数据生成简单周 / 月摘要。没有数据的指标会明确显示缺失。</p></div>
+        <div class="pbos-periodbar"><label>复盘周期<select id="pbosPeriod"><option value="week">最近 7 天</option><option value="month">最近 30 天</option></select></label><button class="fb-btn" id="pbosRefreshReport" type="button">生成复盘</button></div>
+        <div id="pbosReport" class="hbpanel pbos-report"><div class="pbos-empty">点击「生成复盘」查看数据摘要。</div></div>
+      </section>
+
+      <section class="hbpane" id="hb-settings">
+        <div class="pbos-pagehead"><h2>数据与设置</h2><p>V1 使用当前浏览器本地存储。请定期导出备份；清除浏览器数据前先下载备份。</p></div>
+        <div class="hbpanel">
+          <h3>数据管理</h3>
+          <div class="pbos-settingsrow"><div><b>导出全部 Body OS 数据</b><p>包含身体测量、训练、饮食、恢复和每日打卡。</p></div><button class="fb-btn" id="pbosExport" type="button">导出 JSON</button></div>
+          <div class="pbos-settingsrow"><div><b>导入备份</b><p>只接受本工具导出的 JSON 格式；导入会合并记录并按 ID 去重。</p></div><label class="fb-btn pbos-filebtn">选择 JSON 文件<input id="pbosImport" type="file" accept="application/json"></label></div>
+          <div class="pbos-settingsrow"><div><b>记录数量</b><p id="pbosCounts">正在统计…</p></div><span class="pbos-localbadge">本机浏览器</span></div>
+        </div>
+        <div class="hbpanel">
+          <h3>连接状态与下一阶段</h3>
+          <div class="pbos-connection"><span class="pbos-dot"></span><div><b>本地模式已启用</b><p>Supabase 云数据库、账号登录、ChatGPT 双向连接尚未配置。当前数据不会自动同步到其他设备，也不会自动发送给 ChatGPT。</p></div></div>
+          <div class="pbos-muted">后续接入接口：database adapter · AI coach adapter · sync adapter。任何训练计划在写入实际训练记录前，都应由你确认。</div>
+        </div>
+      </section>
+
+            <div data-page-node-id="HbHealThB0dyDly01" class="hbpane" id="hb-daily">
+
+        <!-- 断食计时器 -->
+        <div class="fastbar" id="fastBar" data-page-node-id="HbFastBar0001">
+          <div class="fb-l">
+            <span class="fb-ico" id="fbIco">⏳</span>
+            <div>
+              <div class="fb-title">断食计时</div>
+              <div class="fb-sub" id="fbSub">未开始 · 目标 16h</div>
+            </div>
+          </div>
+          <div class="fb-mid">
+            <div class="fb-clock" id="fbClock">00:00:00</div>
+            <div class="fb-goal"><i id="fbBar"></i></div>
+          </div>
+          <div class="fb-r">
+            <button class="fb-btn" id="fbBtn">开始断食</button>
+            <button class="fb-btn ghost" id="fbClear" title="清除今日记录">清除</button>
+          </div>
+        </div>
+
+
+        <!-- 日常快速录入：独立于 WorkBuddy，先保存在本机 -->
+        <section class="hbpanel" id="dailyEntryPanel">
+          <h3>✍️ 今日快速记录</h3>
+          <p class="fitintro">随时补录，保存后进入本机记录库。未填写的项目不会覆盖已有数据。</p>
+          <form id="dailyEntryForm" class="daily-entry-form">
+            <label>日期<input id="logDate" type="date" required></label>
+            <label>体重 kg<input id="logWeight" type="number" step="0.1" min="0" placeholder="例如 63.2"></label>
+            <label>睡眠 小时<input id="logSleep" type="number" step="0.1" min="0" max="24" placeholder="例如 7.5"></label>
+            <label>饮水 ml<input id="logWater" type="number" step="50" min="0" placeholder="例如 1800"></label>
+            <label>训练类型
+              <select id="logTraining">
+                <option value="">未记录</option><option>力量训练</option><option>臀腿</option><option>背肩</option>
+                <option>普拉提</option><option>网球</option><option>有氧</option><option>休息</option><option>其他</option>
+              </select>
+            </label>
+            <label>训练时长 min<input id="logDuration" type="number" min="0" step="5" placeholder="例如 60"></label>
+            <label class="wide">饮食记录<textarea id="logMeals" rows="3" placeholder="早餐、午餐、加餐、晚餐……"></textarea></label>
+            <label class="wide">身体状态 / 备注<textarea id="logNotes" rows="2" placeholder="精神、饥饿感、疲劳、经期、身体感受等"></textarea></label>
+            <div class="wide entry-actions"><button class="fb-btn" type="submit">保存今日记录</button><button class="fb-btn ghost" type="button" id="exportDailyData">导出记录备份</button></div>
+          </form>
+          <div id="dailySaveStatus" class="hbfoot" aria-live="polite"></div>
+        </section>
+
+        <section class="hbpanel" id="dailyAgentPanel">
+          <div class="hp-head"><h3>🤖 每日总结</h3><span class="hbpill rest" id="agentModeBadge">本地模式</span></div>
+          <p class="fitintro">当前版本先由网站本地生成基础摘要，不依赖 WorkBuddy。接入独立 AI 服务后，这里可以升级为 GPT 风格的个性化分析。</p>
+          <div id="dailyAgentSummary" class="hbrep">保存当天记录后，点击生成总结。</div>
+          <div class="entry-actions"><button class="fb-btn" type="button" id="generateDailySummary">生成今日总结</button></div>
+        </section>
+
+        <section class="hbpanel">
+          <div class="hp-head"><h3>🗓 最近记录</h3><span class="hbpill rest" id="dailyRecordCount">0 条</span></div>
+          <div id="dailyRecordList" class="daily-record-list"><div class="empty">还没有新增记录</div></div>
+        </section>
+
+        <!-- 当日卡片 -->
+        <div class="hbtoday" data-page-node-id="HbT0dayCard0001">
+          <div class="ht-head">
+            <div class="ht-date">
+              <span class="ht-d" data-page-node-id="HbT0dayDate001">11-17</span>
+              <span class="ht-w" data-page-node-id="HbT0dayWeek001">周二</span>
+            </div>
+            <div class="ht-train">
+              <span class="hbpill na" data-page-node-id="HbT0dayPill001">训练 · 未记录</span>
+              <span class="ht-dur" data-page-node-id="HbT0dayDur001">—</span>
+            </div>
+          </div>
+
+          <div class="ht-metrics">
+            <div class="hm"><span class="hm-k">饮水</span><span class="hm-v na" data-page-node-id="HbT0dayWtr001">未记</span></div>
+            <div class="hm"><span class="hm-k">睡眠</span><span class="hm-v na" data-page-node-id="HbT0daySlp001">未记</span></div>
+            <div class="hm"><span class="hm-k">体重 · 半夜</span><span class="hm-v" data-page-node-id="HbT0dayWgt001">65.7<small>kg</small></span></div>
+            <div class="hm"><span class="hm-k">训练</span><span class="hm-v na" data-page-node-id="HbT0dayCnt001">未记</span></div>
+            <div class="hm"><span class="hm-k">蛋白质</span><span class="hm-v" data-page-node-id="HbT0dayPro001">≈12<small>g</small></span></div>
+          </div>
+
+          <div class="ht-meals">
+            <div class="meal" data-page-node-id="HbMeal000000001">
+              <div class="m-tag">早餐</div>
+              <div class="m-body"><span class="chip sub">2个鸡蛋</span></div>
+            </div>
+            <div class="meal" data-page-node-id="HbMeal000000002">
+              <div class="m-tag">午餐</div>
+              <div class="m-body"><span class="chip sub">未记录</span></div>
+            </div>
+            <div class="meal" data-page-node-id="HbMeal000000003">
+              <div class="m-tag">加餐</div>
+              <div class="m-body"><span class="chip sub">未记录</span></div>
+            </div>
+            <div class="meal" data-page-node-id="HbMeal000000004">
+              <div class="m-tag">晚餐</div>
+              <div class="m-body"><span class="chip sub">未记录</span></div>
+            </div>
+          </div>
+
+          <div class="ht-note" data-page-node-id="HbT0dayNote001"><span class="nt-k">今日</span>01:22 半夜报体重 65.7kg，为首个正式记录点，暂无历史基线可对比；其余数据待白天补录。蛋白质为按常见食材的估算值（鸡蛋1个≈6g），随三餐更新。</div>
+        </div>
+
+        <!-- 累计指标 -->
+        <div class="hbkpis">
+          <div class="hbkpi"><div class="k">记录天数</div><div class="v">16<small>天</small></div><div class="n">11/02 – 11/17 · 体重首录 65.7kg（半夜非晨重）</div></div>
+          <div class="hbkpi"><div class="k">训练次数</div><div class="v">8<small>次</small></div><div class="n">体能3 · 举铁2 · 网球1 · 普拉提1 · 有氧1</div></div>
+          <div class="hbkpi"><div class="k">训练时长</div><div class="v">605<small>min</small></div><div class="n">2 次未记时长</div></div>
+          <div class="hbkpi"><div class="k">日均饮水</div><div class="v">1249<small>ml</small></div><div class="n">13 天有记录 · 11/16 已含茶饮 1410ml</div></div>
+          <div class="hbkpi warn"><div class="k">睡眠 / 体重</div><div class="v">缺失</div><div class="n">仅 11/03 记 4.3h</div></div>
+        </div>
+
+        <!-- 历史记录 -->
+        <div class="hbpanel">
+          <div class="hp-head">
+            <h3>历史记录</h3>
+            <div class="hp-switch" data-page-node-id="HbHistSwitch001">
+              <button class="hs-btn on" data-hsmode="week">按日</button>
+              <button class="hs-btn" data-hsmode="list">简表</button>
+            </div>
+          </div>
+
+          <!-- 卡片模式 -->
+          <div class="hs-pane active" id="hs-week" data-page-node-id="HbHistWeekPane1">
+
+            <div class="wkbar" data-page-node-id="HbWeekBar00001">
+              <button class="wk-tab" data-wk="w3">第 3 周 · 11/16–11/22<span>进行中</span></button>
+              <button class="wk-tab active" data-wk="w2">第 2 周 · 11/09–11/15<span>1 次训练</span></button>
+              <button class="wk-tab" data-wk="w1">第 1 周 · 11/02–11/08<span>6 次 455min</span></button>
+            </div>
+
+            <!-- 第 3 周 -->
+            <div class="wkpane" id="wk-w3" data-page-node-id="HbWeek3Pane001">
+              <div class="dayrow" data-page-node-id="HbDay11_16001">
+                <div class="dr-l"><span class="dr-d">11-16</span><span class="dr-w">周一</span></div>
+                <div class="dr-m"><span class="hbpill cardio">大循环＋爬坡</span></div>
+                <div class="dr-r"><b>75</b> min · 饮水 <b>2010</b> ml</div>
+                <div class="dr-x">6 组循环＋爬坡 32min（速度3／坡度12）</div>
+              </div>
+              <div class="dayrow" data-page-node-id="HbDay11_17001">
+                <div class="dr-l"><span class="dr-d">11-17</span><span class="dr-w">周二</span></div>
+                <div class="dr-m"><span class="hbpill na">未记录</span></div>
+                <div class="dr-r">早餐 2个鸡蛋 · 半夜体重 <b>65.7</b> kg · 其余未记</div>
+                <div class="dr-x">01:22 半夜称重；首个正式体重记录点</div>
+              </div>
+            </div>
+
+            <!-- 第 2 周 -->
+            <div class="wkpane active" id="wk-w2" data-page-node-id="HbWeek2Pane001">
+              <div class="dayrow" data-page-node-id="HbDay11_09001">
+                <div class="dr-l"><span class="dr-d">11-09</span><span class="dr-w">周一</span></div>
+                <div class="dr-m"><span class="hbpill force">健身房举铁 · 臀腿</span></div>
+                <div class="dr-r">时长 <b class="flag">未记</b> · 饮水 <b class="ok">2580</b> ml</div>
+                <div class="dr-x">练后补两个蛋；本周唯一一次训练</div>
+              </div>
+              <div class="dayrow" data-page-node-id="HbDay11_10001">
+                <div class="dr-l"><span class="dr-d">11-10</span><span class="dr-w">周二</span></div>
+                <div class="dr-m"><span class="hbpill rest">休息</span></div>
+                <div class="dr-r">饮水 <b class="flag">800</b> ml</div>
+                <div class="dr-x">苏打饼干 2 包＋曲奇 2 块，零食约 350–400 kcal</div>
+              </div>
+              <div class="dayrow" data-page-node-id="HbDay11_11001">
+                <div class="dr-l"><span class="dr-d">11-11</span><span class="dr-w">周三</span></div>
+                <div class="dr-m"><span class="hbpill rest">休息 · 经期D1</span></div>
+                <div class="dr-r">饮水 <b>1200</b> ml</div>
+                <div class="dr-x">牛肉汤锅钠偏高；晚未吃</div>
+              </div>
+              <div class="dayrow" data-page-node-id="HbDay11_12001">
+                <div class="dr-l"><span class="dr-d">11-12</span><span class="dr-w">周四</span></div>
+                <div class="dr-m"><span class="hbpill rest">休息 · 经期D2</span></div>
+                <div class="dr-r">饮水 <b>1200</b> ml</div>
+                <div class="dr-x">蛋白质约 58g，本周最高</div>
+              </div>
+              <div class="dayrow" data-page-node-id="HbDay11_13001">
+                <div class="dr-l"><span class="dr-d">11-13</span><span class="dr-w">周五</span></div>
+                <div class="dr-m"><span class="hbpill rest">休息 · 经期D3</span></div>
+                <div class="dr-r">饮水 <b class="flag">940</b> ml</div>
+                <div class="dr-x">下午晚间未再报</div>
+              </div>
+              <div class="dayrow" data-page-node-id="HbDay11_14001">
+                <div class="dr-l"><span class="dr-d">11-14</span><span class="dr-w">周六</span></div>
+                <div class="dr-m"><span class="hbpill rest">休息</span></div>
+                <div class="dr-r">饮水 <b class="flag">未记</b></div>
+                <div class="dr-x">全天两顿，晚间烧烤（苕皮／豆干／牛肉串 5）</div>
+              </div>
+              <div class="dayrow" data-page-node-id="HbDay11_15001">
+                <div class="dr-l"><span class="dr-d">11-15</span><span class="dr-w">周日</span></div>
+                <div class="dr-m"><span class="hbpill rest">休息</span></div>
+                <div class="dr-r">饮水 <b class="flag">未记</b></div>
+                <div class="dr-x">11:00 起床，作息后移；晚餐米线＋肉干派</div>
+              </div>
+            </div>
+
+            <!-- 第 1 周 -->
+            <div class="wkpane" id="wk-w1" data-page-node-id="HbWeek1Pane001">
+              <div class="dayrow" data-page-node-id="HbDay11_02001">
+                <div class="dr-l"><span class="dr-d">11-02</span><span class="dr-w">周一</span></div>
+                <div class="dr-m"><span class="hbpill force">体能训练</span></div>
+                <div class="dr-r"><b>75</b> min · 饮水 <b>1000</b> ml</div>
+                <div class="dr-x">死虫 35×5、卷腹摸脚尖 30×5</div>
+              </div>
+              <div class="dayrow" data-page-node-id="HbDay11_03001">
+                <div class="dr-l"><span class="dr-d">11-03</span><span class="dr-w">周二</span></div>
+                <div class="dr-m"><span class="hbpill force">健身房举铁 · 背</span></div>
+                <div class="dr-r"><b>80</b> min · 饮水 <b class="ok">1640</b> ml</div>
+                <div class="dr-x">引体 12×5、绳索面拉；睡 4.3h</div>
+              </div>
+              <div class="dayrow" data-page-node-id="HbDay11_04001">
+                <div class="dr-l"><span class="dr-d">11-04</span><span class="dr-w">周三</span></div>
+                <div class="dr-m"><span class="hbpill pil">普拉提</span></div>
+                <div class="dr-r">时长 <b class="flag">未记</b> · 饮水 <b class="flag">470</b> ml</div>
+                <div class="dr-x">天鹅颈普拉提；全天饮水最低</div>
+              </div>
+              <div class="dayrow" data-page-node-id="HbDay11_05001">
+                <div class="dr-l"><span class="dr-d">11-05</span><span class="dr-w">周四</span></div>
+                <div class="dr-m"><span class="hbpill ball">网球</span></div>
+                <div class="dr-r"><b>180</b> min · 饮水 <b class="flag">940</b> ml</div>
+                <div class="dr-x">18:30–20:00 网球，20:30 后追加</div>
+              </div>
+              <div class="dayrow" data-page-node-id="HbDay11_06001">
+                <div class="dr-l"><span class="dr-d">11-06</span><span class="dr-w">周五</span></div>
+                <div class="dr-m"><span class="hbpill rest">休息 / 恢复</span></div>
+                <div class="dr-r">饮水 <b>1000</b> ml</div>
+                <div class="dr-x">连训 4 天后主动恢复；晚餐羊肉汤锅钠偏高</div>
+              </div>
+              <div class="dayrow" data-page-node-id="HbDay11_07001">
+                <div class="dr-l"><span class="dr-d">11-07</span><span class="dr-w">周六</span></div>
+                <div class="dr-m"><span class="hbpill cardio">有氧</span></div>
+                <div class="dr-r"><b>30</b> min · 饮水 <b>1000</b> ml</div>
+                <div class="dr-x">骑行 30min＋北滨路步行 1h；晚餐火锅</div>
+              </div>
+              <div class="dayrow" data-page-node-id="HbDay11_08001">
+                <div class="dr-l"><span class="dr-d">11-08</span><span class="dr-w">周日</span></div>
+                <div class="dr-m"><span class="hbpill force">体能训练</span></div>
+                <div class="dr-r"><b>90</b> min · 饮水 <b>1000</b> ml</div>
+                <div class="dr-x">17:00 核心训练；全天蛋白质偏低</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 简表模式 -->
+          <div class="hs-pane" id="hs-list" data-page-node-id="HbHistListPane1">
+            <div class="hbscroll">
+              <table class="hbtable">
+                <thead><tr><th>日期</th><th>训练</th><th class="num">时长</th><th class="num">饮水</th><th>三餐与加餐</th><th>备注</th></tr></thead>
+                <tbody>
+                  <tr class="wk"><td colspan="6">第 1 周 11/02–11/08 · 训练 6 次 455 分钟</td></tr>
+                  <tr><td>11-02 一</td><td><span class="hbpill force">体能训练</span></td><td class="num">75</td><td class="num">1000</td><td>早 抹茶大福1个；午 蒸土豆、辣子鸡、水煎五月瓜；加 14:30 水煮蛋2；晚 未记</td><td>死虫 35×5、卷腹摸脚尖 30×5</td></tr>
+                  <tr><td>11-03 二</td><td><span class="hbpill force">健身房举铁</span></td><td class="num">80</td><td class="num ok">1640</td><td>早 水煮蛋2、蓝莓半盒、黑豆茶470ml；午 蒸土豆、辣子鸡、水煎花菜、油麦菜；加 云腿月饼、苏打饼干</td><td>背部日；睡 4.3h</td></tr>
+                  <tr><td>11-04 三</td><td><span class="hbpill pil">普拉提</span></td><td class="num flag">缺失</td><td class="num flag">470</td><td>早 水煮蛋2、吐司1片；午 蒸土豆、辣子鸡、卤鸡腿1个；晚 半个馒头、无糖酸奶</td><td>饮水最低</td></tr>
+                  <tr><td>11-05 四</td><td><span class="hbpill ball">网球</span></td><td class="num">180</td><td class="num flag">940</td><td>早 柠檬橄榄汁、水煮蛋2、红茶；午 蒸土豆、卤牛肉、牛筋丸；加 芋泥蛋</td><td>18:30–20:00 网球</td></tr>
+                  <tr><td>11-06 五</td><td><span class="hbpill rest">休息</span></td><td class="num">—</td><td class="num">1000</td><td>早 水煮蛋1、奶蛋糕2；午 蒸土豆、牛筋丸、辣子鸡；晚 羊肉汤锅</td><td>钠偏高</td></tr>
+                  <tr><td>11-07 六</td><td><span class="hbpill cardio">有氧</span></td><td class="num">30</td><td class="num">1000</td><td>早 苹果美式700ml、矿泉水300ml；晚 水火锅</td><td>骑行＋步行 1h</td></tr>
+                  <tr><td>11-08 日</td><td><span class="hbpill force">体能训练</span></td><td class="num">90</td><td class="num">1000</td><td>早 水煮蛋2、全麦吐司2；午 魔芋丝、辣条；晚 荞麦片、吐司</td><td>蛋白质偏低</td></tr>
+                  <tr class="wk"><td colspan="6">第 2 周 11/09–11/15 · 训练 1 次 · 经期停练</td></tr>
+                  <tr><td>11-09 一</td><td><span class="hbpill force">健身房举铁·臀腿</span></td><td class="num flag">缺失</td><td class="num ok">2580</td><td>早 水煮蛋2、全麦吐司2、红茶4杯；午 蒸土豆、卤牛肉20g、卤鸡全腿1个；晚 未吃正餐，练后蛋2</td><td>本周唯一一次训练</td></tr>
+                  <tr><td>11-10 二</td><td><span class="hbpill rest">休息</span></td><td class="num">—</td><td class="num flag">800</td><td>早 水煮蛋2、吐司2；午 蒸土豆、卤牛肉100g；加 苏打饼干2包、豆干、曲奇2块；晚 肥汁米线</td><td>零食 350–400 kcal</td></tr>
+                  <tr><td>11-11 三</td><td><span class="hbpill rest">休息·经期D1</span></td><td class="num">—</td><td class="num">1200</td><td>早 水煮蛋2、贝果；午 牛肉汤锅；晚 未吃</td><td>钠偏高</td></tr>
+                  <tr><td>11-12 四</td><td><span class="hbpill rest">休息·经期D2</span></td><td class="num">—</td><td class="num">1200</td><td>早 水煮蛋2、全麦吐司2；午 蒸土豆、卤牛肉、娃娃菜；晚 贝果、卤鹅1盒</td><td>蛋白质约 58g</td></tr>
+                  <tr><td>11-13 五</td><td><span class="hbpill rest">休息·经期D3</span></td><td class="num">—</td><td class="num flag">940</td><td>早 水煮蛋2、黑松露苏打饼2；午 蒸土豆、卤牛肉100g、娃娃菜</td><td>晚间未报</td></tr>
+                  <tr><td>11-14 六</td><td><span class="hbpill rest">休息</span></td><td class="num">—</td><td class="num flag">未记</td><td>早 蛋2、油麦菜、猕猴桃2、包子2；午 未吃；晚 20:00 苕皮、豆干、牛肉串5</td><td>烧烤钠高</td></tr>
+                  <tr><td>11-15 日</td><td><span class="hbpill rest">休息</span></td><td class="num">—</td><td class="num flag">未记</td><td>11:00 起；午 米饭、莴笋蛋汤、辣子鸡；晚 稀豆粉米线、肉干派半个</td><td>作息后移</td></tr>
+                  <tr class="wk"><td colspan="6">第 3 周 11/16–11/22 · 进行中</td></tr>
+                  <tr><td>11-16 一</td><td><span class="hbpill cardio">大循环＋爬坡</span></td><td class="num">75</td><td class="num">600</td><td>早 水煮蛋2、南瓜汁；午 蒸土豆、辣子鸡、油麦菜；加 拿铁100ml；晚 水煮蛋2</td><td>6 组＋爬坡 32min</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="hbfoot">单位：饮水 ml ／ 时长 min　·　数据来自「健身饮食记录表.xlsx」</div>
+      </div>
+
+
+      <div data-page-node-id="HbFitPane0001" class="hbpane" id="hb-fit">
+        <div class="hbpanel">
+          <div class="fitintro">绿色＝已解锁，灰色＝还没练过（占位）。kg 列为该项目<b>当前最大公斤数</b>；纪录列为<b>个数 + 组数</b>（如 12个 5组）。练了新器械或刷新纪录，直接在对话里报我，我帮你更新并标上日期。</div>
+          <div class="fitgroup">
+            <div class="fg-head">🏋️ 推 · 胸 / 肩 / 三头<span class="fg-note">还没练过推类动作</span></div>
+              <div class="fitrow">
+                <div class="fr-name lock">杠铃卧推</div><div class="fr-kg na">—</div>
+                <div class="fr-data na">—</div>
+                <div class="fr-date na">—</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name lock">上斜哑铃卧推</div><div class="fr-kg na">—</div>
+                <div class="fr-data na">—</div>
+                <div class="fr-date na">—</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name lock">坐姿推胸机</div><div class="fr-kg na">—</div>
+                <div class="fr-data na">—</div>
+                <div class="fr-date na">—</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name lock">龙门架夹胸</div><div class="fr-kg na">—</div>
+                <div class="fr-data na">—</div>
+                <div class="fr-date na">—</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name lock">哑铃侧平举</div><div class="fr-kg na">—</div>
+                <div class="fr-data na">—</div>
+                <div class="fr-date na">—</div>
+              </div>
+          </div>
+          <div class="fitgroup">
+            <div class="fg-head">🎯 拉 · 背 / 二头<span class="fg-note">11/03 背部日</span></div>
+              <div class="fitrow">
+                <div class="fr-name on">引体向上</div><div class="fr-kg na">—</div>
+                <div class="fr-data"><b>12</b><small>个</small> <b>5</b><small>组</small></div>
+                <div class="fr-date">11/03</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name on">绳索面拉</div><div class="fr-kg">未记</div>
+                <div class="fr-data">已练 · 次数重量未记</div>
+                <div class="fr-date">11/03</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name lock">高位下拉</div><div class="fr-kg na">—</div>
+                <div class="fr-data na">—</div>
+                <div class="fr-date na">—</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name lock">坐姿划船</div><div class="fr-kg na">—</div>
+                <div class="fr-data na">—</div>
+                <div class="fr-date na">—</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name lock">杠铃 / 哑铃弯举</div><div class="fr-kg na">—</div>
+                <div class="fr-data na">—</div>
+                <div class="fr-date na">—</div>
+              </div>
+          </div>
+          <div class="fitgroup">
+            <div class="fg-head">🦵 臀腿<span class="fg-note">11/09 练过臀腿日，具体器械与重量未记</span></div>
+              <div class="fitrow">
+                <div class="fr-name lock">史密斯深蹲</div><div class="fr-kg">待记</div>
+                <div class="fr-data na">待记</div>
+                <div class="fr-date na">—</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name lock">腿举机</div><div class="fr-kg">待记</div>
+                <div class="fr-data na">待记</div>
+                <div class="fr-date na">—</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name lock">罗马尼亚硬拉</div><div class="fr-kg">待记</div>
+                <div class="fr-data na">待记</div>
+                <div class="fr-date na">—</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name lock">臀推 / 臀桥</div><div class="fr-kg">待记</div>
+                <div class="fr-data na">待记</div>
+                <div class="fr-date na">—</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name lock">腿弯举</div><div class="fr-kg">待记</div>
+                <div class="fr-data na">待记</div>
+                <div class="fr-date na">—</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name lock">腿屈伸</div><div class="fr-kg">待记</div>
+                <div class="fr-data na">待记</div>
+                <div class="fr-date na">—</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name lock">哈克深蹲</div><div class="fr-kg na">—</div>
+                <div class="fr-data na">—</div>
+                <div class="fr-date na">—</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name lock sub">单腿哈克</div><div class="fr-kg na">—</div>
+                <div class="fr-data na">—</div>
+                <div class="fr-date na">—</div>
+              </div>
+          </div>
+          <div class="fitgroup">
+            <div class="fg-head">🔥 核心 · 循环<span class="fg-note">6 个动作已解锁</span></div>
+              <div class="fitrow">
+                <div class="fr-name on">死虫式</div><div class="fr-kg na">—</div>
+                <div class="fr-data"><b>35</b><small>个</small> <b>5</b><small>组</small></div>
+                <div class="fr-date">11/02</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name on">卷腹摸脚尖</div><div class="fr-kg na">—</div>
+                <div class="fr-data"><b>30</b><small>个</small> <b>5</b><small>组</small></div>
+                <div class="fr-date">11/02</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name on">抱球开合跳</div><div class="fr-kg na">—</div>
+                <div class="fr-data"><b>30</b><small>个</small> <b>6</b><small>组</small></div>
+                <div class="fr-date">11/16</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name on">弓步抬腿砸球</div><div class="fr-kg na">—</div>
+                <div class="fr-data"><b>24</b><small>个</small> <b>6</b><small>组</small></div>
+                <div class="fr-date">11/16</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name on">平板摸肩</div><div class="fr-kg na">—</div>
+                <div class="fr-data"><b>20</b><small>个</small> <b>6</b><small>组</small></div>
+                <div class="fr-date">11/16</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name on">波比跳</div><div class="fr-kg na">—</div>
+                <div class="fr-data"><b>12</b><small>个</small> <b>6</b><small>组</small></div>
+                <div class="fr-date">11/16</div>
+              </div>
+          </div>
+          <div class="fitgroup">
+            <div class="fg-head">🏃 有氧<span class="fg-note">有氧看时长与坡度，不比重量</span></div>
+              <div class="fitrow">
+                <div class="fr-name on">爬坡走</div><div class="fr-kg na">—</div>
+                <div class="fr-data">坡度12 · 速度3 · 32min</div>
+                <div class="fr-date">11/16</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name on">动感单车 / 骑行</div><div class="fr-kg na">—</div>
+                <div class="fr-data"><b>30</b> min</div>
+                <div class="fr-date">11/07</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name on">户外步行</div><div class="fr-kg na">—</div>
+                <div class="fr-data"><b>1</b> h</div>
+                <div class="fr-date">11/07</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name">跑步机平跑</div><div class="fr-kg na">—</div>
+                <div class="fr-data na">—</div>
+                <div class="fr-date na">—</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name">椭圆机</div><div class="fr-kg na">—</div>
+                <div class="fr-data na">—</div>
+                <div class="fr-date na">—</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name">跳绳</div><div class="fr-kg na">—</div>
+                <div class="fr-data na">—</div>
+                <div class="fr-date na">—</div>
+              </div>
+          </div>
+          <div class="fitgroup">
+            <div class="fg-head">🎾 球类 · 课程<span class="fg-note">固定项目</span></div>
+              <div class="fitrow">
+                <div class="fr-name on">网球</div><div class="fr-kg na">—</div>
+                <div class="fr-data"><b>180</b> min</div>
+                <div class="fr-date">11/05</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name on">普拉提 · 天鹅颈</div><div class="fr-kg na">—</div>
+                <div class="fr-data">时长未记</div>
+                <div class="fr-date">11/04</div>
+              </div>
+              <div class="fitrow">
+                <div class="fr-name on">体能课</div><div class="fr-kg na">—</div>
+                <div class="fr-data">75 / 90 min</div>
+                <div class="fr-date">11/02 · 11/08</div>
+              </div>
+          </div>
+          <div class="hbfoot">力量单位：kg（重量）／个×组（次数）　·　后续练习后随时更新</div>
+        </div>
+      </div>
+
+      <div data-page-node-id="HbHealThB0dyWky01" class="hbpane" id="hb-weekly">
+        <div class="hbweeknav"><button>W45 · 11/02–11/08</button><button class="on">W46 · 11/09–11/15</button><button disabled>W47 · 进行中</button></div>
+        <div class="hbpanel">
+          <div class="hbrep">
+            <h4>概览</h4>
+            <p>本周 <b>1 次</b>训练、<b>时长缺失</b>、<b>1 个项目</b>（力量-臀腿），记录 7 天、6 天休息。上周 6 次 455 分钟，这周掉到 1 次，主因是经期。</p>
+
+            <h4>一、训练</h4>
+            <div class="hbscroll"><table class="hbtable">
+              <thead><tr><th>日期</th><th>项目</th><th class="num">时长</th><th class="num">强度</th><th>要点</th></tr></thead>
+              <tbody>
+                <tr class="wk"><td colspan="6">第 2 周 11/09–11/15 · 训练 1 次 · 时长未记 · 经期停练</td></tr>
+                <tr><td>11-09 一</td><td>力量-臀腿（举铁）</td><td class="num flag">缺失</td><td class="num">中</td><td>动作与组数未记</td></tr>
+                <tr><td>11-10 二</td><td>休息</td><td class="num">—</td><td class="num">—</td><td>无运动</td></tr>
+                <tr><td>11-11 三</td><td>休息</td><td class="num">—</td><td class="num">—</td><td>月经第 1 天</td></tr>
+                <tr><td>11-12 四</td><td>休息</td><td class="num">—</td><td class="num">—</td><td>月经第 2 天</td></tr>
+                <tr><td>11-13 五</td><td>休息</td><td class="num">—</td><td class="num">—</td><td>月经第 3 天</td></tr>
+                <tr><td>11-14 六</td><td>休息</td><td class="num">—</td><td class="num">—</td><td>未运动</td></tr>
+                <tr><td>11-15 日</td><td>休息</td><td class="num">—</td><td class="num">—</td><td>未运动，11:00 起床</td></tr>
+                <tr class="wk"><td colspan="5">第 3 周 11/16–11/22 · 进行中</td></tr>
+                <tr><td>11-16 一</td><td>体能·大循环＋爬坡</td><td class="num">75</td><td class="num">—</td><td>18:10 起：6 组大循环（开合跳30、弓步砸球24、平板摸肩20、波比12），40–45min；随后爬坡 32min（速度3、坡度12）</td></tr>
+              </tbody></table></div>
+
+            <h4>二、结构评价</h4>
+            <table class="hbtable">
+              <thead><tr><th>类型</th><th class="num">次数</th><th>判断</th></tr></thead>
+              <tbody>
+                <tr><td>力量</td><td class="num">1</td><td>仅臀腿，上肢与核心整周空白</td></tr>
+                <tr><td>普拉提</td><td class="num">0</td><td>缺</td></tr>
+                <tr><td>球类</td><td class="num">0</td><td>缺</td></tr>
+                <tr><td>有氧</td><td class="num">0</td><td>缺</td></tr>
+              </tbody></table>
+            <p><span class="hbhl">本周是停练，并非偏科。</span>经期第 1–3 天休息合理，但 11/14、11/15 已恢复仍全天无活动，这是唯一能补上的缺口。</p>
+
+            <h4>三、饮食</h4>
+            <ul>
+              <li><b>蛋白质</b>：每天 40–62 g，没有一天到 80 g（按 65–70 kg 估，目标 90–105 g）。来源只有早餐两个蛋＋卤牛肉，11/14、11/15 连牛肉都没有。</li>
+              <li><b>蔬菜</b>：7 天里 5 天有，但只有油麦菜／娃娃菜，深绿和十字花科整周为零。</li>
+              <li><b>零食与钠</b>：7 天里 5 天有零食；钠集中在 11/11 牛肉汤锅、11/14 晚烧烤、11/15 米线＋肉干派。</li>
+            </ul>
+
+            <h4>四、恢复</h4>
+            <table class="hbtable">
+              <thead><tr><th>指标</th><th class="num">本周</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td>日均饮水</td><td class="num">1344 ml</td><td>5 天有记录；最高 2580，最低 800</td></tr>
+                <tr><td>日均睡眠</td><td class="num flag">缺失</td><td>整周未记</td></tr>
+                <tr><td>体重</td><td class="num flag">缺失</td><td>整周未称，无基准</td></tr>
+              </tbody></table>
+
+            <h4>五、三个值得改的点</h4>
+            <ul>
+              <li><b>11/17 早上空腹称体重</b>报我，经期已结束才准；今晚起每天睡前记睡眠小时数。</li>
+              <li><b>11/17 起早餐加一份非鸡蛋蛋白</b>（牛奶 300ml 或鸡胸 100g），11/18 晚餐加一次红肉补铁。</li>
+              <li><b>11/19 练一次 30 分钟上肢或核心</b>，11/21 或 11/22 补 20–30 分钟快走或爬坡；练后 1 小时内吃 20g 蛋白质。</li>
+            </ul>
+            <p class="hbmeta">数据来源：「健身饮食记录表.xlsx」每日记录表，11/09–11/15 共 7 天。蛋白质、钠、蔬菜频率为按餐食文本的粗略估算，非检测值；不构成医疗或营养处方建议，经期不适或持续疲劳请就医。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+<script data-page-node-id="k44y2OaSWrEhunI5Yz0OnZ" data-pnid-children="YANiPgSniDDReDaAcwtT8A">
+const KEY='spirit_space_v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'[]');
+const LABEL={drama:'剧',book:'书',idea:'灵感'};
+// 待录入队列：把发来的内容登记在此，刷新页面即写入本地空间（按标题去重）
+// 同步数据：优先拉取云端 sync.json（每次加载都取最新，普通刷新即可生效）；
+// 拉取失败则回退到下方内嵌兜底数据，保证离线也能显示。
+const EMBED={
+  pending:[{type:'drama',text:'嫁金钗',current:26,total:0,cat:'剧'},{type:'drama',text:'空枪',cat:'剧'},{type:'drama',text:'后会友期',current:2,total:0,cat:'综艺'},{type:'drama',text:'怪物',current:5,total:0,cat:'剧'}],
+  update:[{text:'嫁金钗',status:'done'},{text:'空枪',status:'done'}]
+};
+function applySync(cfg){
+  let ch=false;
+  (cfg.pending||[]).forEach(p=>{
+    if(!data.some(x=>x.text===p.text)){
+      data.unshift({id:Date.now()+Math.floor(Math.random()*1000),type:p.type,text:p.text,status:'todo',created:Date.now(),current:p.current||0,total:p.total||0,cat:p.cat||''});
+      ch=true;
+    }
+  });
+  (cfg.update||[]).forEach(u=>{
+    const it=data.find(x=>x.text===u.text);
+    if(it){
+      if(u.status!==undefined&&it.status!==u.status){it.status=u.status;ch=true;}
+      if(u.current!==undefined){it.current=u.current;ch=true;}
+      if(u.total!==undefined){it.total=u.total;ch=true;}
+      if(u.cat!==undefined){it.cat=u.cat;ch=true;}
+    }
+  });
+  if(ch){save();render();
+}
+}
+let editing={id:null,field:null};
+applySync(EMBED); // 先兜底，保证立即可见
+function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+function fmt(ts){const d=new Date(ts);return `${d.getMonth()+1}/${d.getDate()}`;}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function add(type,text){
+  text=text.trim(); if(!text)return;
+  data.unshift({id:Date.now(),type,text,status:'todo',created:Date.now(),current:0,total:0,cat:''});
+  save(); render();
+}
+function toggle(id){const it=data.find(x=>x.id===id);if(it){it.status=it.status==='done'?'todo':'done';save();render();}}
+function del(id){data=data.filter(x=>x.id!==id);save();render();}
+function go(type){document.getElementById('col-'+type).scrollIntoView({behavior:'smooth'});}
+
+// 进度与分类编辑
+function progHtml(it){
+  const tot=Number(it.total)||0;
+  if(tot<=0)return '';
+  const cur=Math.min(Number(it.current)||0,tot);
+  const pct=Math.round(cur/tot*100);
+  const left=tot-cur;
+  return `<div class="progwrap"><div class="bar"><div class="fill" style="width:${pct}%"></div></div><div class="progtxt">已看 ${cur} / 共 ${tot} · 剩 ${left} · ${pct}%</div></div>`;
+}
+function editProg(id){editing={id,field:'prog'};render();}
+function editCat(id){editing={id,field:'cat'};render();}
+function cancelEdit(){editing={id:null,field:null};render();}
+function saveProg(id){
+  const cur=Number(document.getElementById('ep-cur').value)||0;
+  const tot=Number(document.getElementById('ep-tot').value)||0;
+  const it=data.find(x=>x.id===id);
+  if(it){it.current=cur;it.total=tot;save();}
+  editing={id:null,field:null};render();
+}
+function saveCat(id){
+  const v=document.getElementById('ec-cat').value.trim();
+  const it=data.find(x=>x.id===id);
+  if(it){it.cat=v;save();}
+  editing={id:null,field:null};render();
+}
+
+function render(){
+  let total=0;
+  ['drama','book','idea'].forEach(type=>{
+    const items=data.filter(x=>x.type===type);
+    total+=items.length;
+    const done=items.filter(x=>x.status==='done').length;
+    document.getElementById('c-'+type).textContent=items.length;
+    document.getElementById('d-'+type).textContent=done;
+    const rec=document.getElementById('r-'+type);
+    if(items.length){
+      rec.innerHTML=items.slice(0,2).map(it=>`<div>${escapeHtml(it.text)}</div>`).join('');
+    }else{
+      rec.innerHTML='<div class="none">还没有内容</div>';
+    }
+    const ul=document.querySelector(`.list[data-type="${type}"]`);
+    ul.innerHTML=items.length?items.map(it=>{
+      const ep = editing.id===it.id && editing.field==='prog';
+      const ec = editing.id===it.id && editing.field==='cat';
+      return `<li class="${it.status==='done'?'done':''}">
+        <div class="txt">${escapeHtml(it.text)}</div>
+        ${it.cat?`<div class="cattag">🏷 ${escapeHtml(it.cat)}</div>`:''}
+        ${progHtml(it)}
+        ${ep?`<div class="editbox"><span>当前</span><input id="ep-cur" type="number" min="0" value="${it.current||0}"><span>总数</span><input id="ep-tot" type="number" min="1" value="${it.total||0}"><button onclick="saveProg(${it.id})">保存</button><button class="cancel" onclick="cancelEdit()">取消</button></div>`:''}
+        ${ec?`<div class="editbox"><span>分类</span><input id="ec-cat" class="wide" value="${escapeHtml(it.cat||'')}" placeholder="如：学习 / 影 / 音"><button onclick="saveCat(${it.id})">保存</button><button class="cancel" onclick="cancelEdit()">取消</button></div>`:''}
+        <div class="meta">
+          <span class="tag ${it.status==='done'?'on':''}" onclick="toggle(${it.id})">${it.status==='done'?'已看 / 已读':'想看'}</span>
+          <button onclick="editProg(${it.id})">进度</button>
+          <button onclick="editCat(${it.id})">分类</button>
+          <span>${fmt(it.created)}</span>
+          <button onclick="del(${it.id})">删除</button>
+        </div>
+      </li>`;
+    }).join(''):'<div class="empty">还是空的<br>添加第一条吧 ✦</div>';
+  });
+  document.getElementById('cnt').textContent=total;
+  document.getElementById('navSpirit').textContent=total;
+  const feed=document.getElementById('feed');
+  const recent=[...data].sort((a,b)=>b.created-a.created).slice(0,6);
+  feed.innerHTML=recent.length?recent.map(it=>`
+    <div class="item">
+      <span class="tagmini ${it.type}">${LABEL[it.type]}</span>
+      <span class="ftxt">${escapeHtml(it.text)}</span>
+      <span class="fdate">${fmt(it.created)}</span>
+    </div>`).join(''):'<div class="empty">还没有动态，添加第一条吧</div>';
+}
+document.querySelectorAll('form').forEach(f=>{
+  if(f.id==='boardForm'||f.id==='dailyEntryForm')return;
+  f.addEventListener('submit',e=>{e.preventDefault();const inp=f.querySelector('input');add(f.dataset.type,inp.value);inp.value='';});
+});
+
+// 看板总索引
+const BKEY='spirit_boards_v1';
+if(localStorage.getItem(BKEY)===null){
+  const seed=[
+    {id:Date.now(),name:'WorkBuddy 定时任务 · 场景梳理看板',url:'https://aac9bdfb44b172d45.app.workbuddy.host/?sharecode=YYACHHPRSW'},
+    {id:Date.now()+1,name:'精神领域（本看板）',url:'https://a1a92ee6bc2348f28.app.workbuddy.host/?sharecode=TRYUHDMOOU'}
+  ];
+  localStorage.setItem(BKEY,JSON.stringify(seed));
+}
+let boards=JSON.parse(localStorage.getItem(BKEY)||'[]');
+function saveBoards(){localStorage.setItem(BKEY,JSON.stringify(boards));}
+function renderBoards(){
+  const ul=document.getElementById('boardList');
+  ul.innerHTML=boards.length?boards.map(b=>`
+    <li>
+      <a class="bk" href="${escapeHtml(b.url)}" target="_blank" rel="noopener">↗ ${escapeHtml(b.name)}</a>
+      <button onclick="delBoard(${b.id})">删除</button>
+    </li>`).join(''):'<div class="empty">还没有看板入口，添加第一个</div>';
+}
+function delBoard(id){boards=boards.filter(x=>x.id!==id);saveBoards();renderBoards();}
+document.getElementById('boardForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.getElementById('bName').value.trim();
+  const u=document.getElementById('bUrl').value.trim();
+  if(!n||!u)return;
+  boards.push({id:Date.now(),name:n,url:u});
+  saveBoards();renderBoards();
+  document.getElementById('bName').value='';
+  document.getElementById('bUrl').value='';
+});
+renderBoards();
+
+// 左侧导航切换视图
+document.querySelectorAll('.navitem').forEach(it=>{
+  it.addEventListener('click',()=>{
+    document.querySelectorAll('.navitem').forEach(n=>n.classList.remove('active'));
+    it.classList.add('active');
+    const v=it.dataset.view;
+    document.querySelectorAll('.view').forEach(s=>s.classList.remove('active'));
+    document.getElementById('view-'+v).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+render();
+
+// Health Body 内页切换
+document.querySelectorAll('.hbtabs button[data-hb]').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.hbtabs button').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    var v=b.dataset.hb;
+    document.querySelectorAll('.hbpane').forEach(function(p){p.classList.remove('active')});
+    var el=document.getElementById('hb-'+v); if(el)el.classList.add('active');
+  });
+});
+
+
+// 历史记录：按日/简表切换 + 周次切换
+document.querySelectorAll('.hs-btn[data-hsmode]').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.hs-btn').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    document.querySelectorAll('.hs-pane').forEach(function(p){p.classList.remove('active')});
+    var t=document.getElementById('hs-'+b.dataset.hsmode); if(t)t.classList.add('active');
+  });
+});
+document.querySelectorAll('.wk-tab[data-wk]').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.wk-tab').forEach(function(x){x.classList.remove('active')});
+    b.classList.add('active');
+    document.querySelectorAll('.wkpane').forEach(function(p){p.classList.remove('active')});
+    var t=document.getElementById('wk-'+b.dataset.wk); if(t)t.classList.add('active');
+  });
+});
+
+
+// ===== 断食计时器 =====
+(function(){
+  var KEY='hb_fast_v1', GOAL=16;
+  var bar=document.getElementById('fastBar');
+  if(!bar) return;
+  var clock=document.getElementById('fbClock'), sub=document.getElementById('fbSub'),
+      btn=document.getElementById('fbBtn'), clr=document.getElementById('fbClear'),
+      prog=document.getElementById('fbBar'), ico=document.getElementById('fbIco');
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||{} }catch(e){ return {} } }
+  function save(d){ try{ localStorage.setItem(KEY, JSON.stringify(d)) }catch(e){} }
+  var st=load(); if(!st.sessions) st.sessions=[];
+  function dayKey(ms){ var d=new Date(ms);
+    return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2) }
+  function two(n){ return ('0'+n).slice(-2) }
+  function hms(ms){ var t=Math.floor(ms/1000), h=Math.floor(t/3600), m=Math.floor(t%3600/60), sec=t%60;
+    return two(h)+':'+two(m)+':'+two(sec) }
+  function clockOf(ms){ var d=new Date(ms); return two(d.getHours())+':'+two(d.getMinutes()) }
+  function todayBest(){ var k=dayKey(Date.now()), best=0;
+    st.sessions.forEach(function(x){ if(x.date===k && x.hours>best) best=x.hours }); return best }
+  function render(){
+    if(st.startAt){
+      var el=Date.now()-st.startAt, h=el/3600000, hit=h>=GOAL;
+      bar.classList.add('on'); bar.classList.toggle('hit', hit);
+      clock.className='fb-clock on'; clock.innerHTML=hms(el);
+      prog.style.width=Math.min(100, h/GOAL*100)+'%';
+      ico.textContent = hit ? '🩵' : '⏳';
+      sub.innerHTML='已断食 '+h.toFixed(1)+' h'+(hit?' 🩵':'')+'<br>开始于 '+clockOf(st.startAt)+' · 目标 '+GOAL+'h';
+      btn.textContent='结束并记录'; btn.className='fb-btn stop';
+    } else {
+      var b=todayBest(), hit2=b>=GOAL;
+      bar.classList.remove('on'); bar.classList.toggle('hit', hit2);
+      clock.className='fb-clock';
+      clock.innerHTML = b ? b.toFixed(1)+'<small>h</small>' : '00:00:00';
+      prog.style.width=Math.min(100, b/GOAL*100)+'%';
+      ico.textContent = hit2 ? '🩵' : '⏳';
+      sub.innerHTML = b ? ('今日断食 '+b.toFixed(1)+' h'+(hit2?' 🩵 已达标':'')+'<br>目标 '+GOAL+'h · 可再次开始')
+                       : ('未开始 · 目标 '+GOAL+'h');
+      btn.textContent='开始断食'; btn.className='fb-btn';
+    }
+  }
+  btn.addEventListener('click', function(){
+    if(st.startAt){
+      var el=Date.now()-st.startAt, h=+(el/3600000).toFixed(2);
+      if(h<0.05){ st.startAt=null; save(st); render();
+        sub.innerHTML='已取消：不足 3 分钟不计入记录'; return; }
+      st.sessions.push({ date:dayKey(Date.now()), start:st.startAt, end:Date.now(), hours:h });
+      st.startAt=null; save(st); render();
+    } else { st.startAt=Date.now(); save(st); render(); }
+  });
+  if(clr) clr.addEventListener('click', function(){
+    askConfirm('清除今日断食记录？').then(function(ok){
+      if(!ok) return;
+      var k=dayKey(Date.now());
+      st.sessions=st.sessions.filter(function(x){ return x.date!==k });
+      st.startAt=null; save(st); render();
+    });
+  });
+  render();
+  setInterval(function(){ if(st.startAt) render(); }, 1000);
+})();
+
+// ===== fitrow 溢出自动缩字 =====
+(function(){
+  function shrink(){
+    document.querySelectorAll('.fitrow').forEach(function(r){
+      r.style.fontSize='';
+      var f=12.5;
+      while(r.scrollWidth>r.clientWidth+1 && f>8.5){
+        f-=0.5; r.style.fontSize=f+'px';
+      }
+    });
+  }
+  window.addEventListener('load',shrink);
+  window.addEventListener('resize',function(){ clearTimeout(window.__fbT); window.__fbT=setTimeout(shrink,150); });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(shrink);
+})();
+
+// ===== Personal Agent: 日常记录、离线摘要与备份（不依赖 WorkBuddy） =====
+(function(){
+  const STORE='personal_daily_logs_v1';
+  const SUMMARY='personal_daily_summaries_v1';
+  const $=id=>document.getElementById(id);
+  const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+  const read=key=>{try{return JSON.parse(localStorage.getItem(key)||'{}')}catch(e){return {}}};
+  let logs=read(STORE), summaries=read(SUMMARY);
+  $('logDate').value=today();
+
+  function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function render(){
+    const rows=Object.entries(logs).sort((a,b)=>b[0].localeCompare(a[0]));
+    $('dailyRecordCount').textContent=rows.length+' 条';
+    $('dailyRecordList').innerHTML=rows.length?rows.slice(0,14).map(([date,x])=>`
+      <div class="daily-record"><strong>${esc(date)}</strong>　<span class="muted">${esc(x.training||'训练未记')} ${x.duration?('· '+esc(x.duration)+'min'):''}</span>
+      <div>体重：${x.weight?esc(x.weight)+' kg':'未记'} · 睡眠：${x.sleep?esc(x.sleep)+' h':'未记'} · 饮水：${x.water?esc(x.water)+' ml':'未记'}</div>
+      ${x.meals?'<div>饮食：'+esc(x.meals)+'</div>':''}${x.notes?'<div>备注：'+esc(x.notes)+'</div>':''}
+      <button type="button" data-edit="${esc(date)}">载入编辑</button><button type="button" data-delete="${esc(date)}">删除</button></div>`).join(''):'<div class="empty">还没有新增记录</div>';
+    $('dailyRecordList').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>loadIntoForm(b.dataset.edit)));
+    $('dailyRecordList').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{
+      askConfirm('删除 '+b.dataset.delete+' 的记录？').then(ok=>{if(ok){delete logs[b.dataset.delete];localStorage.setItem(STORE,JSON.stringify(logs));render();}});
+    }));
+  }
+  function loadIntoForm(date){
+    const x=logs[date]; if(!x)return;
+    $('logDate').value=date;
+    $('logWeight').value=x.weight??'';$('logSleep').value=x.sleep??'';$('logWater').value=x.water??'';
+    $('logTraining').value=x.training??'';$('logDuration').value=x.duration??'';
+    $('logMeals').value=x.meals??'';$('logNotes').value=x.notes??'';
+    $('dailySaveStatus').textContent='已载入 '+date+'，修改后保存即可覆盖该日记录。';
+    window.scrollTo({top:$('dailyEntryPanel').offsetTop-20,behavior:'smooth'});
+  }
+  $('dailyEntryForm').addEventListener('submit',e=>{
+    e.preventDefault();const date=$('logDate').value;if(!date)return;
+    const old=logs[date]||{};
+    const val=id=>$(id).value.trim();
+    const next={...old,date};
+    [['weight','logWeight'],['sleep','logSleep'],['water','logWater'],['training','logTraining'],['duration','logDuration'],['meals','logMeals'],['notes','logNotes']].forEach(([k,id])=>{const v=val(id);if(v!=='')next[k]=['weight','sleep','water','duration'].includes(k)?Number(v):v;});
+    logs[date]=next;localStorage.setItem(STORE,JSON.stringify(logs));
+    $('dailySaveStatus').textContent='✓ '+date+' 已保存到本机浏览器。';
+    render();
+  });
+  function localSummary(date){
+    const x=logs[date];if(!x)return '这一天还没有记录。先填写体重、睡眠、饮水、训练或饮食，再生成总结。';
+    const lines=[];
+    lines.push('<h4>今日记录概览</h4><ul>');
+    lines.push('<li>体重：'+(x.weight?esc(x.weight)+' kg':'未记录')+'；睡眠：'+(x.sleep?esc(x.sleep)+' 小时':'未记录')+'；饮水：'+(x.water?esc(x.water)+' ml':'未记录')+'。</li>');
+    lines.push('<li>训练：'+esc(x.training||'未记录')+(x.duration?'，'+esc(x.duration)+' 分钟':'')+'。</li>');
+    lines.push('</ul><h4>简单观察</h4><ul>');
+    if(x.sleep!==undefined) lines.push('<li>'+(x.sleep<6?'睡眠时间偏短，今天优先安排恢复。':x.sleep>=7?'睡眠时长达到 7 小时，继续保持规律。':'睡眠时长处于中间区间，结合精神状态观察。')+'</li>');
+    if(x.water!==undefined) lines.push('<li>'+(x.water<1200?'饮水记录偏少，记得分时段补水。':x.water<1800?'饮水可以继续补充，按口渴、运动和环境调整。':'饮水记录较充足，保持稳定即可。')+'</li>');
+    if(x.training) lines.push('<li>'+(x.training==='休息'?'今天安排休息，关注睡眠与身体恢复。':'已记录运动内容，训练后注意补充水分和正常饮食。')+'</li>');
+    if(x.meals) lines.push('<li>饮食记录已保存；目前尚未自动识别食材营养素，避免把估算当作精确摄入。</li>');
+    if(x.notes) lines.push('<li>身体备注：'+esc(x.notes)+'</li>');
+    lines.push('</ul><p class="hbmeta">这是网页本地规则生成的基础摘要，不是 GPT 生成，也不替代专业健康建议。接入独立 AI 后可基于连续历史记录做趋势分析。</p>');
+    return lines.join('');
+  }
+  $('generateDailySummary').addEventListener('click',()=>{
+    const date=$('logDate').value||today();const s=localSummary(date);
+    $('dailyAgentSummary').innerHTML=s;
+    summaries[date]={html:s,generatedAt:new Date().toISOString()};
+    localStorage.setItem(SUMMARY,JSON.stringify(summaries));
+  });
+  $('exportDailyData').addEventListener('click',()=>{
+    const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),logs,summaries},null,2)],{type:'application/json'});
+    saveFile('personal-daily-backup-'+today()+'.json',JSON.stringify({version:1,exportedAt:new Date().toISOString(),logs,summaries},null,2));
+  });
+  render();
+})();
+
+</script>
+
+<script id="personal-body-os-v1">
+(function(){
+  'use strict';
+  const STORE='personal_body_os_v1';
+  const $=id=>document.getElementById(id);
+  const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+  const blank=()=>({version:1,body:[],workouts:[],meals:[],recovery:[],checkins:[]});
+  function load(){try{const x=JSON.parse(localStorage.getItem(STORE)||'null');return x&&x.version===1?{...blank(),...x}:blank()}catch(e){return blank()}}
+  let db=load();
+  const save=()=>{localStorage.setItem(STORE,JSON.stringify(db));renderAll()};
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const val=(f,k)=>{const x=f.elements[k]?.value?.trim()??'';return x===''?null:x};
+  const num=(f,k)=>{const x=val(f,k);return x===null?null:Number(x)};
+  const id=()=>`${Date.now()}-${Math.random().toString(36).slice(2,8)}`;
+  const fmt=(v,d=1)=>v==null?'—':Number(v).toFixed(d);
+  const newest=(a)=>[...a].sort((x,y)=>y.date.localeCompare(x.date));
+  const daysAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};
+  function add(formId,collection,mapper,statusId){
+    const f=$(formId); if(!f)return;
+    const dateEl=f.elements.date;if(dateEl&&!dateEl.value)dateEl.value=today();
+    f.addEventListener('submit',e=>{
+      e.preventDefault();
+      const item=mapper(f);item.id=id();item.createdAt=new Date().toISOString();
+      db[collection].push(item);save();f.reset();if(dateEl)dateEl.value=today();
+      if(statusId)$(statusId).textContent='✓ 已保存到本机浏览器';
+    });
+  }
+  function spark(values){
+    const a=values.filter(v=>v!==null&&Number.isFinite(Number(v))).slice(-10);
+    if(a.length<2)return '<div class="pbos-trendnote">数据不足，至少记录两次后显示趋势</div>';
+    const min=Math.min(...a),max=Math.max(...a),range=max-min||1;
+    const pts=a.map((v,i)=>`${(i/(a.length-1))*280},${45-((v-min)/range)*35}`).join(' ');
+    return `<svg class="pbos-spark" viewBox="0 0 280 54" preserveAspectRatio="none" aria-label="趋势图"><polyline points="${pts}" fill="none" stroke="#78a18c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${(a.length-1)/(a.length-1)*280}" cy="${45-((a[a.length-1]-min)/range)*35}" r="3.5" fill="#557b67"/></svg>`;
+  }
+  function trendCard(title,value,unit,values,note){
+    return `<div class="pbos-trend"><div class="pbos-trendhead"><span>${title}</span><span class="pbos-muted">${note||''}</span></div><div class="pbos-trendval">${value??'—'} <small>${unit||''}</small></div>${spark(values)} </div>`;
+  }
+  function renderOverview(){
+    const b=newest(db.body),w=newest(db.workouts),r=newest(db.recovery),m=newest(db.meals);
+    $('pbosToday').textContent=new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+    const last=b[0],lastR=r[0];
+    const kpis=[
+      ['最近体重',last?.weight!=null?fmt(last.weight):'—','kg',last?.date||'等待记录'],
+      ['最近体脂',last?.bodyFat!=null?fmt(last.bodyFat):'—','%',last?.date||'等待记录'],
+      ['本周训练',w.filter(x=>x.date>=daysAgo(6)).length,'次','最近 7 天'],
+      ['最近睡眠',lastR?.sleep!=null?fmt(lastR.sleep):'—','小时',lastR?.date||'等待记录']
+    ];
+    $('pbosKpis').innerHTML=kpis.map(x=>`<div class="pbos-kpi"><div class="k">${x[0]}</div><div class="v">${x[1]}<span class="u">${x[2]}</span></div><div class="s">${x[3]}</div></div>`).join('');
+    const bodyVals= b.filter(x=>x.weight!=null).reverse().map(x=>x.weight);
+    const bfVals=b.filter(x=>x.bodyFat!=null).reverse().map(x=>x.bodyFat);
+    const strength=w.filter(x=>x.type==='力量训练').reverse().map(x=>x.duration);
+    const tennis=w.filter(x=>x.type==='网球').reverse().map(x=>x.duration);
+    const sleep=r.filter(x=>x.sleep!=null).reverse().map(x=>x.sleep);
+    const nutrition=m.filter(x=>x.protein!=null).reverse().map(x=>x.protein);
+    $('pbosTrendGrid').innerHTML=[
+      trendCard('体重',last?.weight!=null?fmt(last.weight):'暂无','kg',bodyVals,'测量记录'),
+      trendCard('体脂率',last?.bodyFat!=null?fmt(last.bodyFat):'暂无','%',bfVals,'测量记录'),
+      trendCard('力量训练时长',strength.length?fmt(strength.at(-1),0):'暂无','min',strength,'单次时长'),
+      trendCard('网球训练时长',tennis.length?fmt(tennis.at(-1),0):'暂无','min',tennis,'单次时长'),
+      trendCard('睡眠',lastR?.sleep!=null?fmt(lastR.sleep):'暂无','h',sleep,'恢复记录'),
+      trendCard('蛋白质',nutrition.length?fmt(nutrition.at(-1)):'暂无','g',nutrition,'单条食物记录')
+    ].join('');
+    const todayWorkout=w.filter(x=>x.date===today()),todayRecovery=r.find(x=>x.date===today()),todayMeals=m.filter(x=>x.date===today());
+    const bits=[];
+    if(todayWorkout.length)bits.push(`训练 ${todayWorkout.length} 次（${todayWorkout.map(x=>esc(x.type)).join('、')}）`);
+    if(todayRecovery?.sleep!=null)bits.push(`睡眠 ${fmt(todayRecovery.sleep)} 小时`);
+    if(todayRecovery?.energy)bits.push(`精力 ${esc(todayRecovery.energy)}`);
+    if(todayMeals.length)bits.push(`饮食记录 ${todayMeals.length} 条`);
+    $('pbosTodayState').textContent=bits.length?bits.join(' · '):'今天还没有 Body OS 记录。你可以先记录睡眠恢复，或保存一次训练。';
+    const recent=[
+      ...b.map(x=>({date:x.date,title:'身体测量',detail:`体重 ${x.weight??'—'}kg · 体脂 ${x.bodyFat??'—'}%`})),
+      ...w.map(x=>({date:x.date,title:x.type,detail:`${x.focus||'训练'} · ${x.duration??'—'} 分钟`})),
+      ...m.map(x=>({date:x.date,title:x.meal,detail:`${x.food} · ${x.grams??'—'}g`})),
+      ...r.map(x=>({date:x.date,title:'睡眠恢复',detail:`睡眠 ${x.sleep??'—'}h · 精力 ${x.energy||'未记录'}`}))
+    ].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8);
+    $('pbosRecent').innerHTML=recent.length?recent.map(x=>`<div class="pbos-row"><div><b>${esc(x.title)}</b><p>${esc(x.detail)}</p></div><time>${esc(x.date)}</time></div>`).join(''):'<div class="pbos-empty">还没有记录。新增记录会显示在这里。</div>';
+  }
+  function renderBody(){
+    const rows=newest(db.body);
+    $('pbosBodyHistory').innerHTML=rows.length?`<table class="pbos-table"><thead><tr><th>日期</th><th>体重 kg</th><th>体脂 %</th><th>肌肉量 kg</th><th>腰围 cm</th><th>臀围 cm</th><th>大腿围 cm</th><th></th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.date)}</td><td>${x.weight??'—'}</td><td>${x.bodyFat??'—'}</td><td>${x.muscle??'—'}</td><td>${x.waist??'—'}</td><td>${x.hip??'—'}</td><td>${x.thigh??'—'}</td><td><button class="pbos-delete" data-del="body" data-id="${esc(x.id)}">删除</button></td></tr>`).join('')}</tbody></table>`:'<div class="pbos-empty">暂无测量记录。</div>';
+  }
+  function renderList(target,items,titleFn,detailFn,kind){
+    const rows=newest(items);
+    $(target).innerHTML=rows.length?rows.map(x=>`<div class="pbos-row"><div><b>${esc(titleFn(x))}</b><p>${esc(detailFn(x))}</p></div><div><time>${esc(x.date)}</time> <button class="pbos-delete" data-del="${kind}" data-id="${esc(x.id)}">删除</button></div></div>`).join(''):'<div class="pbos-empty">暂无记录。</div>';
+  }
+  function renderAll(){
+    renderOverview();renderBody();
+    renderList('pbosWorkoutHistory',db.workouts,x=>`${x.type}${x.focus?' · '+x.focus:''}`,x=>`${x.duration??'—'} 分钟 · RPE ${x.rpe??'—'} · ${x.details||x.notes||'无补充'}`,'workouts');
+    renderList('pbosMealHistory',db.meals,x=>`${x.meal} · ${x.food}`,x=>`${x.grams??'—'}g · 蛋白质 ${x.protein??'—'}g · 碳水 ${x.carbs??'—'}g · 脂肪 ${x.fat??'—'}g · ${x.source}`,'meals');
+    renderList('pbosRecoveryHistory',db.recovery,x=>'睡眠恢复',x=>`睡眠 ${x.sleep??'—'}h · 质量 ${x.sleepQuality||'—'} · 精力 ${x.energy||'—'} · 疲劳 ${x.fatigue||'—'} · 酸痛 ${x.soreness||'—'}`,'recovery');
+    $('pbosCounts').textContent=`身体测量 ${db.body.length} 条 · 训练 ${db.workouts.length} 条 · 饮食 ${db.meals.length} 条 · 恢复 ${db.recovery.length} 条`;
+  }
+  add('pbosBodyForm','body',f=>({date:val(f,'date'),weight:num(f,'weight'),bodyFat:num(f,'bodyFat'),muscle:num(f,'muscle'),waist:num(f,'waist'),hip:num(f,'hip'),thigh:num(f,'thigh'),visceral:num(f,'visceral'),source:val(f,'source'),notes:val(f,'notes')}),'pbosBodyStatus');
+  add('pbosWorkoutForm','workouts',f=>({date:val(f,'date'),type:val(f,'type'),focus:val(f,'focus'),duration:num(f,'duration'),rpe:num(f,'rpe'),energy:val(f,'energy'),details:val(f,'details'),notes:val(f,'notes')}),'pbosWorkoutStatus');
+  add('pbosMealForm','meals',f=>({date:val(f,'date'),meal:val(f,'meal'),food:val(f,'food'),grams:num(f,'grams'),protein:num(f,'protein'),carbs:num(f,'carbs'),fat:num(f,'fat'),calories:num(f,'calories'),weightBasis:val(f,'weightBasis'),source:val(f,'source'),notes:val(f,'notes')}),'pbosMealStatus');
+  add('pbosRecoveryForm','recovery',f=>({date:val(f,'date'),sleep:num(f,'sleep'),sleepQuality:val(f,'sleepQuality'),energy:val(f,'energy'),fatigue:val(f,'fatigue'),soreness:val(f,'soreness'),water:num(f,'water'),rhr:num(f,'rhr'),hrv:num(f,'hrv'),notes:val(f,'notes')}),'pbosRecoveryStatus');
+  ['pbosBodyForm','pbosWorkoutForm','pbosMealForm','pbosRecoveryForm'].forEach(fid=>{const f=$(fid);if(f?.elements.date)f.elements.date.value=today()});
+  document.addEventListener('click',async e=>{
+    const b=e.target.closest('[data-del]');if(!b)return;
+    if(!(await askConfirm('确定删除这条记录？此操作无法撤销。')))return;
+    const arr=db[b.dataset.del];if(Array.isArray(arr)){db[b.dataset.del]=arr.filter(x=>x.id!==b.dataset.id);save()}
+  });
+  $('pbosRefreshReport').addEventListener('click',()=>{
+    const span=$('pbosPeriod').value==='week'?7:30,from=daysAgo(span-1);
+    const inRange=a=>a.filter(x=>x.date>=from&&x.date<=today());
+    const bs=inRange(db.body),ws=inRange(db.workouts),ms=inRange(db.meals),rs=inRange(db.recovery);
+    const avg=a=>a.length?(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1):'暂无数据';
+    const weights=bs.filter(x=>x.weight!=null).map(x=>x.weight),sleep=rs.filter(x=>x.sleep!=null).map(x=>x.sleep);
+    const types={};ws.forEach(x=>types[x.type]=(types[x.type]||0)+1);
+    $('pbosReport').innerHTML=`<h3>${span===7?'最近 7 天':'最近 30 天'}复盘</h3><ul>
+      <li>身体测量：${bs.length} 条${weights.length>=2}，体重记录 ${weights.length} 次${weights.length>=2?'，区间变化 '+(weights.at(-1)-weights[0]).toFixed(1)+' kg':''}。</li>
+      <li>训练：共 ${ws.length} 次；${Object.keys(types).length?Object.entries(types).map(([k,v])=>`${esc(k)} ${v} 次`).join('、'):'暂无训练类型数据'}。</li>
+      <li>睡眠：记录 ${sleep.length} 次，平均 ${avg(sleep)} 小时。</li>
+      <li>饮食：记录 ${ms.length} 条食物项目。若营养字段未填写，不会推算成完整日摄入。</li>
+      <li>恢复：${rs.length} 条记录。结合精力、疲劳与酸痛决定下一阶段训练安排。</li>
+    </ul><p class="pbos-muted" style="margin-top:12px">这是基于已录入数据的本地统计，不是 GPT 分析；记录不完整时，结论也会不完整。</p>`;
+  });
+  $('pbosExport').addEventListener('click',()=>{
+    const blob=new Blob([JSON.stringify({app:'Personal Body OS',version:1,exportedAt:new Date().toISOString(),data:db},null,2)],{type:'application/json'});
+    saveFile(`personal-body-os-backup-${today()}.json`,JSON.stringify({app:'Personal Body OS',version:1,exportedAt:new Date().toISOString(),data:db},null,2));
+  });
+  $('pbosImport').addEventListener('change',async e=>{
+    const file=e.target.files?.[0];if(!file)return;
+    try{
+      const obj=JSON.parse(await file.text()),incoming=obj.data||obj;
+      const keys=['body','workouts','meals','recovery','checkins'];
+      if(!incoming||!keys.some(k=>Array.isArray(incoming[k])))throw new Error('文件格式不匹配');
+      keys.forEach(k=>{if(Array.isArray(incoming[k])){const ids=new Set(db[k].map(x=>x.id));incoming[k].forEach(x=>{if(!x.id)x.id=id();if(!ids.has(x.id)){db[k].push(x);ids.add(x.id)}})}});
+      save();showToast('导入完成：已合并新记录，重复 ID 已跳过。');
+    }catch(err){showToast('导入失败：'+err.message)}
+    e.target.value='';
+  });
+  renderAll();
+})();
+</script>
+
+</body>
+</html>
