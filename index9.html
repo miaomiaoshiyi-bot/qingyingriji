@@ -10,16 +10,23 @@ window.saveFile=function(filename,text){try{var b=new Blob([text],{type:'applica
 </script>
 
 <meta data-page-node-id="ATUPmPaIivQ3SQLgCutfkZ" content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
-<title data-page-node-id="juKF2QFLulUG8Gq3EI1tIm" data-pnid-children="0CPbDVZGX5D3LNcpZsHKND">总领域 · 精神 + 看板</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<title data-page-node-id="juKF2QFLulUG8Gq3EI1tIm" data-pnid-children="0CPbDVZGX5D3LNcpZsHKND">Personal Body OS</title>
 <style data-page-node-id="4zK6JzMWczLJ6YVeqI6hDD" data-pnid-children="E9aESvwuMSCF4YNjQpw1NT">
 :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root{
-  --bg1:#f6f1ea; --bg2:#eef2f3; --ink:#3a3530; --muted:#8a8178;
-  --drama:#e8a87c; --book:#8bb8a8; --idea:#c7a3d9; --card:#fffdf9;
-  --side:#2f2a26; --side2:#3a342f; --accent:#c7a3d9;
+  --bg1:#fcecf3; --bg2:#fdeecf; --ink:#23201e; --muted:#7a736e;
+  --drama:#ff8a5b; --book:#1f7a6b; --idea:#7c6fe0; --card:#ffffff;
+  --side:#23201e; --side2:#3a3530; --accent:#ec5a7d;
+  --pink:#ec5a7d; --pink-deep:#d94368; --pink-soft:#ffd9e2;
+  --teal:#1f7a6b; --teal-bright:#2a9d8f; --teal-soft:#d8f0ea;
+  --yellow:#ffb03a; --yellow-soft:#ffe9bf; --cream:#fff9e9;
+  --lav:#7c6fe0; --lav-soft:#e6e2ff; --peach:#ff8a5b;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+body{font-family:"Nunito",-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
   background:linear-gradient(135deg,var(--bg1),var(--bg2));color:var(--ink);min-height:100vh}
 .layout{display:flex;min-height:100vh}
 
@@ -46,7 +53,7 @@ h1{font-size:28px;letter-spacing:4px;font-weight:600}
 .sub{color:var(--muted);font-size:14px;margin-top:8px;letter-spacing:1px}
 .intro{text-align:center;color:var(--muted);font-size:13px;margin:16px auto 26px;max-width:580px;font-style:italic;line-height:1.7}
 
-/* 总领域看板 */
+/* Personal Body OS 看板 */
 .dash{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:900px){.dash{grid-template-columns:1fr}}
 .card{background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:0 6px 20px rgba(0,0,0,.05);
@@ -147,7 +154,7 @@ iframe.boardframe{width:100%;height:74vh;border:none;display:block;background:#f
   iframe.boardframe{height:64vh}
 }
 
-/* ===== Health Body 板块 ===== */
+/* ===== Personal Body OS 板块 ===== */
 .hbtabs{display:flex;gap:8px;justify-content:center;margin:6px 0 18px}
 .hbtabs button{border:1px solid #e2ddd4;background:#fffdf9;border-radius:20px;padding:7px 18px;font-size:13px;
   color:#7d766f;cursor:pointer;font-family:inherit;transition:.18s}
@@ -570,16 +577,86 @@ html[] .hbfoot{letter-spacing:0;color:#5b5b5b}
 @media(max-width:850px){.pbos-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pbos-form{grid-template-columns:repeat(2,minmax(0,1fr))}.pbos-grid{grid-template-columns:1fr}.pbos-hero{align-items:flex-start;flex-direction:column}}
 @media(max-width:520px){.pbos-form{grid-template-columns:1fr}.pbos-wide{grid-column:1}.pbos-kpis{gap:8px}.pbos-kpi{padding:12px}.pbos-kpi .v{font-size:19px}.pbos-hero{padding:18px}.pbos-settingsrow{align-items:flex-start;flex-direction:column}}
 
+
+/* ===== Personal Body OS · 糖果活泼风（2026-12-10 获批示意图，仅换肤，不动功能/数据） ===== */
+body{background:linear-gradient(135deg,#fcecf3,#fdeecf 55%,#fdf3d8)}
+h1,h2,.side .logo,.ht-d,.hm-v,.hbkpi .v,.pbos-kpi .v,.fb-clock{font-family:"Baloo 2","Nunito","PingFang SC","Microsoft YaHei",sans-serif}
+h1{letter-spacing:1px;font-weight:800}
+.side{background:#23201e}
+.side .logo{font-size:17px;letter-spacing:.5px;font-weight:800;color:#fff}
+.side .logo-sub{color:#b8b0a8}
+.navtitle{color:#a89e96}
+.navitem{border-radius:999px}
+.navitem:hover{background:#3a3530;color:#fff}
+.navitem.active{background:#ec5a7d;color:#fff;box-shadow:0 6px 16px rgba(236,90,125,.35)}
+.navitem .badge{background:#ffd9e2;color:#d94368}
+.side-foot{color:#b8b0a8;border-top-color:rgba(255,255,255,.16)}
+.card,.col,.feed,.boards,.taskwrap,.hbpanel,.fitgroup,.fastbar{border-radius:28px;background:#fff;border:1px solid #ffe9bf;box-shadow:0 10px 28px rgba(236,90,125,.10)}
+.card{border-radius:30px}
+.card:hover{border-color:#ffd9e2}
+.hbkpi,.pbos-kpi{border-radius:20px;background:#fff;border:1px solid #ffe9bf;box-shadow:0 8px 22px rgba(236,90,125,.08)}
+.hbkpi:nth-child(2),.pbos-kpi:nth-child(2){background:#ffe9bf}
+.hbkpi:nth-child(3),.pbos-kpi:nth-child(3){background:#d8f0ea}
+.hbkpi:nth-child(4),.pbos-kpi:nth-child(4){background:#e6e2ff}
+.hbkpi:nth-child(5){background:#ffd9e2}
+.hbkpi .v,.pbos-kpi .v{font-size:26px;font-weight:800;color:#23201e}
+.hbkpi.warn .v{color:#d94368}
+.hbtoday{background:linear-gradient(160deg,#fff,#ffd9e2 130%,#fff9e9);border-radius:30px;border:1px solid #ffd9e2;box-shadow:0 12px 32px rgba(236,90,125,.12)}
+.pbos-hero{background:linear-gradient(120deg,#ffd9e2,#ffe9bf);border-radius:30px}
+.pbos-hero h2,.pbos-pagehead h2{color:#23201e}
+.pbos-eyebrow{color:#d94368}
+.pbos-trend{border-radius:28px;background:#fff;border:1px solid #ffe9bf}
+.hbtabs button,.wk-tab,.hbweeknav button{border-radius:999px}
+.hbtabs button.on,.wk-tab.active,.hbweeknav button.on{background:#ec5a7d;border-color:#ec5a7d;color:#fff}
+.hs-btn.on{background:#ffd9e2;color:#23201e}
+.hp-switch{border-radius:999px;background:#ffe9bf}
+.hs-btn{border-radius:999px}
+form button,#boardForm button,.list .editbox button{background:#ec5a7d;border-radius:999px}
+form input,#boardForm input,.daily-entry-form input,.daily-entry-form select,.daily-entry-form textarea,.pbos-form input,.pbos-form select,.pbos-form textarea,.pbos-periodbar select{border-radius:16px;border-color:#ffd9e2;background:#fff9e9}
+form input:focus{border-color:#ec5a7d}
+.fb-btn{background:#ec5a7d;border-color:#ec5a7d;border-radius:999px}
+.fb-btn.stop{background:#ff8a5b;border-color:#ff8a5b}
+.fb-btn.ghost{background:transparent;color:#7a736e;border-color:#e6ddd2}
+.fb-goal i{background:linear-gradient(90deg,#2a9d8f,#ec5a7d)}
+.fb-clock.on{color:#1f7a6b}
+.fastbar.on{border-color:#d8f0ea;box-shadow:0 6px 20px rgba(31,122,107,.12)}
+.fastbar.hit{border-color:#d8f0ea;background:linear-gradient(100deg,#fff9e9,#d8f0ea)}
+.drama .tag.on,.feed .tagmini.drama{background:#ff8a5b;border-color:#ff8a5b}
+.book .tag.on,.feed .tagmini.book{background:#1f7a6b;border-color:#1f7a6b}
+.idea .tag.on,.feed .tagmini.idea{background:#7c6fe0;border-color:#7c6fe0}
+.drama .dot{background:#ff8a5b} .book .dot{background:#1f7a6b} .idea .dot{background:#7c6fe0}
+.list .fill{background:linear-gradient(90deg,#ec5a7d,#ffb03a)}
+.list .cattag{background:#e6e2ff;color:#5b4fc4}
+.hbtable th{background:#d8f0ea;color:#1f7a6b}
+.hbrep h4{border-left-color:#ec5a7d}
+.m-tag{background:#d8f0ea;color:#1f7a6b;border-radius:999px}
+.nt-k{background:#ffd9e2;color:#d94368;border-radius:999px}
+.chip{border-radius:999px}
+.hbpill.force{background:#ffe9bf;color:#b5713f}
+.hbpill.rest{background:#efece6;color:#7a736e}
+.hbpill.cardio{background:#d8f0ea;color:#1f7a6b}
+.hbpill.pil{background:#e6e2ff;color:#5b4fc4}
+.hbpill.ball{background:#d8f0ea;color:#1f7a6b}
+.board-list .bk{color:#7c6fe0;border-bottom-color:#e6e2ff}
+.board-list .bk:hover{color:#5b4fc4}
+.taskbar a{color:#7c6fe0;border-bottom-color:#e6e2ff}
+.pbos-localbadge{background:#d8f0ea;color:#1f7a6b}
+.pbos-dot{background:#2a9d8f}
+.fr-kg{color:#d94368}
+.fr-data,.fr-name.on{color:#1f7a6b}
+.flag{color:#d94368}
+.ok{color:#1f7a6b}
+.hbhl{background:#ffe9bf}
 </style>
 </head>
 <body data-page-node-id="DJ2PDBnmszCtUUNXgK13oP">
 <div data-page-node-id="i5t2K4B1ZLLME26AtHmKKL" class="layout">
   <!--pnid:4BYzEBbSoEMsmDp5OHY4ET--><!-- 左侧场景导航 -->
   <aside data-page-node-id="Bue7JAnZ5MRpR7ZowEaLMW" class="side">
-    <div data-page-node-id="5xL62AYlps4VjsDQoWwMvH" class="logo"><!--pnid:KcffEFs00o6V68hmRuY6DL-->总领域</div>
-    <div data-page-node-id="ZY2zUHhtUjdx60RLRHGikJ" class="logo-sub"><!--pnid:CgzDYFbcazoysCGIyOjXDo-->精神 · 看板 一体框架</div>
+    <div data-page-node-id="5xL62AYlps4VjsDQoWwMvH" class="logo"><!--pnid:KcffEFs00o6V68hmRuY6DL-->Personal Body OS</div>
+    <div data-page-node-id="ZY2zUHhtUjdx60RLRHGikJ" class="logo-sub"><!--pnid:CgzDYFbcazoysCGIyOjXDo-->身体 · 精神 · 看板</div>
     <div data-page-node-id="vn8TWBjnLNEZvpBCrqNujp" class="navtitle"><!--pnid:4223sLmU318fz7KfB9C4wI-->场景导航</div>
-    <div data-page-node-id="HbHealThB0dyNav0001" class="navitem active" data-view="health">🌿 Health Body <span class="badge">置顶</span></div>
+    <div data-page-node-id="HbHealThB0dyNav0001" class="navitem active" data-view="health">🌿 Personal Body OS <span class="badge">置顶</span></div>
     <div data-page-node-id="ADyJ1TdUB5FLz7ioReXe8T" class="navitem" data-view="spirit"><!--pnid:PBnNCAj4Pg1nk822t5JnVF-->🧠 精神领域 <span data-page-node-id="cQLZb3r0dC99JjheHp8dq2" class="badge" id="navSpirit"><!--pnid:p3ut6xRqCMHbEjVKlB3zex-->0</span></div>
     <div data-page-node-id="Fgao13gwMAgCV1OqSwaaMU" class="navitem" data-view="tasks"><!--pnid:2gvimyZJtLh0735rvCDAGX-->⛅ 定时任务·场景梳理</div>
     <div data-page-node-id="YNT2ZkfBPpMXq5kLRDVgBg" class="navitem" data-view="boards"><!--pnid:WsgwnAdizKuE3rDsOOlj5w-->🗂 我的看板</div>
@@ -636,7 +713,7 @@ html[] .hbfoot{letter-spacing:0;color:#5b5b5b}
 
       <footer data-page-node-id="Jhh2AROX50Upf46QwecWgn"><!--pnid:Thz9DGsgxLYZLgNEtcoL9L-->
         当前共收藏 <span data-page-node-id="P1Oxpf8JHD1yzoku5yqCK2" class="count" id="cnt"><!--pnid:Qgfd2G1ysaiZdz4E6Q3Y95-->0</span><!--pnid:hrsNBVL58sbslnW8uzEHGP--> 条 · 也可直接把内容发给我，我帮你整理进这个空间<br data-page-node-id="4DcU0ipiCvCkkvd7sb3o0O"><!--pnid:aTw2qd6stpeNZaiRI8J3k5-->
-        总领域聚合展示，各板块仍独立管理 · 数据保存在本机浏览器
+        Personal Body OS 聚合展示，各板块仍独立管理 · 数据保存在本机浏览器
       </footer>
     </section>
 
@@ -665,9 +742,9 @@ html[] .hbfoot{letter-spacing:0;color:#5b5b5b}
         <ul data-page-node-id="bhvxgAoO5nbyQLwnQgaJGm" class="board-list" id="boardList"></ul>
       </div>
     </section>
-    <!-- 视图：Health Body（日常记录 + 每周回顾） -->
+    <!-- 视图：Personal Body OS（日常记录 + 每周回顾） -->
     <section data-page-node-id="HbHealThB0dyView01" class="view active" id="view-health">
-      <header data-page-node-id="HbHealThB0dyHd0001"><h1 data-page-node-id="HbHealThB0dyH10001">🌿 Health Body</h1>
+      <header data-page-node-id="HbHealThB0dyHd0001"><h1 data-page-node-id="HbHealThB0dyH10001">🌿 Personal Body OS</h1>
       <div data-page-node-id="HbHealThB0dySb0001" class="sub">训练 · 饮食 · 恢复，逐日归档；每周日一份回顾</div></header>
       <div data-page-node-id="HbHealThB0dyTab001" class="hbtabs">
         <button data-hb="overview" class="on">身体总览</button>
