@@ -695,6 +695,55 @@ form input:focus{border-color:#ec5a7d}
 .flag{color:#d94368}
 .ok{color:#1f7a6b}
 .hbhl{background:#ffe9bf}
+
+/* ===== Personal Body OS · 左右滑动卡片导航（2026-12-10 获批示意图：翻书 3D + 跟手滑动） ===== */
+.pbos-deck{display:none}
+.pbos-deck.active{display:block}
+.deck-progress{display:flex;align-items:center;gap:10px;margin:2px 4px 10px}
+.deck-progress-track{flex:1;height:6px;border-radius:999px;background:#ffe9bf;overflow:hidden}
+#deckProgressBar{display:block;height:100%;width:25%;background:linear-gradient(90deg,#ec5a7d,#ffb03a);border-radius:999px;transition:width .45s cubic-bezier(.22,1,.36,1)}
+.deck-progress span{font-size:11px;color:#7a736e;white-space:nowrap}
+.deck-viewport{perspective:1100px;perspective-origin:50% 42%;overflow:hidden;touch-action:pan-y}
+.deck-track{display:flex;gap:12px;padding:0 12px;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.22,1,.36,1);will-change:transform}
+.deck-track.dragging,.deck-track.dragging .deck-card,.deck-track.noanim,.deck-track.noanim .deck-card{transition:none!important}
+.deck-track .hbpane{display:block}
+.deck-card{flex:0 0 calc(100% - 24px);min-width:0;position:relative;border-radius:28px;transform-style:preserve-3d;backface-visibility:hidden;box-shadow:0 10px 28px rgba(236,90,125,.10);transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1)}
+.deck-card::after{content:'';position:absolute;inset:0;border-radius:28px;background:#23201e;opacity:var(--shade,0);pointer-events:none;z-index:5;transition:opacity .45s cubic-bezier(.22,1,.36,1)}
+.deck-track.dragging .deck-card::after,.deck-track.noanim .deck-card::after{transition:none}
+.deck-dots{display:flex;justify-content:center;gap:8px;margin:14px 0 6px}
+.deck-dots button{width:8px;height:8px;border-radius:999px;border:0;background:#e6ddd2;padding:0;cursor:pointer;transition:.3s}
+.deck-dots button.on{width:24px;background:#ec5a7d}
+.deck-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 18px}
+.deck-tabs button{border:1px solid #ffe0ea;background:#fff;border-radius:999px;padding:9px 16px;font-size:13px;font-family:inherit;color:#23201e;cursor:pointer}
+.deck-tabs button.on{background:#ec5a7d;border-color:#ec5a7d;color:#fff;font-weight:700}
+/* 训练页可编辑动作行 */
+.pbos-form label.pbos-hidden-field{display:none}
+.workout-deck .qsubtitle{margin-top:12px}
+#workoutTypeChips .qchip[data-val="网球"]{background:#7C6FE0;border-color:#7C6FE0}
+#workoutTypeChips .qchip[data-val="普拉提"]{background:#1F7A6B;border-color:#1F7A6B}
+#workoutTypeChips .qchip[data-val="有氧"]{background:#E07F00;border-color:#E07F00}
+#workoutPartChips .qchip{background:#3A3632;border-color:#3A3632}
+#workoutDurationChips .qchip{background:#1F7A6B;border-color:#1F7A6B}
+.ex-row{display:flex;gap:6px;margin-bottom:8px;align-items:center}
+.ex-row select{flex:1.4;min-width:0}
+.ex-row input{flex:1;min-width:0}
+.ex-row input::placeholder{color:#b0a89e;font-size:12px}
+.ex-del{flex:0 0 auto;border:0;background:none;color:#b57c70;font-size:16px;cursor:pointer;padding:6px;line-height:1}
+.ex-add{border:1.5px dashed #ec5a7d;background:#fff;color:#ec5a7d;border-radius:999px;padding:8px 16px;font:inherit;font-size:13px;cursor:pointer;margin:2px 0 8px}
+.ex-add:active{background:#ffe3ec}
+/* 饮食页快捷添加与今日打卡 */
+.quick-food-row{display:flex;flex-direction:column;gap:10px}
+.quick-meal-label{font-size:12px;color:#756e66;display:flex;align-items:center;gap:8px}
+.quick-meal-label select{border:1.5px solid #ffd9e2;border-radius:12px;padding:8px 10px;font:inherit;font-size:13px;background:#fff9e9;color:#23201e}
+#quickFoodChips .food-chip{background:#fff;border:1.5px solid #ffd9e2;text-align:left}
+#quickFoodChips .food-chip:active{background:#ffe3ec}
+.diet-quick-totals{margin-top:12px}
+.dq-row{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#23201e;margin:8px 0 5px}
+.dq-bar{height:8px;border-radius:999px;background:#ffe9bf;overflow:hidden}
+.dq-bar i{display:block;height:100%;border-radius:999px;transition:width .3s}
+@media (prefers-reduced-motion: reduce){
+  .deck-track,.deck-card,.deck-card::after,#deckProgressBar,.dq-bar i{transition:none!important}
+}
 </style>
 </head>
 <body data-page-node-id="DJ2PDBnmszCtUUNXgK13oP">
@@ -809,7 +858,11 @@ form input:focus{border-color:#ec5a7d}
 
 
       <!-- Personal Body OS V1: 本地结构化数据层 -->
-      <section class="hbpane active" id="hb-overview">
+      <div class="pbos-deck active" id="pbosDeck">
+        <div class="deck-progress"><div class="deck-progress-track"><i id="deckProgressBar"></i></div><span id="deckPageLabel">1 / 4 · 首页</span></div>
+        <div class="deck-viewport" id="pbosViewport">
+          <div class="deck-track" id="pbosTrack">
+      <section class="hbpane deck-card active" id="hb-overview">
         <div class="pbos-hero">
           <div><div class="pbos-eyebrow">PERSONAL BODY OS · V1</div><h2>身体总览</h2><p>把身体变化、训练表现与恢复状态放在同一张长期地图里。</p></div>
           <div class="pbos-date" id="pbosToday"></div>
@@ -829,6 +882,142 @@ form input:focus{border-color:#ec5a7d}
           <div id="pbosRecent" class="pbos-list"></div>
         </div>
       </section>
+
+      <section class="hbpane deck-card" id="hb-training">
+        <div class="pbos-pagehead"><h2>训练中心</h2><p>力量训练、网球、普拉提和有氧统一归档。计划与实际训练分开记录。</p></div>
+        <div class="hbpanel">
+          <form id="pbosWorkoutForm" class="pbos-form">
+            <label>训练日期<input type="date" name="date" required></label>
+            <label class="pbos-hidden-field">训练类型<select name="type"><option>力量训练</option><option>网球</option><option>普拉提</option><option>有氧</option><option>拉伸/恢复</option><option>其他</option></select></label>
+            <label class="pbos-hidden-field">时长 min<input type="number" name="duration" min="0" step="5" placeholder="例如 60"></label>
+            <div class="pbos-wide workout-deck" id="workoutDeckBlock">
+              <div class="qsubtitle">训练类型</div>
+              <div class="qchips train-chips" id="workoutTypeChips">
+                <button type="button" class="qchip" data-val="力量训练">💪 力量</button><button type="button" class="qchip" data-val="网球">🎾 网球</button><button type="button" class="qchip" data-val="普拉提">🧘 普拉提</button><button type="button" class="qchip" data-val="有氧">🏃 有氧</button>
+              </div>
+              <div class="qsubtitle">训练时长</div>
+              <div class="qchips train-chips" id="workoutDurationChips">
+                <button type="button" class="qchip" data-val="30">30 min</button><button type="button" class="qchip" data-val="60">60 min</button><button type="button" class="qchip" data-val="75">75 min</button><button type="button" class="qchip" data-val="90">90 min</button>
+              </div>
+              <div class="qsub" id="workoutPartRow" hidden>
+                <div class="qsubtitle">练哪个部位？</div>
+                <div class="qchips train-chips" id="workoutPartChips">
+                  <button type="button" class="qchip" data-val="臀腿">臀腿</button><button type="button" class="qchip" data-val="背肩">上肢·背肩</button><button type="button" class="qchip" data-val="全身">全身</button>
+                </div>
+              </div>
+              <div class="qsubtitle">动作记录 <span class="qhint">每行一个动作，填了重量 / 次数 / 组数就会算进训练内容</span></div>
+              <div id="exerciseRows"></div>
+              <button type="button" class="ex-add" id="addExerciseRow">＋ 添加动作</button>
+              <div class="pbos-muted" id="exerciseSummary">已填 0 / 共 2 个动作</div>
+              <div class="qsubtitle">主观强度 RPE</div>
+              <div class="qchips" id="workoutRpeChips">
+                <button type="button" class="qchip" data-val="6">6</button><button type="button" class="qchip" data-val="7">7</button><button type="button" class="qchip" data-val="8">8</button><button type="button" class="qchip" data-val="9">9</button><button type="button" class="qchip" data-val="10">10</button>
+              </div>
+              <div class="qsubtitle">练完感受</div>
+              <textarea id="workoutFeel" name="notes" rows="2" class="quick-text" placeholder="肌肉参与感、左右差别、有没有不舒服或借力……"></textarea>
+            </div>
+
+            <button type="button" class="pbos-detail-toggle" id="workoutDetailToggle">补详细：专项 / 强度 / 精力 ▾</button>
+            <div class="pbos-wide" id="workoutDetailExtra" hidden><div class="pbos-extra-grid"><label>专项 / 部位<input name="focus" placeholder="臀腿、背肩、发球、底线等"></label>
+            <label>主观强度 RPE<input type="number" name="rpe" min="1" max="10" step="1" placeholder="1–10"></label>
+            <label>训练前精力<select name="energy"><option value="">未记录</option><option>低</option><option>一般</option><option>充足</option></select></label>
+            </div></div>
+            <div class="pbos-wide"><div class="qsubtitle">动作模板（点一下填入，可再改）</div><div class="qchips train-chips" id="workoutTemplates"><button type="button" class="qchip" data-tmpl="legs">臀腿模板</button><button type="button" class="qchip" data-tmpl="upper">上肢模板</button><button type="button" class="qchip" data-tmpl="full">全身模板</button></div></div>
+            <label class="pbos-wide">训练内容 / 动作组数<textarea name="details" rows="3" placeholder="例如：臀推 3×10 40kg；高位下拉 3×12 20kg；或网球正反手多球 30min"></textarea></label>
+            <div class="pbos-wide pbos-actions"><button class="fb-btn" type="submit">保存训练</button><span class="pbos-muted" id="pbosWorkoutStatus"></span></div>
+          </form>
+        </div>
+        <div class="hbpanel"><div class="pbos-panelhead"><h3>训练历史</h3><span class="pbos-muted">力量 / 网球 / 普拉提 / 有氧</span></div><div id="pbosWorkoutHistory" class="pbos-list"></div></div>
+      </section>
+
+      <section class="hbpane deck-card" id="hb-nutrition">
+        <div class="pbos-pagehead"><h2>饮食营养</h2><p>先记录真实食物与重量，再逐步完善营养估算；不把估算值当成检测结果。</p></div>
+        <div class="hbpanel" id="quickFoodPanel">
+          <div class="pbos-panelhead"><h3>常吃食物 · 点一下记一餐</h3><span class="pbos-muted">按包装标签记，点一下就保存到今日饮食</span></div>
+          <div class="quick-food-row">
+            <label class="quick-meal-label">餐次
+              <select id="quickMeal">
+                <option>早餐</option><option>午餐</option><option>下午加餐</option><option>晚餐</option><option>训练后</option><option>其他</option>
+              </select>
+            </label>
+            <div class="qchips" id="quickFoodChips">
+              <button type="button" class="qchip food-chip" data-food="0脂希腊酸奶" data-grams="100" data-kcal="57" data-protein="10">0脂希腊酸奶 100g · 57kcal · 蛋白 10g</button>
+              <button type="button" class="qchip food-chip" data-food="脱脂牛奶" data-grams="200" data-kcal="89" data-protein="10">脱脂牛奶 200ml · 89kcal · 蛋白 10g</button>
+              <button type="button" class="qchip food-chip" data-food="去皮五香鸭腿" data-grams="100" data-kcal="171" data-protein="29.5">去皮五香鸭腿 100g · 171kcal · 蛋白 29.5g</button>
+              <button type="button" class="qchip food-chip" data-food="库迪抹茶红豆吐司" data-grams="100" data-kcal="261" data-protein="6.6">库迪抹茶红豆吐司 100g · 261kcal · 蛋白 6.6g</button>
+            </div>
+          </div>
+          <div class="pbos-muted" id="quickFoodStatus" style="margin-top:10px"></div>
+          <div id="dietQuickTotals" class="diet-quick-totals"></div>
+        </div>
+        <div class="hbpanel" id="nutriCheckinPanel">
+          <div class="pbos-panelhead"><h3>今日打卡</h3><span class="pbos-muted">和「日常记录」同一份数据</span></div>
+          <div class="qgroup wide"><div class="qtitle">💧 饮水 <span class="qhint">点一下就累加</span></div>
+            <div class="water-row"><button type="button" class="water-btn" data-add="250">+250 ml</button><button type="button" class="water-btn" data-add="500">+500 ml</button><span class="water-total" id="nutriWaterTotal">今日 0 <small>ml · 未记</small></span></div>
+          </div>
+          <div class="qgroup wide"><div class="qtitle">😴 睡眠</div>
+            <div class="qchips" id="chipsNutriSleep" data-group="sleep" data-hidden="logSleep">
+              <button type="button" class="qchip" data-val="5.5">&lt;6 h</button><button type="button" class="qchip" data-val="6.5">6–7 h</button><button type="button" class="qchip" data-val="7.5">7–8 h</button><button type="button" class="qchip" data-val="8.5">8+ h</button>
+            </div>
+          </div>
+          <div class="qgroup wide"><div class="qtitle">🚽 排便</div>
+            <div class="qchips" id="chipsNutriBowel" data-group="bowel" data-hidden="logBowel">
+              <button type="button" class="qchip" data-val="有">有</button><button type="button" class="qchip" data-val="无">无</button>
+            </div>
+          </div>
+          <div class="qgroup wide"><div class="qtitle">😊 心情 <span class="qhint">点一下就行，选填</span></div>
+            <div class="qchips" id="chipsNutriMood" data-group="mood" data-hidden="logMood">
+              <button type="button" class="qchip" data-val="巨开心" aria-label="巨开心" title="巨开心">😁</button><button type="button" class="qchip" data-val="正常" aria-label="正常" title="正常">🙂</button><button type="button" class="qchip" data-val="不开心" aria-label="不开心" title="不开心">😞</button>
+            </div>
+          </div>
+          <div class="pbos-muted">以上写进今日记录（和「日常记录」页同一条）；改完后去「日常记录」页点「保存今日记录」确认保存。</div>
+        </div>
+
+        <div class="hbpanel">
+          <form id="pbosMealForm" class="pbos-form">
+            <label>日期<input type="date" name="date" required></label>
+            <label>餐次<select name="meal"><option>早餐</option><option>午餐</option><option>下午加餐</option><option>晚餐</option><option>训练后</option><option>其他</option></select></label>
+            <label>食物名称<input name="food" required placeholder="例如：鸡胸肉、米饭"></label>
+            <label>重量 g<input type="number" name="grams" min="0" step="1" placeholder="例如 120"></label>
+            <label>蛋白质 g<input type="number" name="protein" min="0" step=".1" placeholder="选填"></label>
+            <label>碳水 g<input type="number" name="carbs" min="0" step=".1" placeholder="选填"></label>
+            <label>脂肪 g<input type="number" name="fat" min="0" step=".1" placeholder="选填"></label>
+            <label>热量 kcal<input type="number" name="calories" min="0" step="1" placeholder="选填"></label>
+            <label>重量口径<select name="weightBasis"><option>熟重</option><option>生重</option><option>包装标示</option><option>估算</option></select></label>
+            <label>数据来源<select name="source"><option>手动估算</option><option>包装营养标签</option><option>食物数据库</option><option>餐厅标示</option></select></label>
+            <label class="pbos-wide">备注<input name="notes" placeholder="品牌、烹饪方式、饱腹感等"></label>
+            <div class="pbos-wide pbos-actions"><button class="fb-btn" type="submit">添加食物记录</button><span class="pbos-muted" id="pbosMealStatus"></span></div>
+          </form>
+        </div>
+        <div class="hbpanel"><div class="pbos-panelhead"><h3>今日饮食汇总</h3><span class="pbos-muted">只加你真正填过的数字</span></div><div id="pbosDietTotals" class="diet-totals">今天还没有带热量 / 蛋白质的饮食记录。</div></div>
+        <div class="hbpanel"><div class="pbos-panelhead"><h3>近期饮食记录</h3><span class="pbos-muted">可持续补录</span></div><div id="pbosMealHistory" class="pbos-list"></div></div>
+      </section>
+
+      <section class="hbpane deck-card" id="hb-reports">
+        <div class="pbos-pagehead"><h2>趋势与复盘</h2><p>根据你在 V1 中录入的数据生成简单周 / 月摘要。没有数据的指标会明确显示缺失。</p></div>
+        <div class="weekly-weight" id="trendWeightCard">
+          <div><h3>⚖️ 本周体重 · 一周一次</h3><p>体重不用每天填，一周称一次就够了，长期体重变化图就看它。<br><span id="trendWeightState" class="ww-val">还没有体重记录</span></p></div>
+          <button class="fb-btn" type="button" id="trendWeightBtn">去称体重</button>
+        </div>
+
+        <div class="pbos-periodbar"><label>复盘周期<select id="pbosPeriod"><option value="week">最近 7 天</option><option value="month">最近 30 天</option></select></label><button class="fb-btn" id="pbosRefreshReport" type="button">生成复盘</button></div>
+        <div id="pbosReport" class="hbpanel pbos-report"><div class="pbos-empty">点击「生成复盘」查看数据摘要。</div></div>
+      </section>
+          </div>
+        </div>
+        <div class="deck-dots" id="pbosDots" role="tablist" aria-label="板块切换">
+          <button type="button" data-index="0" class="on" aria-label="去首页"></button>
+          <button type="button" data-index="1" aria-label="去训练"></button>
+          <button type="button" data-index="2" aria-label="去饮食"></button>
+          <button type="button" data-index="3" aria-label="去趋势"></button>
+        </div>
+        <nav class="deck-tabs" id="pbosDeckTabs" aria-label="板块">
+          <button type="button" data-index="0" class="on">🏠 首页</button>
+          <button type="button" data-index="1">💪 训练</button>
+          <button type="button" data-index="2">🍽️ 饮食</button>
+          <button type="button" data-index="3">📈 趋势</button>
+        </nav>
+      </div>
 
       <section class="hbpane" id="hb-body">
         <div class="pbos-pagehead"><h2>身体档案</h2><p>记录测量数据，不用每天测量；尽量在相近条件下比较趋势。</p></div>
@@ -850,48 +1039,6 @@ form input:focus{border-color:#ec5a7d}
         <div class="hbpanel"><div class="pbos-panelhead"><h3>测量历史</h3><span class="pbos-muted">按日期倒序</span></div><div id="pbosBodyHistory" class="pbos-tablewrap"></div></div>
       </section>
 
-      <section class="hbpane" id="hb-training">
-        <div class="pbos-pagehead"><h2>训练中心</h2><p>力量训练、网球、普拉提和有氧统一归档。计划与实际训练分开记录。</p></div>
-        <div class="hbpanel">
-          <form id="pbosWorkoutForm" class="pbos-form">
-            <label>训练日期<input type="date" name="date" required></label>
-            <label>训练类型<select name="type"><option>力量训练</option><option>网球</option><option>普拉提</option><option>有氧</option><option>拉伸/恢复</option><option>其他</option></select></label>
-            <label>时长 min<input type="number" name="duration" min="0" step="5" placeholder="例如 60"></label>
-            <button type="button" class="pbos-detail-toggle" id="workoutDetailToggle">补详细：专项 / 强度 / 感受 ▾</button>
-            <div class="pbos-wide" id="workoutDetailExtra" hidden><div class="pbos-extra-grid"><label>专项 / 部位<input name="focus" placeholder="臀腿、背肩、发球、底线等"></label>
-            <label>主观强度 RPE<input type="number" name="rpe" min="1" max="10" step="1" placeholder="1–10"></label>
-            <label>训练前精力<select name="energy"><option value="">未记录</option><option>低</option><option>一般</option><option>充足</option></select></label>
-            <label class="pbos-wide">训练感受 / 教练反馈<textarea name="notes" rows="2" placeholder="技术要点、动作质量、疼痛或不适等"></textarea></label></div></div>
-            <div class="pbos-wide"><div class="qsubtitle">动作模板（点一下填入，可再改）</div><div class="qchips train-chips" id="workoutTemplates"><button type="button" class="qchip" data-tmpl="legs">臀腿模板</button><button type="button" class="qchip" data-tmpl="upper">上肢模板</button><button type="button" class="qchip" data-tmpl="full">全身模板</button></div></div>
-            <label class="pbos-wide">训练内容 / 动作组数<textarea name="details" rows="3" placeholder="例如：臀推 3×10 40kg；高位下拉 3×12 20kg；或网球正反手多球 30min"></textarea></label>
-            <div class="pbos-wide pbos-actions"><button class="fb-btn" type="submit">保存训练</button><span class="pbos-muted" id="pbosWorkoutStatus"></span></div>
-          </form>
-        </div>
-        <div class="hbpanel"><div class="pbos-panelhead"><h3>训练历史</h3><span class="pbos-muted">力量 / 网球 / 普拉提 / 有氧</span></div><div id="pbosWorkoutHistory" class="pbos-list"></div></div>
-      </section>
-
-      <section class="hbpane" id="hb-nutrition">
-        <div class="pbos-pagehead"><h2>饮食营养</h2><p>先记录真实食物与重量，再逐步完善营养估算；不把估算值当成检测结果。</p></div>
-        <div class="hbpanel">
-          <form id="pbosMealForm" class="pbos-form">
-            <label>日期<input type="date" name="date" required></label>
-            <label>餐次<select name="meal"><option>早餐</option><option>午餐</option><option>下午加餐</option><option>晚餐</option><option>训练后</option><option>其他</option></select></label>
-            <label>食物名称<input name="food" required placeholder="例如：鸡胸肉、米饭"></label>
-            <label>重量 g<input type="number" name="grams" min="0" step="1" placeholder="例如 120"></label>
-            <label>蛋白质 g<input type="number" name="protein" min="0" step=".1" placeholder="选填"></label>
-            <label>碳水 g<input type="number" name="carbs" min="0" step=".1" placeholder="选填"></label>
-            <label>脂肪 g<input type="number" name="fat" min="0" step=".1" placeholder="选填"></label>
-            <label>热量 kcal<input type="number" name="calories" min="0" step="1" placeholder="选填"></label>
-            <label>重量口径<select name="weightBasis"><option>熟重</option><option>生重</option><option>包装标示</option><option>估算</option></select></label>
-            <label>数据来源<select name="source"><option>手动估算</option><option>包装营养标签</option><option>食物数据库</option><option>餐厅标示</option></select></label>
-            <label class="pbos-wide">备注<input name="notes" placeholder="品牌、烹饪方式、饱腹感等"></label>
-            <div class="pbos-wide pbos-actions"><button class="fb-btn" type="submit">添加食物记录</button><span class="pbos-muted" id="pbosMealStatus"></span></div>
-          </form>
-        </div>
-        <div class="hbpanel"><div class="pbos-panelhead"><h3>今日饮食汇总</h3><span class="pbos-muted">只加你真正填过的数字</span></div><div id="pbosDietTotals" class="diet-totals">今天还没有带热量 / 蛋白质的饮食记录。</div></div>
-        <div class="hbpanel"><div class="pbos-panelhead"><h3>近期饮食记录</h3><span class="pbos-muted">可持续补录</span></div><div id="pbosMealHistory" class="pbos-list"></div></div>
-      </section>
-
       <section class="hbpane" id="hb-recovery">
         <div class="pbos-pagehead"><h2>睡眠恢复</h2><p>用睡眠、精力、疲劳和酸痛决定训练负荷；主观感受也值得记录。</p></div>
         <div class="hbpanel">
@@ -910,12 +1057,6 @@ form input:focus{border-color:#ec5a7d}
           </form>
         </div>
         <div class="hbpanel"><div class="pbos-panelhead"><h3>恢复历史</h3><span class="pbos-muted">按日期倒序</span></div><div id="pbosRecoveryHistory" class="pbos-list"></div></div>
-      </section>
-
-      <section class="hbpane" id="hb-reports">
-        <div class="pbos-pagehead"><h2>趋势与复盘</h2><p>根据你在 V1 中录入的数据生成简单周 / 月摘要。没有数据的指标会明确显示缺失。</p></div>
-        <div class="pbos-periodbar"><label>复盘周期<select id="pbosPeriod"><option value="week">最近 7 天</option><option value="month">最近 30 天</option></select></label><button class="fb-btn" id="pbosRefreshReport" type="button">生成复盘</button></div>
-        <div id="pbosReport" class="hbpanel pbos-report"><div class="pbos-empty">点击「生成复盘」查看数据摘要。</div></div>
       </section>
 
       <section class="hbpane" id="hb-settings">
@@ -1882,7 +2023,7 @@ document.querySelectorAll('.wk-tab[data-wk]').forEach(function(b){
   const num=(f,k)=>{const x=val(f,k);return x===null?null:Number(x)};
   const id=()=>`${Date.now()}-${Math.random().toString(36).slice(2,8)}`;
   const fmt=(v,d=1)=>v==null?'—':Number(v).toFixed(d);
-  const newest=(a)=>[...a].sort((x,y)=>y.date.localeCompare(x.date));
+  const newest=(a)=>[...a].sort((x,y)=>(y.date||'').localeCompare(x.date||''));
   const daysAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};
   function add(formId,collection,mapper,statusId){
     const f=$(formId); if(!f)return;
@@ -1922,6 +2063,13 @@ document.querySelectorAll('.wk-tab[data-wk]').forEach(function(b){
         wwEl.textContent='最近 '+fmt(last.weight)+' kg · '+last.date+'（'+days+' 天前）'+(days>=7?' · 本周该称了':' · 本周已记 ✓');
       } else { wwEl.textContent='还没有体重记录 · 本周称一次就好'; }
     }
+    const twEl=$('trendWeightState');
+    if(twEl){
+      if(last&&last.weight!=null){
+        const days=Math.floor((new Date(today())-new Date(last.date))/86400000);
+        twEl.textContent='最近 '+fmt(last.weight)+' kg · '+last.date+'（'+days+' 天前）'+(days>=7?' · 本周该称了':' · 本周已记 ✓');
+      } else { twEl.textContent='还没有体重记录 · 本周称一次就好'; }
+    }
     const bodyVals= b.filter(x=>x.weight!=null).reverse().map(x=>x.weight);
     const bfVals=b.filter(x=>x.bodyFat!=null).reverse().map(x=>x.bodyFat);
     const strength=w.filter(x=>x.type==='力量训练').reverse().map(x=>x.duration);
@@ -1948,7 +2096,7 @@ document.querySelectorAll('.wk-tab[data-wk]').forEach(function(b){
       ...w.map(x=>({date:x.date,title:x.type,detail:`${x.focus||'训练'} · ${x.duration??'—'} 分钟`})),
       ...m.map(x=>({date:x.date,title:x.meal,detail:`${x.food} · ${x.grams??'—'}g`})),
       ...r.map(x=>({date:x.date,title:'睡眠恢复',detail:`睡眠 ${x.sleep??'—'}h · 精力 ${x.energy||'未记录'}`}))
-    ].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8);
+    ].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,8);
     $('pbosRecent').innerHTML=recent.length?recent.map(x=>`<div class="pbos-row"><div><b>${esc(x.title)}</b><p>${esc(x.detail)}</p></div><time>${esc(x.date)}</time></div>`).join(''):'<div class="pbos-empty">还没有记录。新增记录会显示在这里。</div>';
   }
   function renderBody(){
@@ -1976,6 +2124,17 @@ document.querySelectorAll('.wk-tab[data-wk]').forEach(function(b){
     else { html+='<div class="pbos-muted">未设每日热量目标，暂不计算赤字（在「数据与设置」里填目标才会算）。</div>'; }
     html+='<div class="pbos-muted">只加你真正填过的数字；没填的按未记处理，不编估算值。</div>';
     el.innerHTML=html;
+    const qt=$('dietQuickTotals');
+    if(qt){
+      const ref=target||1575;
+      const calPct=hasCal?Math.min(100,Math.round(cal/ref*100)):0;
+      const proPct=hasPro?Math.min(100,Math.round(pro/120*100)):0;
+      const proNote=!hasPro?'蛋白质目标 100–120g，今天还没记蛋白质':(pro<100?'蛋白质还差 '+(100-pro).toFixed(1)+'g 到 100g':(pro<=120?'蛋白质已达 100–120g 目标 ✓':'蛋白质已超过 120g'));
+      const refNote=target?('热量目标 '+ref+' kcal'):('热量参考 1575 kcal（InBody 建议摄入）');
+      qt.innerHTML='<div class="dq-row"><span>热量 '+(hasCal?cal.toFixed(0)+' / '+ref+' kcal':'未记 / '+ref+' kcal')+'</span><span>'+calPct+'%</span></div><div class="dq-bar"><i style="width:'+calPct+'%;background:#EC5A7D"></i></div>'
+        +'<div class="dq-row"><span>蛋白质 '+(hasPro?pro.toFixed(1)+' / 120 g':'未记 / 120 g')+'</span><span>'+proPct+'%</span></div><div class="dq-bar"><i style="width:'+proPct+'%;background:#1F7A6B"></i></div>'
+        +'<div class="pbos-muted">'+proNote+' · '+refNote+'。</div>';
+    }
   }
   function renderAll(){
     renderOverview();renderBody();renderDietTotals();
@@ -2030,6 +2189,8 @@ document.querySelectorAll('.wk-tab[data-wk]').forEach(function(b){
   }
   const _ww=$('weeklyWeightBtn');
   if(_ww)_ww.addEventListener('click',()=>{ const tab=document.querySelector('.hbtabs button[data-hb="body"]'); if(tab)tab.click(); const f=$('pbosBodyForm'); if(f&&f.elements.date)f.elements.date.value=today(); window.scrollTo({top:0,behavior:'smooth'}); });
+  const _tw=$('trendWeightBtn');
+  if(_tw)_tw.addEventListener('click',()=>{ const tab=document.querySelector('.hbtabs button[data-hb="body"]'); if(tab)tab.click(); const f=$('pbosBodyForm'); if(f&&f.elements.date)f.elements.date.value=today(); window.scrollTo({top:0,behavior:'smooth'}); });
   renderAll();
 })();
 </script>
@@ -2204,7 +2365,7 @@ document.querySelectorAll('.wk-tab[data-wk]').forEach(function(b){
   var toggle=$('workoutDetailToggle'), extra=$('workoutDetailExtra');
   if(toggle&&extra) toggle.addEventListener('click', function(){
     var open=extra.hidden; extra.hidden=!open;
-    toggle.textContent=open?'收起详细：专项 / 强度 / 感受 ▴':'补详细：专项 / 强度 / 感受 ▾';
+    toggle.textContent=open?'收起详细：专项 / 强度 / 精力 ▴':'补详细：专项 / 强度 / 精力 ▾';
   });
   var TEMPLATES={
     legs:'臀推 3×10；深蹲 3×10；罗马尼亚硬拉 3×12；臀桥 3×15；腿屈伸 3×12',
@@ -2223,6 +2384,325 @@ document.querySelectorAll('.wk-tab[data-wk]').forEach(function(b){
 })();
 </script>
 
+
+<script>
+// ===== Personal Body OS · 左右滑动卡片导航 + 训练/饮食填写升级（2026-12-10 获批示意图） =====
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id);};
+  var REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 滑动卡片导航 ---------- */
+  var CARDS=[
+    {id:'overview',label:'首页'},
+    {id:'training',label:'训练'},
+    {id:'nutrition',label:'饮食'},
+    {id:'reports',label:'趋势'}
+  ];
+  var deck=$('pbosDeck'), viewport=$('pbosViewport'), track=$('pbosTrack');
+  if(deck&&viewport&&track){
+    var cards=CARDS.map(function(c){return $('hb-'+c.id);});
+    var dots=Array.prototype.slice.call(document.querySelectorAll('#pbosDots button'));
+    var tabs=Array.prototype.slice.call(document.querySelectorAll('#pbosDeckTabs button'));
+    var progressBar=$('deckProgressBar'), pageLabel=$('deckPageLabel');
+    var index=0, frac=0, dragging=false;
+    var down=false, locked=null, moved=0, dx=0, startX=0, startY=0, lastX=0, lastT=0, vel=0, startFrac=0, suppressClick=false;
+    function cardStep(){ var c=cards[0]; return c?c.offsetWidth+12:0; }
+    function offsetFor(f){ return -f*cardStep(); }
+    function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+    function paint(f){
+      cards.forEach(function(card,i){
+        if(!card) return;
+        var rel=i-f, a=clamp(rel,-1,1), lift=Math.abs(a)*0.6;
+        if(REDUCED){
+          card.style.transform='';
+          card.style.boxShadow='';
+          card.style.zIndex=i===Math.round(f)?10:1;
+          card.style.setProperty('--shade','0');
+          return;
+        }
+        var rot=-a*26, sc=1-Math.abs(a)*0.045, tz=-Math.abs(a)*36;
+        card.style.transform='translateZ('+tz+'px) rotateY('+rot+'deg) scale('+sc+')';
+        card.style.transformOrigin=a<0?'100% 50%':(a>0?'0% 50%':'50% 50%');
+        card.style.zIndex=String(100-Math.round(Math.abs(a)*10));
+        card.style.boxShadow='0 '+(10+lift*14).toFixed(0)+'px '+(28+lift*22).toFixed(0)+'px rgba(35,32,30,'+(0.10+lift*0.15).toFixed(2)+')';
+        card.style.setProperty('--shade',(Math.abs(a)*0.30).toFixed(2));
+      });
+    }
+    function render(){
+      var step=cardStep();
+      if(step>0) track.style.transform='translateX('+offsetFor(index)+'px)';
+      frac=index; paint(frac);
+      if(progressBar) progressBar.style.width=((index+1)/CARDS.length*100)+'%';
+      if(pageLabel) pageLabel.textContent=(index+1)+' / '+CARDS.length+' · '+CARDS[index].label;
+      dots.forEach(function(d,i){d.classList.toggle('on',i===index);});
+      tabs.forEach(function(t,i){t.classList.toggle('on',i===index);});
+      document.querySelectorAll('.hbtabs button[data-hb]').forEach(function(b){
+        b.classList.toggle('on', b.dataset.hb===CARDS[index].id);
+      });
+    }
+    function renderInstant(){
+      track.classList.add('noanim');
+      render();
+      void track.offsetWidth;
+      requestAnimationFrame(function(){ track.classList.remove('noanim'); });
+    }
+    function go(i){
+      index=clamp(i,0,CARDS.length-1);
+      track.classList.remove('dragging');
+      render();
+    }
+    viewport.addEventListener('pointerdown',function(e){
+      if(e.target.closest('input,select,textarea')) return;
+      down=true; dragging=false; locked=null; moved=0; dx=0; vel=0;
+      startX=e.clientX; startY=e.clientY; lastX=e.clientX; lastT=performance.now();
+      startFrac=index;
+      if(e.pointerId!=null){ try{ viewport.setPointerCapture(e.pointerId); }catch(_){} }
+    });
+    viewport.addEventListener('pointermove',function(e){
+      if(!down) return;
+      var mx=e.clientX-startX, my=e.clientY-startY;
+      var now=performance.now();
+      var ivx=(e.clientX-lastX)/Math.max(1,now-lastT);
+      vel=0.65*vel+0.35*ivx; lastX=e.clientX; lastT=now;
+      if(locked===null){
+        if(Math.abs(mx)<5&&Math.abs(my)<5) return;
+        locked=Math.abs(mx)>Math.abs(my)*0.7?'x':'y';
+        if(locked==='y'){ down=false; return; }
+        dragging=true; track.classList.add('dragging');
+      }
+      if(locked!=='x') return;
+      dx=mx; moved=Math.max(moved,Math.abs(mx));
+      var step=cardStep(); if(step<=0) return;
+      var f=startFrac-mx/step;
+      if(f<0) f=f*0.35;
+      if(f>CARDS.length-1) f=(CARDS.length-1)+(f-(CARDS.length-1))*0.35;
+      frac=f;
+      track.style.transform='translateX('+offsetFor(f)+'px)';
+      paint(f);
+    });
+    function endDrag(){
+      if(!down&&!dragging) return;
+      var wasDragging=dragging;
+      down=false; dragging=false; track.classList.remove('dragging');
+      if(!wasDragging) return;
+      var step=cardStep();
+      var threshold=step>0?Math.min(56,step*0.16):56;
+      var dir=0;
+      if(Math.abs(dx)>threshold||(Math.abs(vel)>0.35&&Math.abs(dx)>18)) dir=dx<0?1:-1;
+      if(moved>8){ suppressClick=true; setTimeout(function(){suppressClick=false;},80); }
+      go(startFrac+dir);
+    }
+    viewport.addEventListener('pointerup',endDrag);
+    viewport.addEventListener('pointercancel',endDrag);
+    viewport.addEventListener('click',function(e){
+      if(suppressClick){ e.stopPropagation(); e.preventDefault(); }
+    },true);
+    dots.forEach(function(d){ d.addEventListener('click',function(){ go(Number(d.dataset.index)); }); });
+    tabs.forEach(function(t){ t.addEventListener('click',function(){ go(Number(t.dataset.index)); }); });
+    document.addEventListener('keydown',function(e){
+      if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return;
+      var v=$('view-health'); if(!v||!v.classList.contains('active')) return;
+      if(!deck.classList.contains('active')) return;
+      var t=e.target;
+      if(t&&(t.tagName==='INPUT'||t.tagName==='SELECT'||t.tagName==='TEXTAREA')) return;
+      if(e.key==='ArrowLeft') go(index-1); else go(index+1);
+    });
+    document.querySelectorAll('.hbtabs button[data-hb]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var i=-1;
+        CARDS.forEach(function(c,k){ if(c.id===b.dataset.hb) i=k; });
+        if(i>=0){ deck.classList.add('active'); go(i); }
+        else { deck.classList.remove('active'); }
+      });
+    });
+    document.querySelectorAll('.navitem[data-view="health"]').forEach(function(n){
+      n.addEventListener('click',function(){ setTimeout(renderInstant,0); });
+    });
+    var rzT=null;
+    window.addEventListener('resize',function(){
+      clearTimeout(rzT); rzT=setTimeout(renderInstant,150);
+    });
+    renderInstant();
+  }
+
+  /* ---------- 训练页：可编辑动作行 + 点选 ---------- */
+  var wform=$('pbosWorkoutForm');
+  if(wform){
+    var EXERCISES=['深蹲','硬拉','罗马尼亚硬拉','臀桥','单腿硬拉','弓步蹲','坐姿划船','高位下拉','推肩','卧推','蝴蝶机夹胸','外展','罗马椅挺身','平板支撑','其他'];
+    var rowsBox=$('exerciseRows');
+    var detailsTa=wform.elements['details'];
+    var detailsFromRows=false;
+    function exRowHTML(defName){
+      var opts=EXERCISES.map(function(n){return '<option'+(n===defName?' selected':'')+'>'+n+'</option>';}).join('');
+      return '<div class="ex-row"><select class="ex-name" aria-label="动作">'+opts+'</select>'
+        +'<input class="ex-weight" type="number" min="0" step="0.5" inputmode="decimal" placeholder="重量 kg" aria-label="重量 kg">'
+        +'<input class="ex-reps" type="number" min="0" step="1" inputmode="numeric" placeholder="次数" aria-label="次数">'
+        +'<input class="ex-sets" type="number" min="0" step="1" inputmode="numeric" placeholder="组数" aria-label="组数">'
+        +'<button type="button" class="ex-del" aria-label="删除该动作">✕</button></div>';
+    }
+    function rowData(row){
+      return {
+        name:row.querySelector('.ex-name').value,
+        weight:row.querySelector('.ex-weight').value.trim(),
+        reps:row.querySelector('.ex-reps').value.trim(),
+        sets:row.querySelector('.ex-sets').value.trim()
+      };
+    }
+    function composeDetails(){
+      if(!rowsBox) return;
+      var rows=rowsBox.querySelectorAll('.ex-row');
+      var filled=0, parts=[];
+      rows.forEach(function(row){
+        var d=rowData(row);
+        if(d.weight===''&&d.reps===''&&d.sets==='') return;
+        filled++;
+        var txt=d.name;
+        if(d.sets!==''&&d.reps!=='') txt+=' '+d.sets+'×'+d.reps;
+        else if(d.reps!=='') txt+=' '+d.reps+'次';
+        else if(d.sets!=='') txt+=' '+d.sets+'组';
+        if(d.weight!=='') txt+=' '+d.weight+'kg';
+        parts.push(txt);
+      });
+      var sum=$('exerciseSummary');
+      if(sum) sum.textContent='已填 '+filled+' / 共 '+rows.length+' 个动作';
+      if(!detailsTa) return;
+      if(parts.length&&(detailsFromRows||detailsTa.value.trim()==='')){
+        detailsTa.value=parts.join('；');
+        detailsFromRows=true;
+      } else if(!parts.length&&detailsFromRows){
+        detailsTa.value='';
+      }
+    }
+    function addRow(defName){
+      var tmp=document.createElement('div');
+      tmp.innerHTML=exRowHTML(defName||'深蹲');
+      rowsBox.appendChild(tmp.firstChild);
+      composeDetails();
+    }
+    if(rowsBox){
+      rowsBox.addEventListener('input',composeDetails);
+      rowsBox.addEventListener('change',composeDetails);
+      rowsBox.addEventListener('click',function(e){
+        var del=e.target.closest('.ex-del');
+        if(!del) return;
+        var row=del.closest('.ex-row');
+        if(row){ row.remove(); if(!rowsBox.querySelector('.ex-row')) addRow(); else composeDetails(); }
+      });
+      var addBtn=$('addExerciseRow');
+      if(addBtn) addBtn.addEventListener('click',function(){ addRow(); });
+      addRow('深蹲'); addRow('硬拉');
+    }
+    if(detailsTa) detailsTa.addEventListener('input',function(){ detailsFromRows=false; });
+    document.querySelectorAll('[data-tmpl]').forEach(function(btn){
+      btn.addEventListener('click',function(){ detailsFromRows=false; });
+    });
+    function chipGroup(boxId,fn){
+      var box=$(boxId); if(!box) return;
+      box.addEventListener('click',function(e){
+        var btn=e.target.closest('.qchip[data-val]'); if(!btn) return;
+        box.querySelectorAll('.qchip').forEach(function(c){c.classList.remove('on');});
+        btn.classList.add('on');
+        fn(btn.dataset.val);
+      });
+    }
+    function syncWorkoutChips(){
+      var type=wform.elements['type']?wform.elements['type'].value:'';
+      var box=$('workoutTypeChips');
+      if(box) box.querySelectorAll('.qchip').forEach(function(c){c.classList.toggle('on',c.dataset.val===type);});
+      var pr=$('workoutPartRow'); if(pr) pr.hidden=type!=='力量训练';
+      var dur=wform.elements['duration']?wform.elements['duration'].value:'';
+      var dbox=$('workoutDurationChips');
+      if(dbox) dbox.querySelectorAll('.qchip').forEach(function(c){c.classList.toggle('on',dur!==''&&c.dataset.val===String(dur));});
+      var rpe=wform.elements['rpe']?wform.elements['rpe'].value:'';
+      var rbox=$('workoutRpeChips');
+      if(rbox) rbox.querySelectorAll('.qchip').forEach(function(c){c.classList.toggle('on',rpe!==''&&c.dataset.val===String(rpe));});
+      var foc=wform.elements['focus']?wform.elements['focus'].value:'';
+      var pbox=$('workoutPartChips');
+      if(pbox) pbox.querySelectorAll('.qchip').forEach(function(c){c.classList.toggle('on',foc!==''&&c.dataset.val===foc);});
+    }
+    chipGroup('workoutTypeChips',function(v){
+      wform.elements['type'].value=v;
+      if(v!=='力量训练'&&wform.elements['focus']) wform.elements['focus'].value='';
+      syncWorkoutChips();
+    });
+    chipGroup('workoutDurationChips',function(v){ wform.elements['duration'].value=v; syncWorkoutChips(); });
+    chipGroup('workoutPartChips',function(v){ if(wform.elements['focus']) wform.elements['focus'].value=v; syncWorkoutChips(); });
+    chipGroup('workoutRpeChips',function(v){ if(wform.elements['rpe']) wform.elements['rpe'].value=v; syncWorkoutChips(); });
+    syncWorkoutChips();
+    wform.addEventListener('submit',function(){
+      setTimeout(function(){
+        if(rowsBox){ rowsBox.innerHTML=''; addRow('深蹲'); addRow('硬拉'); }
+        detailsFromRows=false;
+        syncWorkoutChips();
+      },0);
+    });
+  }
+
+  /* ---------- 饮食页：常吃食物快捷添加 ---------- */
+  var mealForm=$('pbosMealForm');
+  var quickMeal=$('quickMeal');
+  function defaultMeal(){
+    var h=new Date().getHours();
+    if(h<10) return '早餐';
+    if(h<14) return '午餐';
+    if(h<17) return '下午加餐';
+    if(h<21) return '晚餐';
+    return '其他';
+  }
+  if(quickMeal) quickMeal.value=defaultMeal();
+  document.querySelectorAll('#quickFoodChips .food-chip').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(!mealForm) return;
+      var f=mealForm.elements;
+      var d=new Date();
+      var t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+      f['date'].value=t;
+      f['meal'].value=quickMeal?quickMeal.value:defaultMeal();
+      f['food'].value=btn.dataset.food;
+      f['grams'].value=btn.dataset.grams;
+      f['protein'].value=btn.dataset.protein;
+      f['calories'].value=btn.dataset.kcal;
+      f['carbs'].value=''; f['fat'].value='';
+      f['weightBasis'].value='包装标示';
+      f['source'].value='包装营养标签';
+      f['notes'].value='常吃食物快捷添加';
+      mealForm.requestSubmit();
+      var st=$('quickFoodStatus');
+      if(st) st.textContent='✓ 已添加 '+btn.dataset.food+' '+btn.dataset.grams+'g（'+btn.dataset.kcal+'kcal · 蛋白 '+btn.dataset.protein+'g）到今日饮食';
+    });
+  });
+
+  /* ---------- 饮食页：今日打卡（与日常记录同一份数据） ---------- */
+  function syncNutritionChips(){
+    [['logSleep','chipsNutriSleep'],['logBowel','chipsNutriBowel'],['logMood','chipsNutriMood']].forEach(function(pair){
+      var h=$(pair[0]), box=$(pair[1]);
+      if(!h||!box) return;
+      box.querySelectorAll('.qchip[data-val]').forEach(function(c){
+        c.classList.toggle('on', h.value!==''&&String(c.dataset.val)===String(h.value));
+      });
+    });
+    var w=$('logWater'), nt=$('nutriWaterTotal');
+    if(w&&nt){
+      var v=w.value!==''?Number(w.value):0;
+      nt.innerHTML='今日 '+v+' <small>ml · '+(w.value!==''?'已记':'未记')+'</small>';
+    }
+  }
+  ['chipsNutriSleep','chipsNutriBowel','chipsNutriMood'].forEach(function(id){
+    var box=$(id);
+    if(box) box.addEventListener('click',function(){ setTimeout(syncNutritionChips,0); });
+  });
+  if(window.__pbosSyncQuickChips){
+    var origSync=window.__pbosSyncQuickChips;
+    window.__pbosSyncQuickChips=function(){ origSync(); syncNutritionChips(); };
+  }
+  if(window.__pbosSyncWater){
+    var origWater=window.__pbosSyncWater;
+    window.__pbosSyncWater=function(){ origWater(); syncNutritionChips(); };
+  }
+  syncNutritionChips();
+})();
+</script>
 
 </body>
 </html>
