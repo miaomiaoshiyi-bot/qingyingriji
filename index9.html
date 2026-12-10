@@ -178,11 +178,11 @@ iframe.boardframe{width:100%;height:74vh;border:none;display:block;background:#f
 .hbtable tr.wk td{background:#f7f4ee;font-size:11px;color:#8a8178;letter-spacing:1px;padding:6px 10px;font-weight:600}
 .hbtable .num{text-align:right;white-space:nowrap}
 .hbpill{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:9px;white-space:nowrap}
-.hbpill.force{background:#fae9df;color:#b5713f}
-.hbpill.rest{background:#eef0f2;color:#8894a0}
-.hbpill.cardio{background:#e2eff5;color:#4d7f9c}
-.hbpill.pil{background:#efe6f5;color:#8a6aa0}
-.hbpill.ball{background:#e9f2e3;color:#5e8447}
+.hbpill.force{background:#23201E;color:#fff}
+.hbpill.rest{background:#6B6560;color:#fff}
+.hbpill.cardio{background:#E07F00;color:#fff}
+.hbpill.pil{background:#1F7A6B;color:#fff}
+.hbpill.ball{background:#7C6FE0;color:#fff}
 .hbhint{font-size:11.5px;color:#b5ada3;margin:-8px 0 10px}
 .flag{color:#d98e6a;font-weight:600}
 .ok{color:#4f8f7e}
@@ -560,7 +560,24 @@ html[] .hbfoot{letter-spacing:0;color:#5b5b5b}
 .qchip:nth-child(3n+1){background:#fff0f4}
 .qchip:nth-child(3n+2){background:#eaf7f2}
 .qchip:nth-child(3n){background:#fff6e0}
-.qchip.on{background:#ec5a7d!important;border-color:#ec5a7d;color:#fff;font-weight:700;box-shadow:0 3px 10px rgba(236,90,125,.35)}
+.qchip.on{background:#ec5a7d;border-color:#ec5a7d;color:#fff;font-weight:700;box-shadow:0 3px 10px rgba(236,90,125,.35)}
+/* ===== 训练选择：深色卡片（与示意图同款） ===== */
+.train-chips .qchip{border:2px solid #23201e;background:#23201e;color:#fff;font-weight:700;padding:12px 18px;font-size:14px;border-radius:16px}
+#chipsTraining .qchip[data-val="网球"]{background:#7C6FE0;border-color:#7C6FE0}
+#chipsTraining .qchip[data-val="普拉提"]{background:#1F7A6B;border-color:#1F7A6B}
+#chipsTraining .qchip[data-val="有氧"]{background:#E07F00;border-color:#E07F00}
+#chipsPart .qchip{background:#3A3632;border-color:#3A3632}
+#chipsDuration .qchip{background:#1F7A6B;border-color:#1F7A6B}
+.train-chips .qchip.on{border:3px solid #FFB03A;box-shadow:0 0 0 2px rgba(255,176,58,.35),0 4px 12px rgba(0,0,0,.25)}
+.train-chips .qchip.on::after{content:' \2713'}
+.train-chips .qchip.custom-chip{background:#fff;border:2px dashed #EC5A7D;color:#EC5A7D;font-weight:400}
+.qsub{margin-top:10px}
+.qsubtitle{font-size:12.5px;font-weight:700;color:#23201e;margin-bottom:7px}
+.qrest{border:0;background:none;color:#7a736e;font-size:12.5px;font-family:inherit;cursor:pointer;text-decoration:underline;padding:6px 2px}
+.qrest.on{color:#EC5A7D;font-weight:700}
+.pbos-detail-toggle{grid-column:1/-1;justify-self:start;border:1.5px dashed #EC5A7D;background:#fff;color:#EC5A7D;border-radius:999px;padding:8px 16px;font:inherit;font-size:13px;cursor:pointer}
+.pbos-extra-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.pbos-extra-grid{grid-template-columns:1fr}}
 .qchip.custom-chip{border-style:dashed;border-color:#ec5a7d;color:#ec5a7d;background:#fff}
 .qcustom-row{display:none;margin-top:8px;gap:8px}
 .qcustom-row.open{display:flex}
@@ -663,11 +680,11 @@ form input:focus{border-color:#ec5a7d}
 .m-tag{background:#d8f0ea;color:#1f7a6b;border-radius:999px}
 .nt-k{background:#ffd9e2;color:#d94368;border-radius:999px}
 .chip{border-radius:999px}
-.hbpill.force{background:#ffe9bf;color:#b5713f}
-.hbpill.rest{background:#efece6;color:#7a736e}
-.hbpill.cardio{background:#d8f0ea;color:#1f7a6b}
-.hbpill.pil{background:#e6e2ff;color:#5b4fc4}
-.hbpill.ball{background:#d8f0ea;color:#1f7a6b}
+.hbpill.force{background:#23201E;color:#fff}
+.hbpill.rest{background:#6B6560;color:#fff}
+.hbpill.cardio{background:#E07F00;color:#fff}
+.hbpill.pil{background:#1F7A6B;color:#fff}
+.hbpill.ball{background:#7C6FE0;color:#fff}
 .board-list .bk{color:#7c6fe0;border-bottom-color:#e6e2ff}
 .board-list .bk:hover{color:#5b4fc4}
 .taskbar a{color:#7c6fe0;border-bottom-color:#e6e2ff}
@@ -839,12 +856,14 @@ form input:focus{border-color:#ec5a7d}
           <form id="pbosWorkoutForm" class="pbos-form">
             <label>训练日期<input type="date" name="date" required></label>
             <label>训练类型<select name="type"><option>力量训练</option><option>网球</option><option>普拉提</option><option>有氧</option><option>拉伸/恢复</option><option>其他</option></select></label>
-            <label>专项 / 部位<input name="focus" placeholder="臀腿、背肩、发球、底线等"></label>
             <label>时长 min<input type="number" name="duration" min="0" step="5" placeholder="例如 60"></label>
+            <button type="button" class="pbos-detail-toggle" id="workoutDetailToggle">补详细：专项 / 强度 / 感受 ▾</button>
+            <div class="pbos-wide" id="workoutDetailExtra" hidden><div class="pbos-extra-grid"><label>专项 / 部位<input name="focus" placeholder="臀腿、背肩、发球、底线等"></label>
             <label>主观强度 RPE<input type="number" name="rpe" min="1" max="10" step="1" placeholder="1–10"></label>
             <label>训练前精力<select name="energy"><option value="">未记录</option><option>低</option><option>一般</option><option>充足</option></select></label>
+            <label class="pbos-wide">训练感受 / 教练反馈<textarea name="notes" rows="2" placeholder="技术要点、动作质量、疼痛或不适等"></textarea></label></div></div>
+            <div class="pbos-wide"><div class="qsubtitle">动作模板（点一下填入，可再改）</div><div class="qchips train-chips" id="workoutTemplates"><button type="button" class="qchip" data-tmpl="legs">臀腿模板</button><button type="button" class="qchip" data-tmpl="upper">上肢模板</button><button type="button" class="qchip" data-tmpl="full">全身模板</button></div></div>
             <label class="pbos-wide">训练内容 / 动作组数<textarea name="details" rows="3" placeholder="例如：臀推 3×10 40kg；高位下拉 3×12 20kg；或网球正反手多球 30min"></textarea></label>
-            <label class="pbos-wide">训练感受 / 教练反馈<textarea name="notes" rows="2" placeholder="技术要点、动作质量、疼痛或不适等"></textarea></label>
             <div class="pbos-wide pbos-actions"><button class="fb-btn" type="submit">保存训练</button><span class="pbos-muted" id="pbosWorkoutStatus"></span></div>
           </form>
         </div>
@@ -944,13 +963,22 @@ form input:focus{border-color:#ec5a7d}
           <form id="dailyEntryForm" class="daily-entry-form quick-form">
             <div class="qgroup wide"><div class="qtitle">📅 日期 <span class="qhint">自动填今天，也可以改</span></div><input id="logDate" type="date" required class="quick-text" style="max-width:220px"></div>
             <div class="qgroup wide"><div class="qtitle">🏋️ 训练 <span class="qhint">点一下就行</span></div>
-              <div class="qchips" id="chipsTraining" data-group="training" data-hidden="logTraining">
-                <button type="button" class="qchip" data-val="力量训练">力量训练</button><button type="button" class="qchip" data-val="臀腿">臀腿</button><button type="button" class="qchip" data-val="背肩">背肩</button><button type="button" class="qchip" data-val="普拉提">普拉提</button><button type="button" class="qchip" data-val="网球">网球</button><button type="button" class="qchip" data-val="有氧">有氧</button><button type="button" class="qchip" data-val="拉伸/恢复">拉伸/恢复</button><button type="button" class="qchip" data-val="休息">休息</button><button type="button" class="qchip custom-chip" data-custom="1">+ 自定义</button>
+              <div class="qchips train-chips" id="chipsTraining" data-group="training" data-hidden="logTraining">
+                <button type="button" class="qchip" data-val="力量训练">💪 力量</button><button type="button" class="qchip" data-val="网球">🎾 网球</button><button type="button" class="qchip" data-val="普拉提">🧘 普拉提</button><button type="button" class="qchip" data-val="有氧">🏃 有氧</button><button type="button" class="qchip custom-chip" data-custom="1">+ 自定义</button>
               </div><input type="hidden" id="logTraining" value="">
               <div class="qcustom-row" id="customTraining"><input type="text" placeholder="输入自定义训练，例如：瑜伽" aria-label="自定义训练"><button type="button" data-confirm="training">确定</button></div>
+              <div class="qsub" id="partTrainingRow" hidden>
+                <div class="qsubtitle">练哪个部位？</div>
+                <div class="qchips train-chips" id="chipsPart" data-group="part">
+                  <button type="button" class="qchip" data-val="臀腿">臀腿</button><button type="button" class="qchip" data-val="背肩">上肢·背肩</button><button type="button" class="qchip" data-val="全身">全身</button><button type="button" class="qchip custom-chip" data-custom="1">+ 自定义</button>
+                </div>
+                <input type="hidden" id="logTrainingFocus" value="">
+                <div class="qcustom-row" id="customPart"><input type="text" placeholder="输入自定义部位，例如：核心" aria-label="自定义部位"><button type="button" data-confirm="part">确定</button></div>
+              </div>
+              <button type="button" class="qrest" id="restTodayBtn">今天休息</button>
             </div>
             <div class="qgroup wide"><div class="qtitle">⏱️ 训练时长</div>
-              <div class="qchips" id="chipsDuration" data-group="duration" data-hidden="logDuration">
+              <div class="qchips train-chips" id="chipsDuration" data-group="duration" data-hidden="logDuration">
                 <button type="button" class="qchip" data-val="20">20 min</button><button type="button" class="qchip" data-val="30">30 min</button><button type="button" class="qchip" data-val="45">45 min</button><button type="button" class="qchip" data-val="60">60 min</button><button type="button" class="qchip custom-chip" data-custom="1">+ 自定义</button>
               </div><input type="hidden" id="logDuration" value="">
               <div class="qcustom-row" id="customDuration"><input type="number" min="0" step="5" placeholder="输入分钟数，例如 75" aria-label="自定义时长"><button type="button" data-confirm="duration">确定</button></div>
@@ -1764,7 +1792,7 @@ document.querySelectorAll('.wk-tab[data-wk]').forEach(function(b){
     const rows=Object.entries(logs).sort((a,b)=>b[0].localeCompare(a[0]));
     $('dailyRecordCount').textContent=rows.length+' 条';
     $('dailyRecordList').innerHTML=rows.length?rows.slice(0,14).map(([date,x])=>`
-      <div class="daily-record"><strong>${esc(date)}</strong>　<span class="muted">${esc(x.training||'训练未记')} ${x.duration?('· '+esc(x.duration)+'min'):''}</span>
+      <div class="daily-record"><strong>${esc(date)}</strong>　<span class="muted">${esc(x.training||'训练未记')}${x.trainingFocus?(' · '+esc(x.trainingFocus)):''} ${x.duration?('· '+esc(x.duration)+'min'):''}</span>
       <div>${x.weight?('体重：'+esc(x.weight)+' kg · '):''}睡眠：${x.sleep?esc(x.sleep)+' h':'未记'}${x.sleepQuality?('（'+esc(x.sleepQuality)+'）'):''} · 饮水：${x.water?esc(x.water)+' ml':'未记'} · 排便：${x.bowel?esc(x.bowel):'未记'}${x.mood?(' · 心情：'+esc(x.mood)):''}</div>
       ${x.meals?'<div>饮食：'+esc(x.meals)+'</div>':''}${(x.calories||x.protein)?'<div>热量：'+(x.calories?esc(x.calories)+' kcal':'未记')+' · 蛋白质：'+(x.protein?esc(x.protein)+' g':'未记')+'</div>':''}${x.notes?'<div>备注：'+esc(x.notes)+'</div>':''}
       <button type="button" data-detail="${esc(date)}">补详细</button><button type="button" data-edit="${esc(date)}">载入编辑</button><button type="button" data-delete="${esc(date)}">删除</button></div>`).join(''):'<div class="empty">还没有新增记录</div>';
@@ -1786,7 +1814,7 @@ document.querySelectorAll('.wk-tab[data-wk]').forEach(function(b){
     const x=logs[date]; if(!x)return;
     $('logDate').value=date;
     $('logSleep').value=x.sleep??'';$('logWater').value=x.water??'';$('logWaterNum').value=x.water??'';
-    $('logTraining').value=x.training??'';$('logDuration').value=x.duration??'';
+    $('logTraining').value=x.training??'';$('logTrainingFocus').value=x.trainingFocus??'';$('logDuration').value=x.duration??'';
     $('logMeals').value=x.meals??'';$('logNotes').value=x.notes??'';
     $('logCalories').value=x.calories??'';$('logProtein').value=x.protein??'';
     $('logSleepQuality').value=x.sleepQuality??'';$('logBowel').value=x.bowel??'';$('logMood').value=x.mood??'';
@@ -1801,7 +1829,7 @@ document.querySelectorAll('.wk-tab[data-wk]').forEach(function(b){
     const val=id=>$(id).value.trim();
     const next={...old,date};
     const waterNum=$('logWaterNum').value.trim(); if(waterNum!=='')$('logWater').value=waterNum;
-    [['sleep','logSleep'],['water','logWater'],['training','logTraining'],['duration','logDuration'],['meals','logMeals'],['notes','logNotes'],['calories','logCalories'],['protein','logProtein'],['sleepQuality','logSleepQuality'],['bowel','logBowel'],['mood','logMood']].forEach(([k,id])=>{const v=val(id);if(v!=='')next[k]=['sleep','water','duration','calories','protein'].includes(k)?Number(v):v;});
+    [['sleep','logSleep'],['water','logWater'],['training','logTraining'],['trainingFocus','logTrainingFocus'],['duration','logDuration'],['meals','logMeals'],['notes','logNotes'],['calories','logCalories'],['protein','logProtein'],['sleepQuality','logSleepQuality'],['bowel','logBowel'],['mood','logMood']].forEach(([k,id])=>{const v=val(id);if(v!=='')next[k]=['sleep','water','duration','calories','protein'].includes(k)?Number(v):v;});
     logs[date]=next;localStorage.setItem(STORE,JSON.stringify(logs));
     $('dailySaveStatus').textContent='✓ '+date+' 已保存到本机浏览器。';
     render();
@@ -1812,7 +1840,7 @@ document.querySelectorAll('.wk-tab[data-wk]').forEach(function(b){
     const lines=[];
     lines.push('<h4>今日记录概览</h4><ul>');
     lines.push('<li>睡眠：'+(x.sleep?esc(x.sleep)+' 小时':'未记录')+'；饮水：'+(x.water?esc(x.water)+' ml':'未记录')+'；排便：'+esc(x.bowel||'未记录')+'。</li>');
-    lines.push('<li>训练：'+esc(x.training||'未记录')+(x.duration?'，'+esc(x.duration)+' 分钟':'')+'。</li>');
+    lines.push('<li>训练：'+esc(x.training||'未记录')+(x.trainingFocus?(' · '+esc(x.trainingFocus)):'')+(x.duration?'，'+esc(x.duration)+' 分钟':'')+'。</li>');
     lines.push('</ul><h4>简单观察</h4><ul>');
     if(x.sleep!==undefined) lines.push('<li>'+(x.sleep<6?'睡眠时间偏短，今天优先安排恢复。':x.sleep>=7?'睡眠时长达到 7 小时，继续保持规律。':'睡眠时长处于中间区间，结合精神状态观察。')+'</li>');
     if(x.water!==undefined) lines.push('<li>'+(x.water<1200?'饮水记录偏少，记得分时段补水。':x.water<1800?'饮水可以继续补充，按口渴、运动和环境调整。':'饮水记录较充足，保持稳定即可。')+'</li>');
@@ -2015,7 +2043,7 @@ document.querySelectorAll('.wk-tab[data-wk]').forEach(function(b){
   const CUSTOM_KEY='pbos_custom_chips_v1';
   const readCustom=()=>{try{return JSON.parse(localStorage.getItem(CUSTOM_KEY)||'{}')}catch(e){return {}}};
   const saveCustom=o=>localStorage.setItem(CUSTOM_KEY,JSON.stringify(o));
-  const groups={training:{numeric:false},duration:{numeric:true},sleep:{numeric:true},sleepQuality:{numeric:false},mood:{numeric:false}};
+  const groups={training:{numeric:false},duration:{numeric:true},sleep:{numeric:true},sleepQuality:{numeric:false},mood:{numeric:false},part:{numeric:false}};
   function labelFor(group,val){
     if(group==='sleep'){const n=Number(val); if(n<=5.5)return '<6 h'; if(n<=6.5)return '6–7 h'; if(n<=7.5)return '7–8 h'; return '8+ h';}
     if(group==='duration')return val+' min';
@@ -2105,6 +2133,96 @@ document.querySelectorAll('.wk-tab[data-wk]').forEach(function(b){
   window.__pbosSyncQuickChips(); window.__pbosSyncWater();
 })();
 </script>
+<script>
+// ===== 训练选择改版：深色卡片 + 部位二步 + 详细折叠 + 动作模板 =====
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id);};
+  function showPart(show){
+    var row=$('partTrainingRow'); if(row) row.hidden=!show;
+    if(!show){ var f=$('logTrainingFocus'); if(f) f.value=''; var box=$('chipsPart'); if(box) box.querySelectorAll('.qchip[data-val]').forEach(function(c){c.classList.remove('on');}); }
+  }
+  function markPart(val){
+    var box=$('chipsPart'); if(!box) return;
+    box.querySelectorAll('.qchip[data-val]').forEach(function(c){c.classList.toggle('on', c.dataset.val===val);});
+  }
+  function ensureTrainingChip(val){
+    var box=$('chipsTraining'); if(!box) return;
+    var btn=box.querySelector('.qchip[data-val="'+val.replace(/"/g,'')+'"]');
+    if(!btn){
+      btn=document.createElement('button'); btn.type='button'; btn.className='qchip'; btn.dataset.val=val; btn.textContent=val;
+      var custom=box.querySelector('.custom-chip'); box.insertBefore(btn, custom||null);
+      btn.addEventListener('click', function(){
+        box.querySelectorAll('.qchip[data-val]').forEach(function(c){c.classList.remove('on');});
+        btn.classList.add('on'); var h=$('logTraining'); if(h) h.value=val; showPart(false);
+        var rest=$('restTodayBtn'); if(rest) rest.classList.remove('on');
+      });
+    }
+    box.querySelectorAll('.qchip[data-val]').forEach(function(c){c.classList.remove('on');});
+    btn.classList.add('on'); var h=$('logTraining'); if(h) h.value=val;
+  }
+  function syncTrainingUI(){
+    var h=$('logTraining'); var v=h?h.value:'';
+    var rest=$('restTodayBtn');
+    if(v==='臀腿'||v==='背肩'){
+      h.value='力量训练'; var f=$('logTrainingFocus'); if(f) f.value=v;
+      showPart(true); markPart(v);
+      var box=$('chipsTraining'); if(box) box.querySelectorAll('.qchip[data-val]').forEach(function(c){c.classList.toggle('on', c.dataset.val==='力量训练');});
+      if(rest) rest.classList.remove('on'); return;
+    }
+    if(v==='拉伸/恢复'){ ensureTrainingChip(v); if(rest) rest.classList.remove('on'); showPart(false); return; }
+    if(v==='休息'){ if(rest) rest.classList.add('on'); showPart(false); return; }
+    if(rest) rest.classList.remove('on');
+    if(v==='力量训练'){ var f2=$('logTrainingFocus'); showPart(true); if(f2&&f2.value) markPart(f2.value); }
+    else showPart(false);
+  }
+  var tbox=$('chipsTraining');
+  if(tbox) tbox.addEventListener('click', function(e){
+    var btn=e.target.closest('.qchip[data-val]'); if(!btn) return;
+    setTimeout(function(){
+      var h=$('logTraining'); var v=h?h.value:'';
+      if(v==='力量训练'){ showPart(true); } else { showPart(false); }
+      var rest=$('restTodayBtn'); if(rest) rest.classList.remove('on');
+    },0);
+  });
+  var pbox=$('chipsPart');
+  if(pbox) pbox.addEventListener('click', function(e){
+    var btn=e.target.closest('.qchip[data-val]'); if(!btn) return;
+    var f=$('logTrainingFocus'); if(f) f.value=btn.dataset.val;
+  });
+  var rest=$('restTodayBtn');
+  if(rest) rest.addEventListener('click', function(){
+    var h=$('logTraining'); if(h) h.value='休息';
+    if(tbox) tbox.querySelectorAll('.qchip[data-val]').forEach(function(c){c.classList.remove('on');});
+    showPart(false); rest.classList.add('on');
+  });
+  if(window.__pbosSyncQuickChips){
+    var orig=window.__pbosSyncQuickChips;
+    window.__pbosSyncQuickChips=function(){ orig(); syncTrainingUI(); };
+  }
+  syncTrainingUI();
+  var toggle=$('workoutDetailToggle'), extra=$('workoutDetailExtra');
+  if(toggle&&extra) toggle.addEventListener('click', function(){
+    var open=extra.hidden; extra.hidden=!open;
+    toggle.textContent=open?'收起详细：专项 / 强度 / 感受 ▴':'补详细：专项 / 强度 / 感受 ▾';
+  });
+  var TEMPLATES={
+    legs:'臀推 3×10；深蹲 3×10；罗马尼亚硬拉 3×12；臀桥 3×15；腿屈伸 3×12',
+    upper:'高位下拉 3×12；坐姿划船 3×12；哑铃卧推 3×10；侧平举 3×15；绳索面拉 3×15',
+    full:'壶铃摆 3×15；弓步 3×12；俯卧撑 3×12；坐姿划船 3×12；平板支撑 3×45秒'
+  };
+  document.querySelectorAll('[data-tmpl]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var form=$('pbosWorkoutForm'); if(!form) return;
+      var ta=form.elements.details; if(!ta) return;
+      var txt=TEMPLATES[btn.dataset.tmpl]||'';
+      ta.value=ta.value.trim()?ta.value.trim()+'；'+txt:txt;
+      ta.focus();
+    });
+  });
+})();
+</script>
+
 
 </body>
 </html>
