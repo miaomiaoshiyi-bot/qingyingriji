@@ -259,7 +259,7 @@ iframe.boardframe{width:100%;height:74vh;border:none;display:block;background:#f
 .fb-btn:hover{filter:brightness(1.06)}
 .fb-btn.stop{background:#d98e6a;border-color:#d98e6a}
 .fb-btn.ghost{background:transparent;color:#8a837c;border-color:#ddd5c9;padding:8px 12px;font-size:12px}
-.fb-btn.ghost:hover{background:#f6f1ea}
+.fb-btn.ghost:hover{background:#ffeef3}
 .fb-r{display:flex;align-items:center;gap:8px}
 @media(max-width:560px){
   .fastbar{padding:13px 14px;gap:10px}
@@ -550,6 +550,37 @@ html[] .hbfoot{letter-spacing:0;color:#5b5b5b}
 .daily-record button{border:0;background:none;color:#a05b48;text-decoration:underline;cursor:pointer;margin-left:10px}
 @media(max-width:700px){.daily-entry-form{grid-template-columns:repeat(2,minmax(0,1fr))}.daily-entry-form .wide{grid-column:1/-1}}
 @media(max-width:420px){.daily-entry-form{grid-template-columns:1fr}.daily-entry-form .wide{grid-column:auto}}
+/* ===== 快速输入模式（低成本） ===== */
+.quick-form{display:block}
+.qgroup{margin:0 0 14px}
+.qgroup .qtitle{font-size:13px;font-weight:700;color:#23201e;margin-bottom:7px}
+.qgroup .qhint{font-size:11px;color:#7a736e;font-weight:400;margin-left:6px}
+.qchips{display:flex;flex-wrap:wrap;gap:8px}
+.qchip{border:1.5px solid #ffe0ea;background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-family:inherit;color:#23201e;cursor:pointer;transition:.15s}
+.qchip:nth-child(3n+1){background:#fff0f4}
+.qchip:nth-child(3n+2){background:#eaf7f2}
+.qchip:nth-child(3n){background:#fff6e0}
+.qchip.on{background:#ec5a7d!important;border-color:#ec5a7d;color:#fff;font-weight:700;box-shadow:0 3px 10px rgba(236,90,125,.35)}
+.qchip.custom-chip{border-style:dashed;border-color:#ec5a7d;color:#ec5a7d;background:#fff}
+.qcustom-row{display:none;margin-top:8px;gap:8px}
+.qcustom-row.open{display:flex}
+.qcustom-row input{flex:1;border:1.5px solid #ec5a7d;border-radius:999px;padding:8px 12px;font:inherit;font-size:13px;min-width:0}
+.qcustom-row button{border:0;border-radius:999px;background:#ec5a7d;color:#fff;padding:8px 16px;font:inherit;font-size:13px;cursor:pointer}
+.water-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.water-btn{border:0;border-radius:999px;background:#1f7a6b;color:#fff;padding:9px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.water-total{font-size:15px;font-weight:800;color:#23201e}
+.water-total small{font-size:12px;color:#7a736e;font-weight:400}
+.quick-num{width:100%;border:1px solid #e6e0d8;background:#fbf9f5;border-radius:12px;padding:10px;font:inherit;font-size:13px;color:#23201e;margin-top:8px}
+.quick-text{width:100%;border:1px solid #e6e0d8;background:#fbf9f5;border-radius:12px;padding:10px;font:inherit;font-size:13px;color:#23201e}
+.quick-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick-row2 label{font-size:12px;color:#7a736e;display:flex;flex-direction:column;gap:5px}
+.weekly-weight{background:linear-gradient(120deg,#ffe3ec,#fff3cf);border:1px solid #ffd9e2;border-radius:28px;padding:18px 20px;margin:0 0 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.weekly-weight h3{font-size:16px;color:#23201e;margin-bottom:4px}
+.weekly-weight p{font-size:12px;color:#7a736e;line-height:1.6}
+.weekly-weight .ww-val{font-size:20px;font-weight:800;color:#23201e}
+.diet-totals{background:#fff;border:1px solid #ffe9bf;border-radius:20px;padding:14px 16px;font-size:13px;line-height:1.9;color:#23201e}
+.diet-totals b{color:#ec5a7d}
+
 
 
 /* ===== Personal Body OS V1 ===== */
@@ -767,6 +798,10 @@ form input:focus{border-color:#ec5a7d}
           <div class="pbos-date" id="pbosToday"></div>
         </div>
         <div class="pbos-kpis" id="pbosKpis"></div>
+        <div class="weekly-weight" id="weeklyWeightCard">
+          <div><h3>⚖️ 本周体重 · 一周一次</h3><p>体重不用每天填，一周称一次就够了，长期体重变化图就看它。<br><span id="weeklyWeightState" class="ww-val">还没有体重记录</span></p></div>
+          <button class="fb-btn" type="button" id="weeklyWeightBtn">去称体重</button>
+        </div>
         <div class="pbos-grid" id="pbosTrendGrid"></div>
         <div class="hbpanel">
           <div class="pbos-panelhead"><h3>今天的状态</h3><span class="pbos-muted">由你录入的数据汇总</span></div>
@@ -834,6 +869,7 @@ form input:focus{border-color:#ec5a7d}
             <div class="pbos-wide pbos-actions"><button class="fb-btn" type="submit">添加食物记录</button><span class="pbos-muted" id="pbosMealStatus"></span></div>
           </form>
         </div>
+        <div class="hbpanel"><div class="pbos-panelhead"><h3>今日饮食汇总</h3><span class="pbos-muted">只加你真正填过的数字</span></div><div id="pbosDietTotals" class="diet-totals">今天还没有带热量 / 蛋白质的饮食记录。</div></div>
         <div class="hbpanel"><div class="pbos-panelhead"><h3>近期饮食记录</h3><span class="pbos-muted">可持续补录</span></div><div id="pbosMealHistory" class="pbos-list"></div></div>
       </section>
 
@@ -847,7 +883,7 @@ form input:focus{border-color:#ec5a7d}
             <label>精力水平<select name="energy"><option value="">未记录</option><option>低</option><option>一般</option><option>充足</option></select></label>
             <label>疲劳程度<select name="fatigue"><option value="">未记录</option><option>低</option><option>中</option><option>高</option></select></label>
             <label>酸痛程度<select name="soreness"><option value="">未记录</option><option>无</option><option>轻微</option><option>明显</option><option>严重</option></select></label>
-            <label>饮水 ml<input type="number" name="water" min="0" step="50" placeholder="例如 1800"></label>
+            <label>饮水 ml<input type="number" name="water" min="0" step="50" placeholder="选填"></label>
             <label>静息心率 bpm<input type="number" name="rhr" min="0" step="1" placeholder="选填"></label>
             <label>HRV ms<input type="number" name="hrv" min="0" step="1" placeholder="选填"></label>
             <label class="pbos-wide">身体状态 / 疼痛 / 备注<textarea name="notes" rows="3" placeholder="记录身体感受；如有持续或加重的疼痛，避免强行训练"></textarea></label>
@@ -870,6 +906,7 @@ form input:focus{border-color:#ec5a7d}
           <div class="pbos-settingsrow"><div><b>导出全部 Body OS 数据</b><p>包含身体测量、训练、饮食、恢复和每日打卡。</p></div><button class="fb-btn" id="pbosExport" type="button">导出 JSON</button></div>
           <div class="pbos-settingsrow"><div><b>导入备份</b><p>只接受本工具导出的 JSON 格式；导入会合并记录并按 ID 去重。</p></div><label class="fb-btn pbos-filebtn">选择 JSON 文件<input id="pbosImport" type="file" accept="application/json"></label></div>
           <div class="pbos-settingsrow"><div><b>记录数量</b><p id="pbosCounts">正在统计…</p></div><span class="pbos-localbadge">本机浏览器</span></div>
+          <div class="pbos-settingsrow"><div><b>每日热量目标（可选）</b><p>只填了目标才会算热量赤字；不填就不算，绝不编一个目标。</p></div><label style="display:flex;gap:6px;align-items:center">目标 <input id="pbosCalorieTarget" type="number" min="0" step="10" placeholder="选填" style="width:110px;border:1px solid #e6e0d8;border-radius:10px;padding:8px"> kcal</label></div>
         </div>
         <div class="hbpanel">
           <h3>连接状态与下一阶段</h3>
@@ -904,21 +941,56 @@ form input:focus{border-color:#ec5a7d}
         <section class="hbpanel" id="dailyEntryPanel">
           <h3>✍️ 今日快速记录</h3>
           <p class="fitintro">随时补录，保存后进入本机记录库。未填写的项目不会覆盖已有数据。</p>
-          <form id="dailyEntryForm" class="daily-entry-form">
-            <label>日期<input id="logDate" type="date" required></label>
-            <label>体重 kg<input id="logWeight" type="number" step="0.1" min="0" placeholder="例如 63.2"></label>
-            <label>睡眠 小时<input id="logSleep" type="number" step="0.1" min="0" max="24" placeholder="例如 7.5"></label>
-            <label>饮水 ml<input id="logWater" type="number" step="50" min="0" placeholder="例如 1800"></label>
-            <label>训练类型
-              <select id="logTraining">
-                <option value="">未记录</option><option>力量训练</option><option>臀腿</option><option>背肩</option>
-                <option>普拉提</option><option>网球</option><option>有氧</option><option>休息</option><option>其他</option>
-              </select>
-            </label>
-            <label>训练时长 min<input id="logDuration" type="number" min="0" step="5" placeholder="例如 60"></label>
-            <label class="wide">饮食记录<textarea id="logMeals" rows="3" placeholder="早餐、午餐、加餐、晚餐……"></textarea></label>
-            <label class="wide">身体状态 / 备注<textarea id="logNotes" rows="2" placeholder="精神、饥饿感、疲劳、经期、身体感受等"></textarea></label>
-            <div class="wide entry-actions"><button class="fb-btn" type="submit">保存今日记录</button><button class="fb-btn ghost" type="button" id="exportDailyData">导出记录备份</button></div>
+          <form id="dailyEntryForm" class="daily-entry-form quick-form">
+            <div class="qgroup wide"><div class="qtitle">📅 日期 <span class="qhint">自动填今天，也可以改</span></div><input id="logDate" type="date" required class="quick-text" style="max-width:220px"></div>
+            <div class="qgroup wide"><div class="qtitle">🏋️ 训练 <span class="qhint">点一下就行</span></div>
+              <div class="qchips" id="chipsTraining" data-group="training" data-hidden="logTraining">
+                <button type="button" class="qchip" data-val="力量训练">力量训练</button><button type="button" class="qchip" data-val="臀腿">臀腿</button><button type="button" class="qchip" data-val="背肩">背肩</button><button type="button" class="qchip" data-val="普拉提">普拉提</button><button type="button" class="qchip" data-val="网球">网球</button><button type="button" class="qchip" data-val="有氧">有氧</button><button type="button" class="qchip" data-val="拉伸/恢复">拉伸/恢复</button><button type="button" class="qchip" data-val="休息">休息</button><button type="button" class="qchip custom-chip" data-custom="1">+ 自定义</button>
+              </div><input type="hidden" id="logTraining" value="">
+              <div class="qcustom-row" id="customTraining"><input type="text" placeholder="输入自定义训练，例如：瑜伽" aria-label="自定义训练"><button type="button" data-confirm="training">确定</button></div>
+            </div>
+            <div class="qgroup wide"><div class="qtitle">⏱️ 训练时长</div>
+              <div class="qchips" id="chipsDuration" data-group="duration" data-hidden="logDuration">
+                <button type="button" class="qchip" data-val="20">20 min</button><button type="button" class="qchip" data-val="30">30 min</button><button type="button" class="qchip" data-val="45">45 min</button><button type="button" class="qchip" data-val="60">60 min</button><button type="button" class="qchip custom-chip" data-custom="1">+ 自定义</button>
+              </div><input type="hidden" id="logDuration" value="">
+              <div class="qcustom-row" id="customDuration"><input type="number" min="0" step="5" placeholder="输入分钟数，例如 75" aria-label="自定义时长"><button type="button" data-confirm="duration">确定</button></div>
+            </div>
+            <div class="qgroup wide"><div class="qtitle">💧 饮水 <span class="qhint">点一下就累加</span></div>
+              <div class="water-row"><button type="button" class="water-btn" data-add="250">+250 ml</button><button type="button" class="water-btn" data-add="500">+500 ml</button><span class="water-total" id="waterTotalText">今日 0 <small>ml · 未记</small></span><button type="button" class="water-btn" data-add="0" id="waterResetBtn" style="background:#fff;color:#1f7a6b;border:1.5px solid #1f7a6b">清零</button></div>
+              <input type="hidden" id="logWater" value="">
+              <input type="number" id="logWaterNum" class="quick-num" min="0" step="50" placeholder="或直接输今日总数，例如 1800 ml（选填）">
+            </div>
+            <div class="qgroup wide"><div class="qtitle">🍽️ 饮食 <span class="qhint">先写一句话就行</span></div>
+              <textarea id="logMeals" rows="2" class="quick-text" placeholder="早餐、午餐、加餐、晚餐……一句话就行"></textarea>
+              <div class="quick-row2" style="margin-top:8px"><label>总热量 kcal（选填）<input id="logCalories" type="number" min="0" step="1" class="quick-num" style="margin-top:0" placeholder="不知道就空着"></label><label>总蛋白质 g（选填）<input id="logProtein" type="number" min="0" step="0.1" class="quick-num" style="margin-top:0" placeholder="不知道就空着"></label></div>
+            </div>
+            <div class="qgroup wide"><div class="qtitle">😴 睡眠</div>
+              <div class="qchips" id="chipsSleep" data-group="sleep" data-hidden="logSleep">
+                <button type="button" class="qchip" data-val="5.5" data-label="&lt;6 h">&lt;6 h</button><button type="button" class="qchip" data-val="6.5" data-label="6–7 h">6–7 h</button><button type="button" class="qchip" data-val="7.5" data-label="7–8 h">7–8 h</button><button type="button" class="qchip" data-val="8.5" data-label="8+ h">8+ h</button><button type="button" class="qchip custom-chip" data-custom="1">+ 自定义</button>
+              </div><input type="hidden" id="logSleep" value="">
+              <div class="qcustom-row" id="customSleep"><input type="number" min="0" max="24" step="0.1" placeholder="输入精确小时数，例如 7.5" aria-label="自定义睡眠小时"><button type="button" data-confirm="sleep">确定</button></div>
+            </div>
+            <div class="qgroup wide"><div class="qtitle">睡眠质量</div>
+              <div class="qchips" id="chipsSleepQuality" data-group="sleepQuality" data-hidden="logSleepQuality">
+                <button type="button" class="qchip" data-val="差">差</button><button type="button" class="qchip" data-val="一般">一般</button><button type="button" class="qchip" data-val="良好">良好</button><button type="button" class="qchip" data-val="很好">很好</button><button type="button" class="qchip custom-chip" data-custom="1">+ 自定义</button>
+              </div><input type="hidden" id="logSleepQuality" value="">
+              <div class="qcustom-row" id="customSleepQuality"><input type="text" placeholder="输入自定义，例如：睡得沉" aria-label="自定义睡眠质量"><button type="button" data-confirm="sleepQuality">确定</button></div>
+            </div>
+            <div class="qgroup wide"><div class="qtitle">🚽 排便</div>
+              <div class="qchips" id="chipsBowel" data-group="bowel" data-hidden="logBowel">
+                <button type="button" class="qchip" data-val="有">有</button><button type="button" class="qchip" data-val="无">无</button>
+              </div><input type="hidden" id="logBowel" value="">
+            </div>
+            <div class="qgroup wide"><div class="qtitle">😊 心情 <span class="qhint">点一下就行，选填</span></div>
+              <div class="qchips" id="chipsMood" data-group="mood" data-hidden="logMood">
+                <button type="button" class="qchip" data-val="巨开心">😁 巨开心</button><button type="button" class="qchip" data-val="正常">🙂 正常</button><button type="button" class="qchip" data-val="不开心">😞 不开心</button>
+              </div><input type="hidden" id="logMood" value="">
+            </div>
+            <div class="qgroup wide"><div class="qtitle">📝 身体状态 / 备注 <span class="qhint">选填</span></div>
+              <textarea id="logNotes" rows="2" class="quick-text" placeholder="精神、饥饿感、疲劳、经期、身体感受等（选填）"></textarea>
+            </div>
+            <div class="wide entry-actions"><button class="fb-btn" type="submit">保存今日记录</button><button class="fb-btn ghost" type="button" id="goDetailBtn">补详细 →</button><button class="fb-btn ghost" type="button" id="exportDailyData">导出记录备份</button></div>
+            <p class="hbmeta" style="margin-top:8px">体重不在这里填：一周一次，去上面「本周体重」卡片。空着的项目不会覆盖已有数据。</p>
           </form>
           <div id="dailySaveStatus" class="hbfoot" aria-live="polite"></div>
         </section>
@@ -1693,20 +1765,33 @@ document.querySelectorAll('.wk-tab[data-wk]').forEach(function(b){
     $('dailyRecordCount').textContent=rows.length+' 条';
     $('dailyRecordList').innerHTML=rows.length?rows.slice(0,14).map(([date,x])=>`
       <div class="daily-record"><strong>${esc(date)}</strong>　<span class="muted">${esc(x.training||'训练未记')} ${x.duration?('· '+esc(x.duration)+'min'):''}</span>
-      <div>体重：${x.weight?esc(x.weight)+' kg':'未记'} · 睡眠：${x.sleep?esc(x.sleep)+' h':'未记'} · 饮水：${x.water?esc(x.water)+' ml':'未记'}</div>
-      ${x.meals?'<div>饮食：'+esc(x.meals)+'</div>':''}${x.notes?'<div>备注：'+esc(x.notes)+'</div>':''}
-      <button type="button" data-edit="${esc(date)}">载入编辑</button><button type="button" data-delete="${esc(date)}">删除</button></div>`).join(''):'<div class="empty">还没有新增记录</div>';
+      <div>${x.weight?('体重：'+esc(x.weight)+' kg · '):''}睡眠：${x.sleep?esc(x.sleep)+' h':'未记'}${x.sleepQuality?('（'+esc(x.sleepQuality)+'）'):''} · 饮水：${x.water?esc(x.water)+' ml':'未记'} · 排便：${x.bowel?esc(x.bowel):'未记'}${x.mood?(' · 心情：'+esc(x.mood)):''}</div>
+      ${x.meals?'<div>饮食：'+esc(x.meals)+'</div>':''}${(x.calories||x.protein)?'<div>热量：'+(x.calories?esc(x.calories)+' kcal':'未记')+' · 蛋白质：'+(x.protein?esc(x.protein)+' g':'未记')+'</div>':''}${x.notes?'<div>备注：'+esc(x.notes)+'</div>':''}
+      <button type="button" data-detail="${esc(date)}">补详细</button><button type="button" data-edit="${esc(date)}">载入编辑</button><button type="button" data-delete="${esc(date)}">删除</button></div>`).join(''):'<div class="empty">还没有新增记录</div>';
     $('dailyRecordList').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>loadIntoForm(b.dataset.edit)));
+    $('dailyRecordList').querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',()=>goDetail(b.dataset.detail)));
     $('dailyRecordList').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{
       askConfirm('删除 '+b.dataset.delete+' 的记录？').then(ok=>{if(ok){delete logs[b.dataset.delete];localStorage.setItem(STORE,JSON.stringify(logs));render();}});
     }));
   }
+  function goDetail(date){
+    const x=logs[date]; if(!x)return;
+    loadIntoForm(date);
+    ['pbosBodyForm','pbosWorkoutForm','pbosMealForm','pbosRecoveryForm'].forEach(fid=>{const f=document.getElementById(fid);if(f&&f.elements.date)f.elements.date.value=date;});
+    const tab=document.querySelector('.hbtabs button[data-hb="nutrition"]'); if(tab)tab.click();
+    $('dailySaveStatus').textContent='正在为 '+date+' 补详细：已把日期带到饮食 / 训练 / 恢复表单，改的是同一条记录，不会重复记。';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
   function loadIntoForm(date){
     const x=logs[date]; if(!x)return;
     $('logDate').value=date;
-    $('logWeight').value=x.weight??'';$('logSleep').value=x.sleep??'';$('logWater').value=x.water??'';
+    $('logSleep').value=x.sleep??'';$('logWater').value=x.water??'';$('logWaterNum').value=x.water??'';
     $('logTraining').value=x.training??'';$('logDuration').value=x.duration??'';
     $('logMeals').value=x.meals??'';$('logNotes').value=x.notes??'';
+    $('logCalories').value=x.calories??'';$('logProtein').value=x.protein??'';
+    $('logSleepQuality').value=x.sleepQuality??'';$('logBowel').value=x.bowel??'';$('logMood').value=x.mood??'';
+    if(window.__pbosSyncQuickChips)window.__pbosSyncQuickChips();
+    if(window.__pbosSyncWater)window.__pbosSyncWater();
     $('dailySaveStatus').textContent='已载入 '+date+'，修改后保存即可覆盖该日记录。';
     window.scrollTo({top:$('dailyEntryPanel').offsetTop-20,behavior:'smooth'});
   }
@@ -1715,22 +1800,26 @@ document.querySelectorAll('.wk-tab[data-wk]').forEach(function(b){
     const old=logs[date]||{};
     const val=id=>$(id).value.trim();
     const next={...old,date};
-    [['weight','logWeight'],['sleep','logSleep'],['water','logWater'],['training','logTraining'],['duration','logDuration'],['meals','logMeals'],['notes','logNotes']].forEach(([k,id])=>{const v=val(id);if(v!=='')next[k]=['weight','sleep','water','duration'].includes(k)?Number(v):v;});
+    const waterNum=$('logWaterNum').value.trim(); if(waterNum!=='')$('logWater').value=waterNum;
+    [['sleep','logSleep'],['water','logWater'],['training','logTraining'],['duration','logDuration'],['meals','logMeals'],['notes','logNotes'],['calories','logCalories'],['protein','logProtein'],['sleepQuality','logSleepQuality'],['bowel','logBowel'],['mood','logMood']].forEach(([k,id])=>{const v=val(id);if(v!=='')next[k]=['sleep','water','duration','calories','protein'].includes(k)?Number(v):v;});
     logs[date]=next;localStorage.setItem(STORE,JSON.stringify(logs));
     $('dailySaveStatus').textContent='✓ '+date+' 已保存到本机浏览器。';
     render();
   });
+  $('goDetailBtn').addEventListener('click',()=>{const d=$('logDate').value||today(); if(!logs[d]){ $('dailySaveStatus').textContent='先点「保存今日记录」，保存后再补详细。'; return; } goDetail(d);});
   function localSummary(date){
-    const x=logs[date];if(!x)return '这一天还没有记录。先填写体重、睡眠、饮水、训练或饮食，再生成总结。';
+    const x=logs[date];if(!x)return '这一天还没有记录。先填写睡眠、饮水、训练、饮食或排便，再生成总结。';
     const lines=[];
     lines.push('<h4>今日记录概览</h4><ul>');
-    lines.push('<li>体重：'+(x.weight?esc(x.weight)+' kg':'未记录')+'；睡眠：'+(x.sleep?esc(x.sleep)+' 小时':'未记录')+'；饮水：'+(x.water?esc(x.water)+' ml':'未记录')+'。</li>');
+    lines.push('<li>睡眠：'+(x.sleep?esc(x.sleep)+' 小时':'未记录')+'；饮水：'+(x.water?esc(x.water)+' ml':'未记录')+'；排便：'+esc(x.bowel||'未记录')+'。</li>');
     lines.push('<li>训练：'+esc(x.training||'未记录')+(x.duration?'，'+esc(x.duration)+' 分钟':'')+'。</li>');
     lines.push('</ul><h4>简单观察</h4><ul>');
     if(x.sleep!==undefined) lines.push('<li>'+(x.sleep<6?'睡眠时间偏短，今天优先安排恢复。':x.sleep>=7?'睡眠时长达到 7 小时，继续保持规律。':'睡眠时长处于中间区间，结合精神状态观察。')+'</li>');
     if(x.water!==undefined) lines.push('<li>'+(x.water<1200?'饮水记录偏少，记得分时段补水。':x.water<1800?'饮水可以继续补充，按口渴、运动和环境调整。':'饮水记录较充足，保持稳定即可。')+'</li>');
     if(x.training) lines.push('<li>'+(x.training==='休息'?'今天安排休息，关注睡眠与身体恢复。':'已记录运动内容，训练后注意补充水分和正常饮食。')+'</li>');
     if(x.meals) lines.push('<li>饮食记录已保存；目前尚未自动识别食材营养素，避免把估算当作精确摄入。</li>');
+    if(x.bowel) lines.push('<li>排便：'+esc(x.bowel)+'。</li>');
+    if(x.mood) lines.push('<li>心情：'+esc(x.mood)+'。</li>');
     if(x.notes) lines.push('<li>身体备注：'+esc(x.notes)+'</li>');
     lines.push('</ul><p class="hbmeta">这是网页本地规则生成的基础摘要，不是 GPT 生成，也不替代专业健康建议。接入独立 AI 后可基于连续历史记录做趋势分析。</p>');
     return lines.join('');
@@ -1798,6 +1887,13 @@ document.querySelectorAll('.wk-tab[data-wk]').forEach(function(b){
       ['最近睡眠',lastR?.sleep!=null?fmt(lastR.sleep):'—','小时',lastR?.date||'等待记录']
     ];
     $('pbosKpis').innerHTML=kpis.map(x=>`<div class="pbos-kpi"><div class="k">${x[0]}</div><div class="v">${x[1]}<span class="u">${x[2]}</span></div><div class="s">${x[3]}</div></div>`).join('');
+    const wwEl=$('weeklyWeightState');
+    if(wwEl){
+      if(last&&last.weight!=null){
+        const days=Math.floor((new Date(today())-new Date(last.date))/86400000);
+        wwEl.textContent='最近 '+fmt(last.weight)+' kg · '+last.date+'（'+days+' 天前）'+(days>=7?' · 本周该称了':' · 本周已记 ✓');
+      } else { wwEl.textContent='还没有体重记录 · 本周称一次就好'; }
+    }
     const bodyVals= b.filter(x=>x.weight!=null).reverse().map(x=>x.weight);
     const bfVals=b.filter(x=>x.bodyFat!=null).reverse().map(x=>x.bodyFat);
     const strength=w.filter(x=>x.type==='力量训练').reverse().map(x=>x.duration);
@@ -1835,8 +1931,26 @@ document.querySelectorAll('.wk-tab[data-wk]').forEach(function(b){
     const rows=newest(items);
     $(target).innerHTML=rows.length?rows.map(x=>`<div class="pbos-row"><div><b>${esc(titleFn(x))}</b><p>${esc(detailFn(x))}</p></div><div><time>${esc(x.date)}</time> <button class="pbos-delete" data-del="${kind}" data-id="${esc(x.id)}">删除</button></div></div>`).join(''):'<div class="pbos-empty">暂无记录。</div>';
   }
+  const SETTINGS_KEY='personal_body_os_settings_v1';
+  const readSettings=()=>{try{return JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}')}catch(e){return {}}};
+  const calorieTarget=()=>{const s=readSettings(); const v=Number(s.calorieTarget); return Number.isFinite(v)&&v>0?v:null;};
+  function renderDietTotals(){
+    const el=$('pbosDietTotals'); if(!el)return;
+    const t=today();
+    const ms=db.meals.filter(x=>x.date===t);
+    const cal=ms.reduce((s,x)=>s+(x.calories||0),0), pro=ms.reduce((s,x)=>s+(x.protein||0),0);
+    const hasCal=ms.some(x=>x.calories!=null), hasPro=ms.some(x=>x.protein!=null);
+    const target=calorieTarget();
+    let html='<div>今日（'+esc(t)+'）饮食记录 '+ms.length+' 条</div>';
+    html+='<div>热量：'+(hasCal?('<b>'+cal.toFixed(0)+' kcal</b>'):'未记')+' · 蛋白质：'+(hasPro?('<b>'+pro.toFixed(1)+' g</b>'):'未记')+'</div>';
+    if(target&&hasCal){ const d=target-cal; html+='<div>热量目标 '+target+' kcal · 热量赤字 <b>'+d.toFixed(0)+' kcal</b>'+(d>=0?'（还可吃）':'（已超目标）')+'</div>'; }
+    else if(target&&!hasCal){ html+='<div>热量目标 '+target+' kcal · 今天还没填热量，暂不计算赤字。</div>'; }
+    else { html+='<div class="pbos-muted">未设每日热量目标，暂不计算赤字（在「数据与设置」里填目标才会算）。</div>'; }
+    html+='<div class="pbos-muted">只加你真正填过的数字；没填的按未记处理，不编估算值。</div>';
+    el.innerHTML=html;
+  }
   function renderAll(){
-    renderOverview();renderBody();
+    renderOverview();renderBody();renderDietTotals();
     renderList('pbosWorkoutHistory',db.workouts,x=>`${x.type}${x.focus?' · '+x.focus:''}`,x=>`${x.duration??'—'} 分钟 · RPE ${x.rpe??'—'} · ${x.details||x.notes||'无补充'}`,'workouts');
     renderList('pbosMealHistory',db.meals,x=>`${x.meal} · ${x.food}`,x=>`${x.grams??'—'}g · 蛋白质 ${x.protein??'—'}g · 碳水 ${x.carbs??'—'}g · 脂肪 ${x.fat??'—'}g · ${x.source}`,'meals');
     renderList('pbosRecoveryHistory',db.recovery,x=>'睡眠恢复',x=>`睡眠 ${x.sleep??'—'}h · 质量 ${x.sleepQuality||'—'} · 精力 ${x.energy||'—'} · 疲劳 ${x.fatigue||'—'} · 酸痛 ${x.soreness||'—'}`,'recovery');
@@ -1882,7 +1996,113 @@ document.querySelectorAll('.wk-tab[data-wk]').forEach(function(b){
     }catch(err){showToast('导入失败：'+err.message)}
     e.target.value='';
   });
+  const _ct=$('pbosCalorieTarget');
+  if(_ct){ const _s=readSettings(); if(_s.calorieTarget!=null)_ct.value=_s.calorieTarget;
+    _ct.addEventListener('change',()=>{ const s=readSettings(); const v=_ct.value.trim(); if(v==='')delete s.calorieTarget; else s.calorieTarget=Number(v); localStorage.setItem(SETTINGS_KEY,JSON.stringify(s)); renderDietTotals(); });
+  }
+  const _ww=$('weeklyWeightBtn');
+  if(_ww)_ww.addEventListener('click',()=>{ const tab=document.querySelector('.hbtabs button[data-hb="body"]'); if(tab)tab.click(); const f=$('pbosBodyForm'); if(f&&f.elements.date)f.elements.date.value=today(); window.scrollTo({top:0,behavior:'smooth'}); });
   renderAll();
+})();
+</script>
+
+
+<script>
+// ===== 快速输入：点选 chips + 自定义 + 饮水累加 =====
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const CUSTOM_KEY='pbos_custom_chips_v1';
+  const readCustom=()=>{try{return JSON.parse(localStorage.getItem(CUSTOM_KEY)||'{}')}catch(e){return {}}};
+  const saveCustom=o=>localStorage.setItem(CUSTOM_KEY,JSON.stringify(o));
+  const groups={training:{numeric:false},duration:{numeric:true},sleep:{numeric:true},sleepQuality:{numeric:false},mood:{numeric:false}};
+  function labelFor(group,val){
+    if(group==='sleep'){const n=Number(val); if(n<=5.5)return '<6 h'; if(n<=6.5)return '6–7 h'; if(n<=7.5)return '7–8 h'; return '8+ h';}
+    if(group==='duration')return val+' min';
+    return String(val);
+  }
+  function syncGroup(group){
+    const box=$('chips'+group.charAt(0).toUpperCase()+group.slice(1));
+    if(!box)return;
+    const hidden=$(box.dataset.hidden); if(!hidden)return;
+    box.querySelectorAll('.qchip[data-val]').forEach(c=>c.classList.toggle('on', String(c.dataset.val)===String(hidden.value)&&hidden.value!==''));
+  }
+  window.__pbosSyncQuickChips=function(){
+    Object.keys(groups).forEach(syncGroup);
+    // bowel (no custom)
+    const b=$('chipsBowel'); if(b){const h=$('logBowel'); b.querySelectorAll('.qchip').forEach(c=>c.classList.toggle('on', h&&String(c.dataset.val)===String(h.value)&&h.value!==''));}
+  };
+  function addCustomChip(group,val){
+    const box=$('chips'+group.charAt(0).toUpperCase()+group.slice(1)); if(!box)return;
+    const label=labelFor(group,val);
+    let btn=box.querySelector('.qchip[data-val="'+String(val).replace(/"/g,'')+'"]');
+    if(!btn){
+      btn=document.createElement('button'); btn.type='button'; btn.className='qchip'; btn.dataset.val=String(val); btn.textContent=label;
+      const custom=box.querySelector('.custom-chip'); box.insertBefore(btn, custom||null);
+      btn.addEventListener('click',()=>selectChip(group,btn));
+    }
+    selectChip(group,btn);
+  }
+  function selectChip(group,btn){
+    const box=btn.closest('.qchips'); if(!box)return;
+    box.querySelectorAll('.qchip[data-val]').forEach(c=>c.classList.remove('on'));
+    btn.classList.add('on');
+    const hidden=$(box.dataset.hidden); if(hidden)hidden.value=btn.dataset.val;
+  }
+  // preset chips (incl. bowel)
+  document.querySelectorAll('.qchips .qchip[data-val]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const box=btn.closest('.qchips'); const group=box.dataset.group;
+      selectChip(group,btn);
+    });
+  });
+  // custom chips: open inline input, confirm adds + selects + remembers
+  document.querySelectorAll('.qchip.custom-chip').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const box=btn.closest('.qchips'); const group=box.dataset.group;
+      const row=$('custom'+group.charAt(0).toUpperCase()+group.slice(1)); if(!row)return;
+      row.classList.toggle('open'); const inp=row.querySelector('input'); if(inp)inp.focus();
+    });
+  });
+  document.querySelectorAll('[data-confirm]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const group=btn.dataset.confirm;
+      const row=$('custom'+group.charAt(0).toUpperCase()+group.slice(1)); const inp=row.querySelector('input');
+      const raw=(inp.value||'').trim(); if(!raw){row.classList.remove('open');return;}
+      const val=groups[group].numeric?Number(raw):raw;
+      if(groups[group].numeric&&( !Number.isFinite(val)||val<=0)){inp.value='';return;}
+      const store=readCustom(); store[group]=store[group]||[];
+      if(!store[group].map(String).includes(String(val)))store[group].push(val);
+      saveCustom(store); addCustomChip(group,val);
+      inp.value=''; row.classList.remove('open');
+    });
+  });
+  // restore saved custom chips
+  const store=readCustom();
+  Object.keys(store).forEach(group=>{
+    (store[group]||[]).forEach(val=>{
+      const box=$('chips'+group.charAt(0).toUpperCase()+group.slice(1)); if(!box)return;
+      if(box.querySelector('.qchip[data-val="'+String(val).replace(/"/g,'')+'"]'))return;
+      const btn=document.createElement('button'); btn.type='button'; btn.className='qchip'; btn.dataset.val=String(val); btn.textContent=labelFor(group,val);
+      const custom=box.querySelector('.custom-chip'); box.insertBefore(btn, custom||null);
+      btn.addEventListener('click',()=>selectChip(group,btn));
+    });
+  });
+  // water
+  window.__pbosSyncWater=function(){
+    const h=$('logWater'); const v=h&&h.value!==''?Number(h.value):0;
+    const el=$('waterTotalText'); if(el)el.innerHTML='今日 '+v+' <small>ml · '+(h&&h.value!==''?'已记':'未记')+'</small>';
+    const n=$('logWaterNum'); if(n&&document.activeElement!==n)n.value=h?h.value:'';
+  };
+  document.querySelectorAll('.water-btn[data-add]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const add=Number(btn.dataset.add); const h=$('logWater'); const cur=h&&h.value!==''?Number(h.value):0;
+      h.value=add===0?'':String(cur+add); window.__pbosSyncWater();
+    });
+  });
+  const wn=$('logWaterNum');
+  if(wn)wn.addEventListener('change',()=>{const h=$('logWater'); h.value=wn.value.trim(); window.__pbosSyncWater();});
+  window.__pbosSyncQuickChips(); window.__pbosSyncWater();
 })();
 </script>
 
